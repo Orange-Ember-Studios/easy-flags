@@ -1,6 +1,4 @@
-/**
- * API Handler - Team Members
- */
+
 
 import type { APIRoute } from "astro";
 import { getUserFromContext } from "@/utils/auth";
@@ -12,7 +10,7 @@ import { getRepositoryRegistry } from "@infrastructure/registry";
 export const prerender = false;
 
 export const GET: APIRoute = async (context) => {
-  const user = getUserFromContext(context);
+  const user = await getUserFromContext(context);
   if (!user) {
     return new Response(JSON.stringify(unauthorizedResponse()), {
       status: 401,
@@ -23,7 +21,6 @@ export const GET: APIRoute = async (context) => {
     const { params } = context;
     const spaceSlug = params.spaceId as string;
 
-    // Verify space exists
     const spaceService = new SpaceService();
     const space = await spaceService.getSpaceBySlug(spaceSlug);
     if (!space) {
@@ -46,7 +43,7 @@ export const GET: APIRoute = async (context) => {
 };
 
 export const POST: APIRoute = async (context) => {
-  const user = getUserFromContext(context);
+  const user = await getUserFromContext(context);
   if (!user) {
     return new Response(JSON.stringify(unauthorizedResponse()), {
       status: 401,
@@ -57,7 +54,6 @@ export const POST: APIRoute = async (context) => {
     const { params } = context;
     const spaceSlug = params.spaceId as string;
 
-    // Verify space exists
     const spaceService = new SpaceService();
     const space = await spaceService.getSpaceBySlug(spaceSlug);
     if (!space) {
@@ -66,7 +62,6 @@ export const POST: APIRoute = async (context) => {
       });
     }
 
-    // Only space admins can add team members
     const { isAuthorized } = await checkSpaceAdminAuth(context, space.id);
     if (!isAuthorized) {
       return new Response(
@@ -79,17 +74,19 @@ export const POST: APIRoute = async (context) => {
 
     const teamMemberService = new TeamMemberService();
     const registry = getRepositoryRegistry();
-    const body = await context.request.json();
+    const body = (await context.request.json()) as {
+      email?: string;
+      role_id?: number;
+    };
 
-    // Find user by email
     const userRepo = registry.getUserRepository();
-    let targetUser = await userRepo.findByEmail(body.email);
+    const email = body.email ?? "";
+    let targetUser = await userRepo.findByEmail(email);
 
-     // If user doesn't exist, create a new account
      if (!targetUser) {
        targetUser = await userRepo.create({
-         username: body.email.split('@')[0],
-         email: body.email,
+         username: email.split('@')[0],
+         email,
          is_verified: false,
        });
      }

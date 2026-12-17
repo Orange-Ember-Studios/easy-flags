@@ -10,7 +10,7 @@ export const prerender = false;
  */
 export const POST: APIRoute = async (context) => {
   try {
-    const payload = await context.request.json();
+    const payload = (await context.request.json()) as any;
     
     // Wompi sends signature in checksum field of signature object, 
     // or sometimes as a header X-Event-Checksum

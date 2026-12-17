@@ -4,7 +4,6 @@ import { PricingService } from "@application/services";
 
 export const prerender = false;
 
-// GET /api/pricing - Get all active pricing plans with features and limits
 export const GET: APIRoute = async () => {
   try {
     const pricingService = PricingService.getInstance();
@@ -25,12 +24,8 @@ export const GET: APIRoute = async () => {
   }
 };
 
-// POST /api/pricing - Initialize default pricing plans (if not already initialized)
 export const POST: APIRoute = async (context) => {
   try {
-    // Optional: Add authentication check if needed
-    // const user = getUserFromContext(context);
-    // if (!user) return new Response(JSON.stringify(unauthorizedResponse()), { status: 401 });
 
     const pricingService = PricingService.getInstance();
     await pricingService.initializeDefaultPricing();

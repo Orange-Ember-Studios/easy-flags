@@ -11,14 +11,14 @@ const { t, lang } = getTranslator(Astro.request);
 export const prerender = false;
 
 // Require authentication
-if (!requireAuth(Astro)) {
+if (!await requireAuth(Astro)) {
   return Astro.redirect(getLoginUrl(Astro));
 }
 
 import { EnvManager } from "@/lib/env";
 
 // Get user and check permissions
-const user = getUserFromContext(Astro);
+const user = await getUserFromContext(Astro);
 const isDevelopment = EnvManager.get("PROD") !== "true";
 
 // Allow access if in development OR if the user is a super user

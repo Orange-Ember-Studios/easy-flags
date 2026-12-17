@@ -9,6 +9,9 @@ import { ApiKeySection } from "./settings/ApiKeySection";
 import { PreferenceSection } from "./settings/PreferenceSection";
 import { SessionSection } from "./settings/SessionSection";
 import { Icon } from "@/components/react/shared/Icon";
+import { authFetch } from "@/infrastructure/auth/auth-fetch";
+
+type ApiEnvelope<T> = { success?: boolean; data?: T; error?: string; message?: string };
 
 interface User {
   id: number;
@@ -90,12 +93,12 @@ export default function SettingsView({ initialLocale }: SettingsViewProps) {
 
   const fetchSubscription = async () => {
     try {
-      const response = await fetch("/api/pricing/subscription", {
+      const response = await authFetch("/api/pricing/subscription", {
         credentials: "include",
       });
       if (response.ok) {
-        const data = await response.json();
-        setSubscription(data.data);
+        const data = (await response.json()) as ApiEnvelope<UserSubscription>;
+        setSubscription(data.data ?? null);
       }
     } catch (error) {
       console.error("Failed to fetch subscription:", error);
@@ -104,13 +107,15 @@ export default function SettingsView({ initialLocale }: SettingsViewProps) {
 
   const fetchUser = async () => {
     try {
-      const response = await fetch("/api/auth/me", {
+      const response = await authFetch("/api/auth/me", {
         credentials: "include",
       });
       if (response.ok) {
-        const data = await response.json();
-        setUser(data.data);
-        setEmailForm({ email: data.data.email });
+        const data = (await response.json()) as ApiEnvelope<User>;
+        if (data.data) {
+          setUser(data.data);
+          setEmailForm({ email: data.data.email });
+        }
       }
     } catch (error) {
       console.error("Failed to fetch user:", error);
@@ -122,11 +127,11 @@ export default function SettingsView({ initialLocale }: SettingsViewProps) {
 
   const fetchApiKeys = async () => {
     try {
-      const response = await fetch("/api/auth/api-keys", {
+      const response = await authFetch("/api/auth/api-keys", {
         credentials: "include",
       });
       if (response.ok) {
-        const data = await response.json();
+        const data = (await response.json()) as ApiEnvelope<ApiKey[]>;
         setApiKeys(data.data || []);
       }
     } catch (error) {
@@ -136,12 +141,12 @@ export default function SettingsView({ initialLocale }: SettingsViewProps) {
 
   const fetchPreferences = async () => {
     try {
-      const response = await fetch("/api/auth/preferences", {
+      const response = await authFetch("/api/auth/preferences", {
         credentials: "include",
       });
       if (response.ok) {
-        const data = await response.json();
-        setPreferences(data.data);
+        const data = (await response.json()) as ApiEnvelope<UserPreferences>;
+        setPreferences(data.data ?? null);
       }
     } catch (error) {
       console.error("Failed to fetch preferences:", error);
@@ -155,14 +160,14 @@ export default function SettingsView({ initialLocale }: SettingsViewProps) {
     setSuccess("");
 
     try {
-      const response = await fetch("/api/auth/update-email", {
+      const response = await authFetch("/api/auth/update-email", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
         body: JSON.stringify({ email: emailForm.email }),
       });
 
-      const data = await response.json();
+      const data = (await response.json()) as ApiEnvelope<unknown>;
       if (response.ok) {
         setSuccess(t('common.updated'));
         if (user) {
@@ -197,7 +202,7 @@ export default function SettingsView({ initialLocale }: SettingsViewProps) {
     setIsUpdating(true);
 
     try {
-      const response = await fetch("/api/auth/update-password", {
+      const response = await authFetch("/api/auth/update-password", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -207,7 +212,7 @@ export default function SettingsView({ initialLocale }: SettingsViewProps) {
         }),
       });
 
-      const data = await response.json();
+      const data = (await response.json()) as ApiEnvelope<unknown>;
       if (response.ok) {
         setSuccess(t('common.updated'));
         setPasswordForm({
@@ -233,13 +238,13 @@ export default function SettingsView({ initialLocale }: SettingsViewProps) {
     setIsUpdating(true);
 
     try {
-      const response = await fetch("/api/auth/api-keys", {
+      const response = await authFetch("/api/auth/api-keys", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
       });
 
-      const data = await response.json();
+      const data = (await response.json()) as ApiEnvelope<unknown>;
       if (response.ok) {
         setSuccess(t('common.created'));
         setShowNewApiKeyForm(false);
@@ -264,7 +269,7 @@ export default function SettingsView({ initialLocale }: SettingsViewProps) {
     setSuccess("");
 
     try {
-      const response = await fetch(`/api/auth/api-keys/${keyId}`, {
+      const response = await authFetch(`/api/auth/api-keys/${keyId}`, {
         method: "DELETE",
         credentials: "include",
       });
@@ -273,7 +278,7 @@ export default function SettingsView({ initialLocale }: SettingsViewProps) {
         setSuccess(t('common.deleted'));
         fetchApiKeys();
       } else {
-        const data = await response.json();
+        const data = (await response.json()) as ApiEnvelope<unknown>;
         setError(data.error || t('common.noResults'));
       }
     } catch (error) {
@@ -291,7 +296,7 @@ export default function SettingsView({ initialLocale }: SettingsViewProps) {
     setSuccess("");
 
     try {
-      const response = await fetch("/api/auth/preferences", {
+      const response = await authFetch("/api/auth/preferences", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -300,9 +305,9 @@ export default function SettingsView({ initialLocale }: SettingsViewProps) {
         }),
       });
 
-      const data = await response.json();
+      const data = (await response.json()) as ApiEnvelope<UserPreferences>;
       if (response.ok) {
-        setPreferences(data.data);
+        setPreferences(data.data ?? null);
         setSuccess(t('common.updated'));
         setTimeout(() => setSuccess(""), 2000);
       } else {
@@ -330,13 +335,13 @@ export default function SettingsView({ initialLocale }: SettingsViewProps) {
     setSuccess("");
 
     try {
-      const response = await fetch("/api/auth/logout", {
+      const response = await authFetch("/api/auth/logout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
       });
 
-      const data = await response.json();
+      const data = (await response.json()) as ApiEnvelope<unknown>;
       if (response.ok) {
         setSuccess(t('common.updated'));
         setTimeout(() => {
@@ -364,14 +369,14 @@ export default function SettingsView({ initialLocale }: SettingsViewProps) {
     setSuccess("");
 
     try {
-      const response = await fetch("/api/auth/revoke-user-tokens", {
+      const response = await authFetch("/api/auth/revoke-user-tokens", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
         body: JSON.stringify({ userId }),
       });
 
-      const data = await response.json();
+      const data = (await response.json()) as ApiEnvelope<unknown>;
       if (response.ok) {
         setSuccess(t('settings.tokensRevoked', { username }));
         setRevokeTargetUserId("");

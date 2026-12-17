@@ -31,7 +31,7 @@ const analyticsService = new AnalyticsService();
  */
 export const POST: APIRoute = async (context) => {
   try {
-    const body = await context.request.json();
+    const body = (await context.request.json()) as any;
 
     if (
       !body.space_id ||

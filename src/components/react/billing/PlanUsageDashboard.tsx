@@ -1,3 +1,4 @@
+import { authFetch } from "@/infrastructure/auth/auth-fetch";
 import React, { useState, useEffect } from "react";
 import { useTranslate } from "@/infrastructure/i18n/context";
 import type { AvailableLanguages } from "@/infrastructure/i18n/locales";
@@ -108,12 +109,12 @@ export default function PlanUsageDashboard({
         params.append("date_to", timePeriod.endDate().toISOString());
       }
 
-      const response = await fetch(`/api/billing/usage?${params.toString()}`);
+      const response = await authFetch(`/api/billing/usage?${params.toString()}`);
       if (!response.ok) {
         throw new Error(t("billing.failedLoadUsage"));
       }
 
-      const data = await response.json();
+      const data = await response.json() as any;
       setUsageData(data);
     } catch (err) {
       setError(

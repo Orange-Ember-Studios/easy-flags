@@ -152,8 +152,10 @@ export default function FeaturesView({
         credentials: "include",
       });
       if (response.ok) {
-        const data = await response.json();
-        setLimits(data.limits);
+        const data = (await response.json()) as {
+          limits?: { max_flags: number | null; max_environments: number | null };
+        };
+        setLimits(data.limits ?? null);
       }
     } catch (error) {
       console.error("Failed to fetch limits:", error);
@@ -166,8 +168,8 @@ export default function FeaturesView({
         credentials: "include",
       });
       if (response.ok) {
-        const data = await response.json();
-        setEnvironments(data);
+        const data = (await response.json()) as Environment[];
+        setEnvironments(Array.isArray(data) ? data : []);
         return data;
       }
     } catch (error) {
@@ -187,12 +189,13 @@ export default function FeaturesView({
         credentials: "include",
       });
       const currentEnvs: Environment[] = envResponse.ok
-        ? await envResponse.json()
+        ? ((await envResponse.json()) as Environment[])
         : [];
 
       if (response.ok) {
-        const data = await response.json();
-        const transformedFeatures = data.map((feature: any) => ({
+        const rawFeatures = (await response.json()) as Array<Omit<Feature, "environments">>;
+        const data = Array.isArray(rawFeatures) ? rawFeatures : [];
+        const transformedFeatures = data.map((feature) => ({
           ...feature,
           environments: currentEnvs.map((env) => ({
             environmentId: env.id,

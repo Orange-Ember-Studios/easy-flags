@@ -11,7 +11,7 @@ const { t, lang, getLocalizedPath: l } = getTranslator(Astro.request);
 export const prerender = false;
 
 // Redirect authenticated users to spaces (or where they were going)
-if (redirectIfAuthenticated(Astro)) {
+if (await redirectIfAuthenticated(Astro)) {
   const redirectUrl = Astro.url.searchParams.get("redirect") || l("/spaces");
   return Astro.redirect(redirectUrl);
 }

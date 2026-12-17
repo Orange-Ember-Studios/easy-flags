@@ -6,7 +6,7 @@ import { successResponse, unauthorizedResponse } from "@/utils/api";
 export const prerender = false;
 
 export const GET: APIRoute = async (context) => {
-  const payload = getUserFromContext(context);
+  const payload = await getUserFromContext(context);
 
   if (!payload) {
     return new Response(JSON.stringify(unauthorizedResponse()), {
@@ -14,7 +14,6 @@ export const GET: APIRoute = async (context) => {
     });
   }
 
-  // Fetch full user data from database to include created_at, role_id, etc.
   const user = await getUserById(payload.id);
 
   if (!user) {

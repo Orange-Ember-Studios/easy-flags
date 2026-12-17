@@ -11,7 +11,7 @@ export const prerender = false;
 
 export const GET: APIRoute = async (context) => {
   try {
-    const user = getUserFromContext(context);
+    const user = await getUserFromContext(context);
 
     if (!user) {
       return new Response(JSON.stringify(errorResponse("Unauthorized", 401)), {
@@ -43,7 +43,7 @@ export const GET: APIRoute = async (context) => {
 
 export const POST: APIRoute = async (context) => {
   try {
-    const user = getUserFromContext(context);
+    const user = await getUserFromContext(context);
 
     if (!user) {
       return new Response(JSON.stringify(errorResponse("Unauthorized", 401)), {
@@ -51,7 +51,10 @@ export const POST: APIRoute = async (context) => {
       });
     }
 
-    const body = await context.request.json();
+    const body = (await context.request.json()) as {
+      email_notifications?: boolean;
+      security_alerts?: boolean;
+    };
     const { email_notifications, security_alerts } = body;
 
     if (

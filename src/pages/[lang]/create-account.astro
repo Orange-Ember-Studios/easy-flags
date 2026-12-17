@@ -9,7 +9,7 @@ const { t, lang } = getTranslator(Astro.request);
 export const prerender = false;
 
 // Redirect authenticated users to spaces
-if (redirectIfAuthenticated(Astro)) {
+if (await redirectIfAuthenticated(Astro)) {
   return Astro.redirect(getLocalizedPath("/spaces", lang as any));
 }
 ---

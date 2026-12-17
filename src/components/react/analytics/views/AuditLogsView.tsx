@@ -100,7 +100,7 @@ export default function AuditLogsView({
       );
       if (!response.ok) throw new Error(t('analytics.failedFetchLogs'));
 
-      const data = await response.json();
+      const data = (await response.json()) as { logs?: AuditLog[]; count?: number };
       setLogs(data.logs || []);
       setTotalCount(data.count || 0);
       setError(null);

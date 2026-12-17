@@ -4,6 +4,7 @@ import { SUPPORTED_LOCALES } from "./infrastructure/i18n/locales";
 import { checkRateLimit, getClientIdentifier, getRateLimitHeaders, getRateLimitConfig } from "./lib/rate-limit";
 
 export const onRequest = defineMiddleware(async (context, next) => {
+
   const { url, request, redirect, cookies } = context;
 
   const isApi = url.pathname.startsWith("/api/");
@@ -29,8 +30,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
       );
     }
 
-    context.request.headers.set("X-RateLimit-Remaining", rateLimit.remaining.toString());
-    context.request.headers.set("X-RateLimit-Reset", Math.ceil((rateLimit.resetAt - Date.now()) / 1000).toString());
+    const response = await next();
+    response.headers.set("X-RateLimit-Remaining", rateLimit.remaining.toString());
+    response.headers.set("X-RateLimit-Reset", Math.ceil((rateLimit.resetAt - Date.now()) / 1000).toString());
+    return response;
   }
 
   if (isApi || isInternal || isStatic) {

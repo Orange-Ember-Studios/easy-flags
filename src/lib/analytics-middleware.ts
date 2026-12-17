@@ -22,6 +22,7 @@ export interface EvaluationResult {
   value: boolean | string | Record<string, any>;
   evaluationTimeMs: number;
   error?: string;
+  included?: boolean;
 }
 
 /**
@@ -45,11 +46,8 @@ export class AnalyticsMiddleware {
         environment_id: context.environmentId,
         feature_id: context.featureId,
         api_key_hash: hashApiKey(context.apiKey),
-        was_enabled:
-          typeof result.value === "boolean"
-            ? result.value
-            : typeof result.value === "string" && result.value === "true",
-        evaluation_result: String(result.value),
+        was_enabled: this.resolveWasEnabled(result),
+        evaluation_result: JSON.stringify(result.value),
         evaluation_time_ms: result.evaluationTimeMs,
         error_message: result.error,
         context_data: {
@@ -63,6 +61,19 @@ export class AnalyticsMiddleware {
       // Log but don't throw - analytics failures should not break flag evaluation
       console.error("Failed to track flag evaluation:", error);
     }
+  }
+
+  private resolveWasEnabled(result: EvaluationResult): boolean {
+    if (typeof result.included === "boolean") {
+      return result.included;
+    }
+    if (typeof result.value === "boolean") {
+      return result.value;
+    }
+    if (typeof result.value === "string") {
+      return result.value === "true";
+    }
+    return false;
   }
 
   /**

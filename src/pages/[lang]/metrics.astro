@@ -11,12 +11,12 @@ const initialLocale = getLocale(Astro.request);
 export const prerender = false;
 
 // Check authentication
-if (!requireAuth(Astro)) {
+if (!await requireAuth(Astro)) {
     return Astro.redirect(getLoginUrl(Astro));
 }
 
 // Get user
-const user = getUserFromContext(Astro);
+const user = await getUserFromContext(Astro);
 if (!user) {
     return Astro.redirect(getLocalizedPath("/login", lang as any));
 }

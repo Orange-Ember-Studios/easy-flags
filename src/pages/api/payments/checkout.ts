@@ -12,7 +12,7 @@ import {
 export const prerender = false;
 
 export const POST: APIRoute = async (context) => {
-  const user = getUserFromContext(context);
+  const user = await getUserFromContext(context);
 
   if (!user) {
     return new Response(JSON.stringify(unauthorizedResponse()), {
@@ -21,7 +21,7 @@ export const POST: APIRoute = async (context) => {
   }
 
   try {
-    const body = await context.request.json();
+    const body = (await context.request.json()) as any;
     const { 
       planSlug, 
       phoneNumber, 
@@ -40,20 +40,11 @@ export const POST: APIRoute = async (context) => {
     }
 
     const paymentService = PaymentService.getInstance();
-    
-    let ip = "";
-    try {
-      ip = context.clientAddress;
-    } catch (e) {
-      ip = context.request.headers.get("x-forwarded-for") || 
-           context.request.headers.get("x-real-ip") || 
-           "";
-    }
 
     const paymentData = await paymentService.initializePayment(
-      user.id, 
-      planSlug, 
-      ip,
+      user.id,
+      planSlug,
+      "",
       { 
         phoneNumber, 
         phoneNumberPrefix, 

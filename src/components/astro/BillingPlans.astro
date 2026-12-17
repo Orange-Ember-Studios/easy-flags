@@ -8,7 +8,7 @@ import { getUserFromContext, type UserPayload } from "@/utils/auth";
 
 const { t } = getTranslator(Astro.request);
 const locale = getLocale(Astro.request);
-const user: UserPayload | null = getUserFromContext(Astro);
+const user: UserPayload | null = await getUserFromContext(Astro);
 
 // Detect user country (simplified)
 let ip = "";

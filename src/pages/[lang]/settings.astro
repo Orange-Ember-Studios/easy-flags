@@ -9,7 +9,7 @@ const { t, lang } = getTranslator(Astro.request);
 export const prerender = false;
 
 // Require authentication
-if (!requireAuth(Astro)) {
+if (!await requireAuth(Astro)) {
   return Astro.redirect(getLoginUrl(Astro));
 }
 ---

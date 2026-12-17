@@ -74,8 +74,10 @@ export default function AdvancedConfigurationView({
           credentials: "include",
         });
         if (response.ok) {
-          const data = await response.json();
-          setFeatures(data.features);
+          const data = (await response.json()) as {
+            features?: { scheduling: boolean; targeting: boolean };
+          };
+          setFeatures(data.features ?? null);
         }
       } catch (error) {
         console.error("Failed to fetch features:", error);

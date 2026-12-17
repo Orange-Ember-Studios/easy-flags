@@ -1,3 +1,4 @@
+import { authFetch } from "@/infrastructure/auth/auth-fetch";
 import { useState } from "react";
 import { useTranslate } from "@/infrastructure/i18n/context";
 import { Icon } from "@/components/react/shared/Icon";
@@ -30,7 +31,7 @@ const handleAcceptInvitation = async () => {
       ? { token }
       : { token, username, email, password };
 
-    const response = await fetch("/api/accept-invite", {
+    const response = await authFetch("/api/accept-invite", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -40,11 +41,11 @@ const handleAcceptInvitation = async () => {
     });
 
     if (!response.ok) {
-      const errorData = await response.json();
+      const errorData = await response.json() as any;
       throw new Error(errorData.message || t("invite.acceptError"));
     }
 
-    const data = await response.json();
+    const data = await response.json() as any;
     setSuccess(data.message || t("invite.acceptSuccess"));
     setToken("");
     setUsername("");

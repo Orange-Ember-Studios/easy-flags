@@ -1,79 +1,69 @@
-/**
- * API Handler - Space API Keys
- */
-
 import type { APIRoute } from "astro";
 import { getUserFromContext } from "@/utils/auth";
-import { unauthorizedResponse } from "@/utils/api";
-import { SpaceService } from "@application/services";
+import { unauthorizedResponse, forbiddenResponse } from "@/utils/api";
+import { checkSpaceAccessAuth, checkSpaceEditorAuth } from "@/utils/permissions";
+import { SpaceService, EnvironmentService } from "@application/services";
 
 export const prerender = false;
 
 export const GET: APIRoute = async (context) => {
-  const user = getUserFromContext(context);
+  const user = await getUserFromContext(context);
   if (!user) {
-    return new Response(JSON.stringify(unauthorizedResponse()), {
-      status: 401,
-    });
+    return new Response(JSON.stringify(unauthorizedResponse()), { status: 401 });
   }
-
   try {
-    const { params } = context;
-    const spaceSlug = params.spaceId as string;
-
-    // Verify space exists
+    const spaceSlug = context.params.spaceId as string;
     const spaceService = new SpaceService();
     const space = await spaceService.getSpaceBySlug(spaceSlug);
     if (!space) {
-      return new Response(JSON.stringify({ error: "Space not found" }), {
-        status: 404,
-      });
+      return new Response(JSON.stringify({ error: "Space not found" }), { status: 404 });
     }
-
-    // TODO: Implement API key retrieval from database
-    // For now, return empty array
-    return new Response(JSON.stringify([]), { status: 200 });
+    const access = await checkSpaceAccessAuth(context, space.id);
+    if (!access.isAuthorized) {
+      return new Response(JSON.stringify(forbiddenResponse()), { status: 403 });
+    }
+    const environmentService = new EnvironmentService();
+    const environments = await environmentService.getSpaceEnvironments(space.id);
+    const keys = environments
+      .filter((environment) => environment.api_key)
+      .map((environment) => ({
+        id: environment.id,
+        environment_id: environment.id,
+        environment_name: environment.name,
+        api_key: environment.api_key,
+      }));
+    return new Response(JSON.stringify(keys), { status: 200 });
   } catch (error) {
     return new Response(
-      JSON.stringify({
-        error: error instanceof Error ? error.message : "Internal server error",
-      }),
+      JSON.stringify({ error: error instanceof Error ? error.message : "Internal server error" }),
       { status: 500 },
     );
   }
 };
 
 export const POST: APIRoute = async (context) => {
-  const user = getUserFromContext(context);
+  const user = await getUserFromContext(context);
   if (!user) {
-    return new Response(JSON.stringify(unauthorizedResponse()), {
-      status: 401,
-    });
+    return new Response(JSON.stringify(unauthorizedResponse()), { status: 401 });
   }
-
   try {
-    const { params } = context;
-    const spaceSlug = params.spaceId as string;
-
-    // Verify space exists
+    const spaceSlug = context.params.spaceId as string;
     const spaceService = new SpaceService();
     const space = await spaceService.getSpaceBySlug(spaceSlug);
     if (!space) {
-      return new Response(JSON.stringify({ error: "Space not found" }), {
-        status: 404,
-      });
+      return new Response(JSON.stringify({ error: "Space not found" }), { status: 404 });
     }
-
-    // TODO: Implement API key creation
+    const editor = await checkSpaceEditorAuth(context, space.id);
+    if (!editor.isAuthorized) {
+      return new Response(JSON.stringify(forbiddenResponse()), { status: 403 });
+    }
     return new Response(
-      JSON.stringify({ error: "API keys not yet implemented" }),
+      JSON.stringify({ error: "Creating standalone API keys is not supported. Create or regenerate the key from the environment settings (environments.api_key)." }),
       { status: 501 },
     );
   } catch (error) {
     return new Response(
-      JSON.stringify({
-        error: error instanceof Error ? error.message : "Internal server error",
-      }),
+      JSON.stringify({ error: error instanceof Error ? error.message : "Internal server error" }),
       { status: 500 },
     );
   }

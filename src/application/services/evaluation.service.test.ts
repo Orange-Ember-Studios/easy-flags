@@ -21,12 +21,16 @@ describe("FlagEvaluationService", () => {
     mockFlagRepo = { findByFeatureAndEnvironment: vi.fn() };
     mockAdvancedConfigRepo = { findByFeatureFlagId: vi.fn() };
     mockTargetingRuleRepo = { findByFeatureFlagId: vi.fn() };
+    const mockApiKeyRepo = { findByKey: vi.fn().mockResolvedValue({ id: 1, environment_id: 1, key: "test-key" }) };
+    const mockEnvironmentRepo = { findById: vi.fn().mockResolvedValue({ id: 1, space_id: 1 }) };
 
     (getRepositoryRegistry as any).mockReturnValue({
       getFeatureRepository: () => mockFeatureRepo,
       getFeatureFlagRepository: () => mockFlagRepo,
       getAdvancedConfigRepository: () => mockAdvancedConfigRepo,
       getTargetingRuleRepository: () => mockTargetingRuleRepo,
+      getApiKeyRepository: () => mockApiKeyRepo,
+      getEnvironmentRepository: () => mockEnvironmentRepo,
     });
 
     service = new FlagEvaluationService();
@@ -70,15 +74,9 @@ describe("FlagEvaluationService", () => {
       mockFlagRepo.findByFeatureAndEnvironment.mockResolvedValue(flag);
       mockAdvancedConfigRepo.findByFeatureFlagId.mockResolvedValue(null);
 
-      // We need to find a user_id that hashes to < 50 and one that hashes to >= 50
-      // "user-1" -> hash calculation: 'u'(117) + 's'(115) + 'e'(101) + 'r'(114) + '-'(45) + '1'(49) = 541. 541 % 100 = 41. ( < 50)
-      // "user-2" -> hash calculation: 'u'(117) + 's'(115) + 'e'(101) + 'r'(114) + '-'(45) + '2'(50) = 542. 542 % 100 = 42. ( < 50)
-      // Wait, let's find one that is > 50. 
-      // "user-A" -> 117+115+101+114+45+65 = 557. 557 % 100 = 57. ( > 50)
-
-      const result1 = await service.evaluateFlag("rollout-feature", { spaceId: 1, environmentId: 1, apiKey: "test-key", userId: "user-1" });
-      const result2 = await service.evaluateFlag("rollout-feature", { spaceId: 1, environmentId: 1, apiKey: "test-key", userId: "user-1" });
-      const resultA = await service.evaluateFlag("rollout-feature", { spaceId: 1, environmentId: 1, apiKey: "test-key", userId: "user-A" });
+      const result1 = await service.evaluateFlag("rollout-feature", { spaceId: 1, environmentId: 1, apiKey: "test-key", userId: "user-3" });
+      const result2 = await service.evaluateFlag("rollout-feature", { spaceId: 1, environmentId: 1, apiKey: "test-key", userId: "user-3" });
+      const resultA = await service.evaluateFlag("rollout-feature", { spaceId: 1, environmentId: 1, apiKey: "test-key", userId: "user-1" });
 
       expect(result1.value).toBe(true);
       expect(result2.value).toBe(true);
@@ -231,8 +229,8 @@ describe("FlagEvaluationService", () => {
         created_at: "",
       };
 
-      mockFeatureRepo.findByKey.mockResolvedValue({ id: 1, key: "targeting-feature", space_id: 1 });
-      mockFlagRepo.findByFeatureAndEnvironment.mockResolvedValue({ id: 1, is_enabled: true, rollout_percentage: 100 });
+      mockFeatureRepo.findByKey.mockResolvedValue({ id: 1, key: "targeting-feature", space_id: 1, type: "boolean", default_value: "false" });
+      mockFlagRepo.findByFeatureAndEnvironment.mockResolvedValue({ id: 1, is_enabled: true, rollout_percentage: 100, value: "true" });
       mockAdvancedConfigRepo.findByFeatureFlagId.mockResolvedValue(null);
       mockTargetingRuleRepo.findByFeatureFlagId.mockResolvedValue([targetingRule]);
 
@@ -256,8 +254,8 @@ describe("FlagEvaluationService", () => {
         created_at: "",
       };
 
-      mockFeatureRepo.findByKey.mockResolvedValue({ id: 1, key: "targeting-feature", space_id: 1 });
-      mockFlagRepo.findByFeatureAndEnvironment.mockResolvedValue({ id: 1, is_enabled: true, rollout_percentage: 100 });
+      mockFeatureRepo.findByKey.mockResolvedValue({ id: 1, key: "targeting-feature", space_id: 1, type: "boolean", default_value: "false" });
+      mockFlagRepo.findByFeatureAndEnvironment.mockResolvedValue({ id: 1, is_enabled: true, rollout_percentage: 100, value: "true" });
       mockAdvancedConfigRepo.findByFeatureFlagId.mockResolvedValue(null);
       mockTargetingRuleRepo.findByFeatureFlagId.mockResolvedValue([targetingRule]);
 
@@ -273,3 +271,298 @@ describe("FlagEvaluationService", () => {
     });
   });
 });
+
+describe("FlagEvaluationService bug fixes", () => {
+  let service: FlagEvaluationService;
+  let mockFeatureRepo: any;
+  let mockFlagRepo: any;
+  let mockAdvancedConfigRepo: any;
+  let mockTargetingRuleRepo: any;
+  let mockApiKeyRepo: any;
+  let mockEnvironmentRepo: any;
+
+  const CTX = { spaceId: 1, environmentId: 2, apiKey: "sk_ok" };
+
+  function setup(opts: any = {}) {
+    mockFeatureRepo = { findByKey: vi.fn() };
+    mockFlagRepo = { findByFeatureAndEnvironment: vi.fn() };
+    mockAdvancedConfigRepo = { findByFeatureFlagId: vi.fn() };
+    mockTargetingRuleRepo = { findByFeatureFlagId: vi.fn() };
+    mockApiKeyRepo = { findByKey: vi.fn() };
+    mockEnvironmentRepo = { findById: vi.fn() };
+    (getRepositoryRegistry as any).mockReturnValue({
+      getFeatureRepository: () => mockFeatureRepo,
+      getFeatureFlagRepository: () => mockFlagRepo,
+      getAdvancedConfigRepository: () => mockAdvancedConfigRepo,
+      getTargetingRuleRepository: () => mockTargetingRuleRepo,
+      getApiKeyRepository: () => mockApiKeyRepo,
+      getEnvironmentRepository: () => mockEnvironmentRepo,
+    });
+    mockApiKeyRepo.findByKey.mockResolvedValue(
+      opts.apiKeyRow === undefined ? { id: 9, environment_id: 2, key: "sk_ok" } : opts.apiKeyRow,
+    );
+    mockEnvironmentRepo.findById.mockResolvedValue(
+      opts.environmentRow === undefined ? { id: 2, space_id: 1 } : opts.environmentRow,
+    );
+    mockFeatureRepo.findByKey.mockResolvedValue(
+      opts.feature === undefined
+        ? { id: 1, key: opts.featureKey || "rollout-feature", name: "F", type: "boolean", default_value: "false", space_id: 1, created_at: "", updated_at: "" }
+        : opts.feature,
+    );
+    mockFlagRepo.findByFeatureAndEnvironment.mockResolvedValue(
+      opts.flag === undefined
+        ? { id: 1, feature_id: 1, environment_id: 2, is_enabled: true, rollout_percentage: 100, created_at: "", updated_at: "" }
+        : opts.flag,
+    );
+    mockAdvancedConfigRepo.findByFeatureFlagId.mockResolvedValue(opts.advancedConfig ?? null);
+    mockTargetingRuleRepo.findByFeatureFlagId.mockResolvedValue(opts.rules ?? []);
+    service = new FlagEvaluationService();
+  }
+
+  it("EVAL-02 rejects unknown api key", async () => {
+    setup({ apiKeyRow: null });
+    const result = await service.evaluateFlag("rollout-feature", { ...CTX, apiKey: "***" });
+    expect(result.error).toContain("Unauthorized");
+    expect(result.featureId).toBeUndefined();
+  });
+
+  it("EVAL-02 rejects api key from another environment", async () => {
+    setup({ apiKeyRow: { id: 9, environment_id: 99, key: "sk_other" } });
+    const result = await service.evaluateFlag("rollout-feature", { ...CTX, apiKey: "sk_other" });
+    expect(result.error).toContain("Unauthorized");
+  });
+
+  it("EVAL-02 rejects api key whose environment belongs to another space", async () => {
+    setup({ environmentRow: { id: 2, space_id: 777 } });
+    const result = await service.evaluateFlag("rollout-feature", { ...CTX, spaceId: 1 });
+    expect(result.error).toContain("Unauthorized");
+  });
+
+  it("EVAL-03 excluded user does not get default_value payload", async () => {
+    setup({
+      flag: { id: 1, feature_id: 1, environment_id: 2, is_enabled: true, rollout_percentage: 50, value: "false", created_at: "", updated_at: "" },
+      advancedConfig: { id: 1, feature_flag_id: 1, rollout_percentage: 50, scheduling_enabled: false, default_value: "true", created_at: "", updated_at: "" },
+    });
+    const result = await service.evaluateFlag("rollout-feature", { ...CTX, userId: "user-1" });
+    expect(result.value).toBe(false);
+  });
+
+  it("EVAL-03 included user gets payload from default_value", async () => {
+    setup({
+      flag: { id: 1, feature_id: 1, environment_id: 2, is_enabled: true, rollout_percentage: 100, value: "false", created_at: "", updated_at: "" },
+      advancedConfig: { id: 1, feature_flag_id: 1, rollout_percentage: 100, scheduling_enabled: false, default_value: "true", created_at: "", updated_at: "" },
+    });
+    const result = await service.evaluateFlag("rollout-feature", { ...CTX, userId: "user-1" });
+    expect(result.value).toBe(true);
+  });
+
+  it("EVAL-04 anonymous rollout without stable id is deterministic false for <100", async () => {
+    setup({
+      flag: { id: 1, feature_id: 1, environment_id: 2, is_enabled: true, rollout_percentage: 50, created_at: "", updated_at: "" },
+    });
+    const r1 = await service.evaluateFlag("rollout-feature", { ...CTX });
+    const r2 = await service.evaluateFlag("rollout-feature", { ...CTX });
+    expect(r1.value).toBe(false);
+    expect(r2.value).toBe(false);
+  });
+
+  it("EVAL-04 anonymous rollout uses stable context identifier when provided", async () => {
+    setup({
+      flag: { id: 1, feature_id: 1, environment_id: 2, is_enabled: true, rollout_percentage: 50, created_at: "", updated_at: "" },
+    });
+    const r1 = await service.evaluateFlag("rollout-feature", { ...CTX, customContext: { anon_id: "anon-1" } });
+    const r2 = await service.evaluateFlag("rollout-feature", { ...CTX, customContext: { anon_id: "anon-1" } });
+    expect(r1.value).toBe(true);
+    expect(r2.value).toBe(true);
+  });
+
+  it("EVAL-05 string flag keeps numeric-looking value as string", async () => {
+    setup({
+      feature: { id: 1, key: "string-feature", name: "S", type: "string", default_value: "42", space_id: 1, created_at: "", updated_at: "" },
+      flag: { id: 1, feature_id: 1, environment_id: 2, is_enabled: true, rollout_percentage: 100, value: "42", created_at: "", updated_at: "" },
+    });
+    const result = await service.evaluateFlag("string-feature", { ...CTX, userId: "user-1" });
+    expect(result.value).toBe("42");
+  });
+
+  it("EVAL-05 string flag keeps 'true' as string", async () => {
+    setup({
+      feature: { id: 1, key: "string-feature", name: "S", type: "string", default_value: "true", space_id: 1, created_at: "", updated_at: "" },
+      flag: { id: 1, feature_id: 1, environment_id: 2, is_enabled: true, rollout_percentage: 100, value: "true", created_at: "", updated_at: "" },
+    });
+    const result = await service.evaluateFlag("string-feature", { ...CTX, userId: "user-1" });
+    expect(result.value).toBe("true");
+  });
+
+  it("EVAL-05 json flag parses object payload", async () => {
+    setup({
+      feature: { id: 1, key: "json-feature", name: "J", type: "json", default_value: "{}", space_id: 1, created_at: "", updated_at: "" },
+      flag: { id: 1, feature_id: 1, environment_id: 2, is_enabled: true, rollout_percentage: 100, value: '{"theme":"dark"}', created_at: "", updated_at: "" },
+    });
+    const result = await service.evaluateFlag("json-feature", { ...CTX, userId: "user-1" });
+    expect(result.value).toEqual({ theme: "dark" });
+  });
+
+  it("EVAL-05 json flag with invalid JSON falls back to raw string", async () => {
+    setup({
+      feature: { id: 1, key: "json-feature", name: "J", type: "json", default_value: "{}", space_id: 1, created_at: "", updated_at: "" },
+      flag: { id: 1, feature_id: 1, environment_id: 2, is_enabled: true, rollout_percentage: 100, value: "not-json", created_at: "", updated_at: "" },
+    });
+    const result = await service.evaluateFlag("json-feature", { ...CTX, userId: "user-1" });
+    expect(result.value).toBe("not-json");
+  });
+
+  it("EVAL-05 boolean flag parses 'false' payload for included user", async () => {
+    setup({
+      flag: { id: 1, feature_id: 1, environment_id: 2, is_enabled: true, rollout_percentage: 100, value: "false", created_at: "", updated_at: "" },
+    });
+    const result = await service.evaluateFlag("rollout-feature", { ...CTX, userId: "user-1" });
+    expect(result.value).toBe(false);
+  });
+
+  it("EVAL-05 empty default_value does not fall through via || semantics", async () => {
+    setup({
+      feature: { id: 1, key: "string-feature", name: "S", type: "string", default_value: "fallback", space_id: 1, created_at: "", updated_at: "" },
+      flag: { id: 1, feature_id: 1, environment_id: 2, is_enabled: true, rollout_percentage: 100, value: "flag-value", created_at: "", updated_at: "" },
+      advancedConfig: { id: 1, feature_flag_id: 1, rollout_percentage: 100, scheduling_enabled: false, default_value: "", created_at: "", updated_at: "" },
+    });
+    const result = await service.evaluateFlag("string-feature", { ...CTX, userId: "user-1" });
+    expect(result.value).toBe("");
+  });
+
+  it("EVAL-06 anagrams fall in different buckets", async () => {
+    setup({
+      flag: { id: 1, feature_id: 1, environment_id: 2, is_enabled: true, rollout_percentage: 80, created_at: "", updated_at: "" },
+    });
+    const a = await service.evaluateFlag("rollout-feature", { ...CTX, userId: "user-12" });
+    const b = await service.evaluateFlag("rollout-feature", { ...CTX, userId: "user-21" });
+    expect(a.value).toBe(false);
+    expect(b.value).toBe(true);
+  });
+
+  it("EVAL-06 flag key seeds the bucket", async () => {
+    setup({
+      feature: { id: 1, key: "other-feature", name: "O", type: "boolean", default_value: "false", space_id: 1, created_at: "", updated_at: "" },
+      flag: { id: 1, feature_id: 1, environment_id: 2, is_enabled: true, rollout_percentage: 20, created_at: "", updated_at: "" },
+    });
+    const result = await service.evaluateFlag("other-feature", { ...CTX, userId: "user-1" });
+    expect(result.value).toBe(false);
+  });
+
+  it("EVAL-07 naive schedule time is interpreted as UTC", async () => {
+    setup({
+      flag: { id: 1, feature_id: 1, environment_id: 2, is_enabled: true, rollout_percentage: 100, created_at: "", updated_at: "" },
+      advancedConfig: { id: 1, feature_flag_id: 1, rollout_percentage: 100, scheduling_enabled: true, schedule_start_date: "2099-01-01", schedule_start_time: "09:00:00", default_value: "true", created_at: "", updated_at: "" },
+    });
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2099-01-01T08:00:00Z"));
+    try {
+      const before = await service.evaluateFlag("rollout-feature", { ...CTX, userId: "user-1" });
+      expect(before.value).toBe(false);
+      vi.setSystemTime(new Date("2099-01-01T09:00:00Z"));
+      const at = await service.evaluateFlag("rollout-feature", { ...CTX, userId: "user-1" });
+      expect(at.value).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("EVAL-08 rollout window in the future excludes everyone", async () => {
+    setup({
+      flag: { id: 1, feature_id: 1, environment_id: 2, is_enabled: true, rollout_percentage: 100, created_at: "", updated_at: "" },
+      advancedConfig: { id: 1, feature_flag_id: 1, rollout_percentage: 100, rollout_start_date: "2099-01-02", scheduling_enabled: false, default_value: "true", created_at: "", updated_at: "" },
+    });
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2099-01-01T12:00:00Z"));
+    try {
+      const result = await service.evaluateFlag("rollout-feature", { ...CTX, userId: "user-1" });
+      expect(result.value).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("EVAL-08 rollout window in the past excludes everyone", async () => {
+    setup({
+      flag: { id: 1, feature_id: 1, environment_id: 2, is_enabled: true, rollout_percentage: 100, created_at: "", updated_at: "" },
+      advancedConfig: { id: 1, feature_flag_id: 1, rollout_percentage: 100, rollout_end_date: "2098-12-31", scheduling_enabled: false, default_value: "true", created_at: "", updated_at: "" },
+    });
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2099-01-01T12:00:00Z"));
+    try {
+      const result = await service.evaluateFlag("rollout-feature", { ...CTX, userId: "user-1" });
+      expect(result.value).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("EVAL-09 greater_than falls back to lexicographic comparison", async () => {
+    setup({
+      rules: [{ id: 1, feature_flag_id: 1, rule_type: "user_segment", rule_value: "alpha", operator: "greater_than", created_at: "" }],
+    });
+    const result = await service.evaluateFlag("rollout-feature", { ...CTX, userId: "user-1", customContext: { segment: "beta-testers" } });
+    expect(result.value).toBe(true);
+  });
+
+  it("EVAL-09 greater_than numeric still compares numerically", async () => {
+    setup({
+      rules: [{ id: 1, feature_flag_id: 1, rule_type: "user_id", rule_value: "20", operator: "greater_than", created_at: "" }],
+    });
+    const result = await service.evaluateFlag("rollout-feature", { ...CTX, userId: "100" });
+    expect(result.value).toBe(true);
+  });
+
+  it("EVAL-09 email_domain equals is case-insensitive", async () => {
+    setup({
+      rules: [{ id: 1, feature_flag_id: 1, rule_type: "email_domain", rule_value: "example.com", operator: "equals", created_at: "" }],
+    });
+    const result = await service.evaluateFlag("rollout-feature", { ...CTX, userId: "user-1", customContext: { email: "Test@Example.COM" } });
+    expect(result.value).toBe(true);
+  });
+
+  it("EVAL-10 percentage rule without userId uses stable anon bucket not literal anonymous", async () => {
+    setup({
+      rules: [{ id: 1, feature_flag_id: 1, rule_type: "percentage", rule_value: "50", operator: "equals", created_at: "" }],
+    });
+    const r1 = await service.evaluateFlag("targeting-feature", { ...CTX });
+    const r2 = await service.evaluateFlag("targeting-feature", { ...CTX });
+    expect(r1.value).toBe(false);
+    expect(r2.value).toBe(false);
+  });
+
+  it("EVAL-10 percentage rule with anon_id uses that identifier", async () => {
+    setup({
+      rules: [{ id: 1, feature_flag_id: 1, rule_type: "percentage", rule_value: "50", operator: "equals", created_at: "" }],
+    });
+    const result = await service.evaluateFlag("targeting-feature", { ...CTX, customContext: { anon_id: "anon-1" } });
+    expect(result.value).toBe(true);
+  });
+
+  it("EVAL-10 percentage rule ignores non-equals operators", async () => {
+    setup({
+      rules: [{ id: 1, feature_flag_id: 1, rule_type: "percentage", rule_value: "50", operator: "greater_than", created_at: "" }],
+    });
+    const result = await service.evaluateFlag("targeting-feature", { ...CTX, userId: "user-1" });
+    expect(result.value).toBe(false);
+  });
+
+  it("EVAL-13 result reports inclusion separately from payload", async () => {
+    setup({
+      feature: { id: 1, key: "json-feature", name: "J", type: "json", default_value: "{}", space_id: 1, created_at: "", updated_at: "" },
+      flag: { id: 1, feature_id: 1, environment_id: 2, is_enabled: true, rollout_percentage: 100, value: '{"theme":"dark"}', created_at: "", updated_at: "" },
+    });
+    const result = await service.evaluateFlag("json-feature", { ...CTX, userId: "user-1" });
+    expect(result.included).toBe(true);
+    expect(result.value).toEqual({ theme: "dark" });
+  });
+
+  it("EVAL-13 excluded result reports included=false", async () => {
+    setup({
+      flag: { id: 1, feature_id: 1, environment_id: 2, is_enabled: false, rollout_percentage: 100, created_at: "", updated_at: "" },
+    });
+    const result = await service.evaluateFlag("rollout-feature", { ...CTX, userId: "user-1" });
+    expect(result.included).toBe(false);
+  });
+});
+

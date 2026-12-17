@@ -4,6 +4,7 @@
  */
 
 import { getRepositoryRegistry } from "@infrastructure/registry";
+import { getDatabase } from "@/lib/db";
 import type {
   PricingPlan,
   CreatePricingPlanDTO,
@@ -418,6 +419,61 @@ export class PricingService {
   /**
    * Get the pricing limit for a space (based on the space owner's subscription)
    */
+  private isSubscriptionEntitled(subscription: {
+    status?: string;
+    trial_end_date?: string | null;
+    current_period_end?: string | null;
+  } | null | undefined): boolean {
+    if (!subscription) return false;
+    if (subscription.current_period_end) {
+      return new Date(subscription.current_period_end).getTime() >= Date.now();
+    }
+    if (subscription.status === "active") return true;
+    if (subscription.status === "trial") {
+      if (!subscription.trial_end_date) return true;
+      return new Date(subscription.trial_end_date).getTime() >= Date.now();
+    }
+    return false;
+  }
+
+  private async getEffectiveSpaceSubscription(spaceId: number) {
+    const registry = getRepositoryRegistry();
+    const db = await getDatabase();
+    const result = await db.execute({
+      sql: "SELECT pricing_plan_id, status, current_period_start, current_period_end FROM space_subscriptions WHERE space_id = ?",
+      args: [spaceId],
+    });
+    const row = result.rows[0] as
+      | {
+          pricing_plan_id?: number;
+          status?: string;
+          current_period_start?: string | null;
+          current_period_end?: string | null;
+        }
+      | undefined;
+    if (row && typeof row.pricing_plan_id === "number") {
+      return {
+        pricing_plan_id: row.pricing_plan_id,
+        status: row.status ?? "active",
+        current_period_start: row.current_period_start ?? undefined,
+        current_period_end: row.current_period_end ?? undefined,
+      };
+    }
+    const space = await registry.getSpaceRepository().findById(spaceId);
+    if (!space) return null;
+    const userSubscription = await registry
+      .getUserSubscriptionRepository()
+      .findByUserId(space.owner_id);
+    if (!userSubscription) return null;
+    return {
+      pricing_plan_id: userSubscription.pricing_plan_id,
+      status: userSubscription.status,
+      current_period_start: userSubscription.current_period_start,
+      current_period_end: userSubscription.current_period_end,
+      trial_end_date: userSubscription.trial_end_date,
+    };
+  }
+
   async getSpaceLimit(
     spaceId: number,
     limitName: string,
@@ -430,18 +486,18 @@ export class PricingService {
     const space = await spaceRepo.findById(spaceId);
     if (!space) return null;
 
-    const subscription = await subRepo.findByUserId(space.owner_id);
-    if (!subscription) {
-      // Default to Lab (Free) plan limits if no subscription
+    const subscription = await this.getEffectiveSpaceSubscription(spaceId);
+
+    if (!this.isSubscriptionEntitled(subscription)) {
       const labPlan = await registry.getPricingPlanRepository().findBySlug("lab");
       if (!labPlan) return null;
-      
+
       const limit = await limitRepo.findLimitByPlanAndName(labPlan.id, limitName);
       return limit ? limit.limit_value : null;
     }
 
     const limit = await limitRepo.findLimitByPlanAndName(
-      subscription.pricing_plan_id,
+      subscription!.pricing_plan_id,
       limitName,
     );
     return limit ? limit.limit_value : null;
@@ -462,10 +518,10 @@ export class PricingService {
     const space = await spaceRepo.findById(spaceId);
     if (!space) return false;
 
-    const subscription = await subRepo.findByUserId(space.owner_id);
-    
+    const subscription = await this.getEffectiveSpaceSubscription(spaceId);
+
     let planSlug: string;
-    if (!subscription) {
+    if (!subscription || !this.isSubscriptionEntitled(subscription)) {
       planSlug = "lab";
     } else {
       const plan = await planRepo.findById(subscription.pricing_plan_id);

@@ -62,7 +62,10 @@ export default function PerformanceMetricsView({
       const response = await fetch(`/api/analytics/performance?${params}`);
       if (!response.ok) throw new Error(t('analytics.failedFetchPerformance'));
 
-      const data = await response.json();
+      const data = (await response.json()) as {
+        environments?: EnvironmentPerformance[];
+        timeSeries?: PerformanceData[];
+      };
       setEnvMetrics(data.environments || []);
       setTimeSeriesData(data.timeSeries || []);
       setError(null);

@@ -1,3 +1,4 @@
+import { authFetch } from "@/infrastructure/auth/auth-fetch";
 import React, { useEffect, useState } from "react";
 import { Icon } from "@/components/react/shared/Icon";
 
@@ -77,9 +78,9 @@ export const LimitsSection: React.FC<LimitsSectionProps> = ({ subscription, t })
     let mounted = true;
     (async () => {
       try {
-        const res = await fetch(`/api/pricing/${planSlug}`);
+        const res = await authFetch(`/api/pricing/${planSlug}`);
         if (!res.ok) return;
-        const json = await res.json();
+        const json = await res.json() as any;
         const plan = json?.data;
         const limitsArr = plan?.limits || [];
 
@@ -115,9 +116,9 @@ export const LimitsSection: React.FC<LimitsSectionProps> = ({ subscription, t })
 
     (async () => {
       try {
-        const spacesRes = await fetch(`/api/spaces`, { credentials: "include" });
+        const spacesRes = await authFetch(`/api/spaces`, { credentials: "include" });
         if (!spacesRes.ok) return;
-        const spacesJson = await spacesRes.json();
+        const spacesJson = await spacesRes.json() as any;
         const spaces = spacesJson?.data || spacesJson;
         if (!Array.isArray(spaces) || spaces.length === 0) return;
         const space = spaces[0];
@@ -125,16 +126,16 @@ export const LimitsSection: React.FC<LimitsSectionProps> = ({ subscription, t })
 
         // Parallel fetch counts
         const [featuresRes, envsRes, membersRes] = await Promise.all([
-          fetch(`/api/spaces/${slug}/features`, { credentials: "include" }),
-          fetch(`/api/spaces/${slug}/environments`, { credentials: "include" }),
-          fetch(`/api/spaces/${slug}/team-members`, { credentials: "include" }),
+          authFetch(`/api/spaces/${slug}/features`, { credentials: "include" }),
+          authFetch(`/api/spaces/${slug}/environments`, { credentials: "include" }),
+          authFetch(`/api/spaces/${slug}/team-members`, { credentials: "include" }),
         ]);
 
-        const [featuresJson, envsJson, membersJson] = await Promise.all([
+        const [featuresJson, envsJson, membersJson] = (await Promise.all([
           featuresRes.ok ? featuresRes.json() : null,
           envsRes.ok ? envsRes.json() : null,
           membersRes.ok ? membersRes.json() : null,
-        ]);
+        ])) as any[];
 
         const features = Array.isArray(featuresJson) ? featuresJson : featuresJson?.data || [];
         const envs = Array.isArray(envsJson) ? envsJson : envsJson?.data || [];

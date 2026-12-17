@@ -1,3 +1,4 @@
+import { authFetch } from "@/infrastructure/auth/auth-fetch";
 import { useState, useEffect, useCallback } from "react";
 import { Modal } from "@/components/react/shared/Modals";
 import { useTranslate } from "@/infrastructure/i18n/context";
@@ -99,7 +100,7 @@ export default function PermissionsView({
     try {
       setIsLoading(true);
       setError(null);
-      const response = await fetch(`/api/spaces/${spaceId}/team-members`, {
+      const response = await authFetch(`/api/spaces/${spaceId}/team-members`, {
         credentials: "include",
       });
 
@@ -107,7 +108,7 @@ export default function PermissionsView({
         throw new Error(t('permissions.fetchError'));
       }
 
-      const data = await response.json();
+      const data = await response.json() as any;
       const spaceMembers: SpaceMemberAPI[] = Array.isArray(data)
         ? data
         : data.data || [];
@@ -137,11 +138,11 @@ export default function PermissionsView({
 const fetchSpaceInfo = useCallback(async () => {
   if (!spaceId) return;
   try {
-    const spaceRes = await fetch(`/api/spaces/${spaceId}`, {
+    const spaceRes = await authFetch(`/api/spaces/${spaceId}`, {
       credentials: "include",
     });
     if (!spaceRes.ok) throw new Error(t('permissions.spaceError'));
-    const spaceData = await spaceRes.json();
+    const spaceData = await spaceRes.json() as any;
     setSpace(spaceData.data || spaceData);
   } catch (err) {
     console.error("Error fetching space info:", err);
@@ -151,7 +152,7 @@ const fetchSpaceInfo = useCallback(async () => {
 const fetchPendingInvitations = useCallback(async () => {
   if (!spaceId) return;
   try {
-    const response = await fetch(`/api/pending-invitations`, {
+    const response = await authFetch(`/api/pending-invitations`, {
       credentials: "include",
     });
 
@@ -159,7 +160,7 @@ const fetchPendingInvitations = useCallback(async () => {
       throw new Error(t('permissions.fetchError'));
     }
 
-    const data = await response.json();
+    const data = await response.json() as any;
     const pendingInvites: PendingInvitation[] = Array.isArray(data)
       ? data
       : data.data || [];
@@ -188,7 +189,7 @@ useEffect(() => {
       setIsInviting(true);
       setError(null);
 
-      const response = await fetch(`/api/spaces/${spaceId}/team-members`, {
+      const response = await authFetch(`/api/spaces/${spaceId}/team-members`, {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
@@ -199,7 +200,7 @@ useEffect(() => {
       });
 
       if (!response.ok) {
-        const err = await response.json();
+        const err = await response.json() as any;
         throw new Error(err.error || t('permissions.inviteError'));
       }
 
@@ -228,7 +229,7 @@ useEffect(() => {
       setIsSaving(true);
       setError(null);
 
-      const response = await fetch(
+      const response = await authFetch(
         `/api/spaces/${spaceId}/team-members/${selectedMemberForEdit.id}`,
         {
           method: "PUT",
@@ -241,7 +242,7 @@ useEffect(() => {
       );
 
       if (!response.ok) {
-        const err = await response.json();
+        const err = await response.json() as any;
         throw new Error(err.error || t('permissions.updateError'));
       }
 
@@ -263,7 +264,7 @@ const handleRemoveMember = async (memberId: number) => {
     setIsSaving(true);
     setError(null);
 
-    const response = await fetch(
+    const response = await authFetch(
       `/api/spaces/${spaceId}/team-members/${memberId}`,
       {
         method: "DELETE",
@@ -272,7 +273,7 @@ const handleRemoveMember = async (memberId: number) => {
     );
 
     if (!response.ok) {
-      const err = await response.json();
+      const err = await response.json() as any;
       throw new Error(err.error || t('permissions.removeError'));
     }
 
@@ -295,7 +296,7 @@ const handleRemoveInvitation = async (invitationId: number) => {
     setIsSaving(true);
     setError(null);
 
-    const response = await fetch(
+    const response = await authFetch(
       `/api/pending-invitations/${invitationId}`,
       {
         method: "DELETE",
@@ -304,7 +305,7 @@ const handleRemoveInvitation = async (invitationId: number) => {
     );
 
     if (!response.ok) {
-      const err = await response.json();
+      const err = await response.json() as any;
       throw new Error(err.error || t('permissions.removeError'));
     }
 

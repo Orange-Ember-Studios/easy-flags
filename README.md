@@ -28,9 +28,43 @@ pnpm run dev
 # Build for production
 pnpm run build
 
-# Start production server
-pnpm run start
+# Start production server (Cloudflare Workers via Wrangler)
+pnpm run dev
 ```
+
+## ☁️ Deployment (Cloudflare Workers + D1)
+
+Production target is Cloudflare Workers (`@astrojs/cloudflare`) with a D1 database binding named `DB`. Local development and tests continue to use the LibSQL `file:` driver.
+
+### Database
+
+```bash
+# Remote D1 schema + seed (idempotent)
+pnpm db:init:remote
+
+# Local LibSQL file (existing flow)
+pnpm db:init
+
+# Verify remote row counts
+pnpm db:counts:remote
+```
+
+### Deploy preview (workers.dev)
+
+```bash
+pnpm build
+npx wrangler deploy
+```
+
+Secrets are configured with `wrangler secret put` (names only):
+
+- `JWT_SECRET` (required)
+- `WOMPI_PRIVATE_KEY`, `WOMPI_INTEGRITY_SECRET`, `WOMPI_EVENT_SECRET` (placeholders until production values are set)
+- `RESEND_API_KEY` (optional)
+
+Non-secret vars (`SITE_URL`, `PUBLIC_WOMPI_PUBLIC_KEY`, `WOMPI_PUBLIC_KEY`, `EMAIL_FROM`) live in `wrangler.jsonc` under `vars`.
+
+> Domain flip (`easy-flags.orangeember.com`) is a separate, owner-approved step: add the custom domain/route in Cloudflare, set production secrets, and remove the Vercel project settings.
 
 ## 🌟 Key Features
 

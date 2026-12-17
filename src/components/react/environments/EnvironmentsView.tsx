@@ -113,8 +113,10 @@ export default function EnvironmentsView({
         credentials: "include",
       });
       if (response.ok) {
-        const data = await response.json();
-        setLimits(data.limits);
+        const data = (await response.json()) as {
+          limits?: { max_flags: number | null; max_environments: number | null };
+        };
+        setLimits(data.limits ?? null);
       }
     } catch (error) {
       console.error("Failed to fetch limits:", error);
@@ -131,8 +133,8 @@ export default function EnvironmentsView({
         credentials: "include",
       });
       if (response.ok) {
-        const data = await response.json();
-        const envs = (Array.isArray(data) ? data : []).map((env: any) => ({
+        const data = (await response.json()) as Environment[];
+        const envs = (Array.isArray(data) ? data : []).map((env) => ({
           ...env,
           type: env.type || "other",
         }));
@@ -175,7 +177,7 @@ export default function EnvironmentsView({
       });
 
       if (response.ok) {
-        const newEnv = await response.json();
+        const newEnv = (await response.json()) as Environment;
         setEnvironments([...environments, newEnv]);
         resetForms();
       } else {
@@ -210,7 +212,7 @@ export default function EnvironmentsView({
       );
 
       if (response.ok) {
-        const updatedEnv = await response.json();
+        const updatedEnv = (await response.json()) as Environment;
         setEnvironments(
           environments.map((env) =>
             env.id === editingEnv.id ? updatedEnv : env,

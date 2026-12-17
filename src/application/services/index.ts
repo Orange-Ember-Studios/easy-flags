@@ -11,6 +11,16 @@ import { LimitService } from "./limit.service";
 import { EmailService } from "./email.service";
 
 export { FlagEvaluationService, PaymentService, PricingService, LimitService, EmailService };
+export {
+  redeemCodeForSpace,
+  resolveSpaceForRedeem,
+  getPayOrigin,
+  addCalendarPeriod,
+  formatDbDateTime,
+  decodeCodeGame,
+  RedeemError,
+} from "./redeem.service";
+export type { RedeemCodeResult, RedeemPeriod, RedeemPlanSlug } from "./redeem.service";
 import type {
   Space,
   Feature,
@@ -158,8 +168,12 @@ export class EnvironmentService {
   ): Promise<Environment> {
     const pricingService = PricingService.getInstance();
     const limit = await pricingService.getSpaceLimit(spaceId, "max_environments");
-    
-    if (limit !== null && limit !== -1) {
+
+    if (limit === null) {
+      throw new Error("Environment limit not configured for this space. Please upgrade your plan.");
+    }
+
+    if (limit !== -1) {
       const currentEnvs = await this.getSpaceEnvironments(spaceId);
       if (currentEnvs.length >= limit) {
         throw new Error(`Environment limit reached for this space (${limit}). Please upgrade your plan.`);
@@ -213,8 +227,12 @@ export class FeatureService {
   ): Promise<Feature> {
     const pricingService = PricingService.getInstance();
     const limit = await pricingService.getSpaceLimit(spaceId, "max_flags");
-    
-    if (limit !== null && limit !== -1) {
+
+    if (limit === null) {
+      throw new Error("Feature flag limit not configured for this space. Please upgrade your plan.");
+    }
+
+    if (limit !== -1) {
       const currentFeatures = await this.getSpaceFeatures(spaceId);
       if (currentFeatures.length >= limit) {
         throw new Error(`Feature flag limit reached for this space (${limit}). Please upgrade your plan.`);

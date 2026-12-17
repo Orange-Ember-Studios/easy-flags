@@ -1,3 +1,4 @@
+import { authFetch } from "@/infrastructure/auth/auth-fetch";
 import { useState, useEffect } from "react";
 import { useTranslate } from "@/infrastructure/i18n/context";
 import type { AvailableLanguages } from "@/infrastructure/i18n/locales";
@@ -44,13 +45,13 @@ export default function FeaturesPermissionsView({
   const fetchPermissions = async () => {
     try {
       setIsLoading(true);
-      const response = await fetch("/api/system/permissions", {
+      const response = await authFetch("/api/system/permissions", {
         method: "GET",
         credentials: "include",
       });
 
       if (!response.ok) {
-        const data = await response.json();
+        const data = await response.json() as any;
         setMessage({
           type: "error",
           text: data.error || t('globalPermissions.fetchError'),
@@ -58,11 +59,11 @@ export default function FeaturesPermissionsView({
         return;
       }
 
-      const data = await response.json();
+      const data = await response.json() as any;
       setPermissions(data.permissions);
 
       // Fetch available features
-      const rolesResponse = await fetch("/api/system/permissions", {
+      const rolesResponse = await authFetch("/api/system/permissions", {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
@@ -70,7 +71,7 @@ export default function FeaturesPermissionsView({
       });
 
       if (rolesResponse.ok) {
-        const rolesData = await rolesResponse.json();
+        const rolesData = await rolesResponse.json() as any;
         setAvailableFeatures(rolesData.availableFeatures);
       }
 
@@ -150,7 +151,7 @@ export default function FeaturesPermissionsView({
 
       // Remove features
       for (const feature of roleChanges.removed) {
-        const response = await fetch("/api/system/permissions", {
+        const response = await authFetch("/api/system/permissions", {
           method: "POST",
           credentials: "include",
           headers: { "Content-Type": "application/json" },
@@ -170,7 +171,7 @@ export default function FeaturesPermissionsView({
 
       // Add features
       for (const feature of roleChanges.added) {
-        const response = await fetch("/api/system/permissions", {
+        const response = await authFetch("/api/system/permissions", {
           method: "POST",
           credentials: "include",
           headers: { "Content-Type": "application/json" },

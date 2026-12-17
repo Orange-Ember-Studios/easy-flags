@@ -26,7 +26,7 @@ export const prerender = false;
  * GET - Retrieve all feature permissions or permissions for a specific role
  */
 export const GET: APIRoute = async (context) => {
-  const user = getUserFromContext(context);
+  const user = await getUserFromContext(context);
 
   if (!user) {
     return new Response(JSON.stringify(unauthorizedResponse()), {
@@ -113,7 +113,7 @@ export const GET: APIRoute = async (context) => {
  * POST - Manage feature permissions (assign or remove)
  */
 export const POST: APIRoute = async (context) => {
-  const user = getUserFromContext(context);
+  const user = await getUserFromContext(context);
 
   if (!user) {
     return new Response(JSON.stringify(unauthorizedResponse()), {

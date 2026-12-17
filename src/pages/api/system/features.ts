@@ -10,7 +10,7 @@ interface FeaturePermissionsRequest {
 }
 
 export const GET: APIRoute = async (context) => {
-  const user = getUserFromContext(context);
+  const user = await getUserFromContext(context);
 
   if (!user) {
     return new Response(JSON.stringify(unauthorizedResponse()), {
@@ -65,7 +65,7 @@ export const GET: APIRoute = async (context) => {
 };
 
 export const POST: APIRoute = async (context) => {
-  const user = getUserFromContext(context);
+  const user = await getUserFromContext(context);
 
   if (!user) {
     return new Response(JSON.stringify(unauthorizedResponse()), {

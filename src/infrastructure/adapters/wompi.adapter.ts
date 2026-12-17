@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { EnvManager } from "@/lib/env";
 import type { PaymentGateway } from "@application/ports/repositories";
 
 export interface WompiWidgetConfig {
@@ -29,8 +30,6 @@ export interface WompiWidgetConfig {
     country: string; // ISO 3166-1 alpha-2 (e.g., 'CO')
   };
 }
-
-import { EnvManager } from "@/lib/env";
 
 export class WompiPaymentGateway implements PaymentGateway {
   private readonly publicKey: string;
@@ -76,7 +75,7 @@ export class WompiPaymentGateway implements PaymentGateway {
       },
     });
 
-    const result = await response.json();
+    const result = (await response.json()) as any;
     if (!response.ok) {
       throw new Error(`Wompi Get Transaction Error: ${JSON.stringify(result.error || result)}`);
     }
@@ -94,7 +93,7 @@ export class WompiPaymentGateway implements PaymentGateway {
       const error = await response.json();
       throw new Error(`Failed to fetch merchant info: ${JSON.stringify(error)}`);
     }
-    return (await response.json()).data;
+    return ((await response.json()) as any).data;
   }
 
   /**
@@ -118,7 +117,7 @@ export class WompiPaymentGateway implements PaymentGateway {
       body: JSON.stringify(payload),
     });
 
-    const result = await response.json();
+    const result = (await response.json()) as any;
     if (!response.ok) {
       throw new Error(`Wompi Transaction Error: ${JSON.stringify(result.error || result)}`);
     }
@@ -135,7 +134,7 @@ export class WompiPaymentGateway implements PaymentGateway {
     amountInCents: number,
     currency: string,
   ): string {
-    const secret = import.meta.env.WOMPI_INTEGRITY_SECRET || this.integritySecret;
+    const secret = EnvManager.get("WOMPI_INTEGRITY_SECRET") || this.integritySecret;
 
     if (!secret) {
       console.warn("Wompi integrity secret is not configured. Signature might be invalid.");

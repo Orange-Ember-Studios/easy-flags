@@ -180,7 +180,7 @@ describe("PaymentService", () => {
         acceptance_token: "acc-123",
         personal_data_auth_token: "priv-123",
         reference: "test-ref-123",
-        amountInCents: 2900000,
+        amountInCents: 29000,
         currency: "COP",
         customerData: {
           email: "test@example.com",
@@ -305,6 +305,7 @@ describe("PaymentService", () => {
 
       mockPaymentGateway.verifyWebhookSignature.mockReturnValue(true);
       mockPaymentRepo.findByReference.mockResolvedValue(transaction);
+      mockPaymentRepo.findById.mockResolvedValue(transaction);
 
       const result = await service.handleWebhook(declinedPayload, mockSignature);
 
@@ -316,6 +317,211 @@ describe("PaymentService", () => {
         status: "DECLINED",
       });
       expect(mockPricingService.assignPlanToUser).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("PAY-02 amount and currency always come from the stored transaction", () => {
+    const baseTx = {
+      id: 100,
+      user_id: 1,
+      pricing_plan_id: 10,
+      amount: 290,
+      currency: "COP",
+      reference: "test-ref-123",
+      status: "PENDING" as const,
+      created_at: "",
+      updated_at: "",
+    };
+
+    it("rejects when the body amount differs from the stored transaction", async () => {
+      mockPaymentRepo.findByReference.mockResolvedValue(baseTx);
+      await expect(
+        service.processPayment(1, {
+          token: "tok",
+          acceptance_token: "acc",
+          personal_data_auth_token: "priv",
+          reference: "test-ref-123",
+          amountInCents: 1,
+          currency: "COP",
+          customerData: { email: "a@b.co", fullName: "A" },
+        }),
+      ).rejects.toThrow(/amount/i);
+      expect(mockPaymentGateway.createTransaction).not.toHaveBeenCalled();
+    });
+
+    it("rejects when the body currency differs from the stored transaction", async () => {
+      mockPaymentRepo.findByReference.mockResolvedValue(baseTx);
+      await expect(
+        service.processPayment(1, {
+          token: "tok",
+          acceptance_token: "acc",
+          personal_data_auth_token: "priv",
+          reference: "test-ref-123",
+          amountInCents: 29000,
+          currency: "USD",
+          customerData: { email: "a@b.co", fullName: "A" },
+        }),
+      ).rejects.toThrow(/currency/i);
+      expect(mockPaymentGateway.createTransaction).not.toHaveBeenCalled();
+    });
+
+    it("signs and charges with the stored amount even if body fields are missing", async () => {
+      mockPaymentRepo.findByReference.mockResolvedValue(baseTx);
+      mockPaymentRepo.findById.mockResolvedValue(baseTx);
+      mockPricingPlanRepo.findById.mockResolvedValue({ id: 10, slug: "pro-monthly" });
+      mockPaymentGateway.generateIntegritySignature.mockReturnValue("sig");
+      mockPaymentGateway.createTransaction.mockResolvedValue({ id: "w1", status: "APPROVED" });
+      await service.processPayment(1, {
+        token: "tok",
+        acceptance_token: "acc",
+        personal_data_auth_token: "priv",
+        reference: "test-ref-123",
+        amountInCents: undefined as any,
+        currency: undefined as any,
+        customerData: { email: "a@b.co", fullName: "A" },
+      });
+      expect(mockPaymentGateway.generateIntegritySignature).toHaveBeenCalledWith(
+        "test-ref-123",
+        29000,
+        "COP",
+      );
+      expect(mockPaymentGateway.createTransaction).toHaveBeenCalledWith(
+        expect.objectContaining({ amount_in_cents: 29000, currency: "COP" }),
+      );
+    });
+  });
+
+  describe("PAY-03 monotonic payment state machine", () => {
+    const terminalTx = {
+      id: 100,
+      user_id: 1,
+      pricing_plan_id: 10,
+      amount: 290,
+      currency: "COP",
+      reference: "ref-terminal",
+      status: "APPROVED" as const,
+      created_at: "",
+      updated_at: "",
+    };
+
+    it("is a no-op when the transaction is already in the same terminal state", async () => {
+      mockPaymentRepo.findById.mockResolvedValue(terminalTx);
+      await service.updatePaymentStatus(100, "APPROVED");
+      expect(mockPaymentRepo.update).not.toHaveBeenCalled();
+      expect(mockPricingService.assignPlanToUser).not.toHaveBeenCalled();
+    });
+
+    it("does not overwrite a terminal state with a different one", async () => {
+      mockPaymentRepo.findById.mockResolvedValue(terminalTx);
+      await service.updatePaymentStatus(100, "VOIDED");
+      expect(mockPaymentRepo.update).not.toHaveBeenCalledWith(100, { status: "VOIDED" });
+    });
+
+    it("rejects a second charge for an already terminal transaction", async () => {
+      mockPaymentRepo.findByReference.mockResolvedValue(terminalTx);
+      await expect(
+        service.processPayment(1, {
+          token: "tok",
+          acceptance_token: "acc",
+          personal_data_auth_token: "priv",
+          reference: "ref-terminal",
+          amountInCents: 29000,
+          currency: "COP",
+          customerData: { email: "a@b.co", fullName: "A" },
+        }),
+      ).rejects.toThrow();
+      expect(mockPaymentGateway.createTransaction).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("PAY-04 webhook ignores unknown references and irrelevant events", () => {
+    it("returns true without throwing for an unknown reference", async () => {
+      mockPaymentGateway.verifyWebhookSignature.mockReturnValue(true);
+      mockPaymentRepo.findByReference.mockResolvedValue(null);
+      const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+      const result = await service.handleWebhook(
+        { data: { transaction: { id: "x", status: "APPROVED", reference: "unknown-ref" } } },
+        "valid-signature",
+      );
+      expect(result).toBe(true);
+      expect(warnSpy.mock.calls.flat().join(" ")).toMatch(/ignored/i);
+    });
+
+    it("returns true without throwing for a non-transaction event", async () => {
+      mockPaymentGateway.verifyWebhookSignature.mockReturnValue(true);
+      const result = await service.handleWebhook({ data: {} }, "valid-signature");
+      expect(result).toBe(true);
+    });
+
+    it("returns true without throwing for a null payload", async () => {
+      mockPaymentGateway.verifyWebhookSignature.mockReturnValue(true);
+      const result = await service.handleWebhook(null, "valid-signature");
+      expect(result).toBe(true);
+    });
+  });
+
+  describe("PAY-05 only APPROVED sends a purchase confirmation email", () => {
+    const pendingTx = {
+      id: 100,
+      user_id: 1,
+      pricing_plan_id: 10,
+      amount: 290,
+      currency: "COP",
+      reference: "ref-pending",
+      status: "PENDING" as const,
+      created_at: "",
+      updated_at: "",
+    };
+
+    it("does not send the purchase confirmation email on DECLINED", async () => {
+      mockPaymentRepo.findById.mockResolvedValue(pendingTx);
+      mockUserRepo.findById.mockResolvedValue({ id: 1, email: "a@b.co" });
+      mockPricingPlanRepo.findById.mockResolvedValue({ id: 10, slug: "pro", name: "Pro" });
+      const emailModule = await import("./email.service");
+      const sendSpy = vi
+        .spyOn(emailModule.EmailService.getInstance(), "sendPurchaseConfirmationEmail")
+        .mockResolvedValue(undefined);
+      await service.updatePaymentStatus(100, "DECLINED");
+      expect(sendSpy).not.toHaveBeenCalled();
+    });
+
+    it("sends the purchase confirmation email on APPROVED", async () => {
+      mockPaymentRepo.findById.mockResolvedValue(pendingTx);
+      mockUserRepo.findById.mockResolvedValue({ id: 1, email: "a@b.co" });
+      mockPricingPlanRepo.findById.mockResolvedValue({ id: 10, slug: "pro", name: "Pro" });
+      const emailModule = await import("./email.service");
+      const sendSpy = vi
+        .spyOn(emailModule.EmailService.getInstance(), "sendPurchaseConfirmationEmail")
+        .mockResolvedValue(undefined);
+      await service.updatePaymentStatus(100, "APPROVED");
+      expect(sendSpy).toHaveBeenCalled();
+    });
+  });
+
+  describe("PAY-06 detectCountry is bounded and defaults to CO", () => {
+    it("passes an abort signal with timeout to the GeoIP fetch", async () => {
+      const fetchSpy = vi
+        .spyOn(globalThis, "fetch")
+        .mockResolvedValue(new Response("US", { status: 200 }));
+      const result = await (service as any).detectCountry("8.8.8.8");
+      expect(fetchSpy).toHaveBeenCalledWith(
+        "https://ipapi.co/8.8.8.8/country/",
+        expect.objectContaining({ signal: expect.anything() }),
+      );
+      expect(result).toBe("US");
+    });
+
+    it("falls back to CO when the GeoIP lookup fails", async () => {
+      vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("network down"));
+      await expect((service as any).detectCountry("8.8.8.8")).resolves.toBe("CO");
+    });
+
+    it("defaults empty and local IPs to CO without calling the network", async () => {
+      const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("US"));
+      await expect((service as any).detectCountry("")).resolves.toBe("CO");
+      await expect((service as any).detectCountry("127.0.0.1")).resolves.toBe("CO");
+      await expect((service as any).detectCountry("::1")).resolves.toBe("CO");
+      expect(fetchSpy).not.toHaveBeenCalled();
     });
   });
 });

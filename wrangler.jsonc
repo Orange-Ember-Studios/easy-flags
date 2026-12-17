@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "easy-flags",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-04-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "account_id": "9838de2739ccf6600c30aff1ae57f829",
+  "workers_dev": true,
+  "assets": {
+    "directory": "dist/client",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "SITE_URL": "https://easy-flags.orangeember.com"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "easy-flags",
+      "database_id": "1ed30238-4a67-44d7-8d21-4f2fb1082eb8"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { EnvManager, getD1Binding } from "@/lib/env";
 
 export const prerender = false;
 
@@ -26,8 +27,10 @@ export const GET: APIRoute = async () => {
   checks.rateLimiter = { status: "healthy" };
 
   // Check environment variables
-  const requiredEnvVars = ["JWT_SECRET", "DATABASE_URL", "SITE_URL"];
-  const missing = requiredEnvVars.filter((v) => !import.meta.env[v]);
+  const hasDb = Boolean(getD1Binding()) || Boolean(EnvManager.get("DATABASE_URL"));
+  const requiredEnvVars = ["JWT_SECRET", "SITE_URL"];
+  const missing = requiredEnvVars.filter((v) => !EnvManager.get(v));
+  if (!hasDb) missing.push("DATABASE_URL");
   if (missing.length > 0) {
     checks.environment = {
       status: "degraded",

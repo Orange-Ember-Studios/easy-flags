@@ -27,7 +27,7 @@ import { EnvManager } from "@/lib/env";
 
 export const POST: APIRoute = async (context) => {
   // Check authentication
-  const user = getUserFromContext(context);
+  const user = await getUserFromContext(context);
   
   // Rule: Allow in DEVELOPMENT environment for any authenticated user
   // OR Allow in any environment if the user is a SUPER USER

@@ -39,7 +39,9 @@ export const POST: APIRoute = async (context) => {
     }
 
     // Parse request body
-    const body = await context.request.json().catch(() => ({}));
+    const body = (await context.request.json().catch(() => ({}))) as {
+      userId?: number;
+    };
     const targetUserId = body.userId;
 
     if (!targetUserId || typeof targetUserId !== "number") {

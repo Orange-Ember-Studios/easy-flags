@@ -4,7 +4,6 @@ import { PricingService } from "@application/services";
 
 export const prerender = false;
 
-// GET /api/pricing/[slug] - Get a specific pricing plan by slug
 export const GET: APIRoute = async ({ params }) => {
   try {
     const { slug } = params;

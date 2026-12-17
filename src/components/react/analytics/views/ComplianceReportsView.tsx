@@ -1,3 +1,4 @@
+import { authFetch } from "@/infrastructure/auth/auth-fetch";
 import React, { useState, useEffect } from "react";
 import type { AnalyticsFilters } from "../AnalyticsManager";
 import { Icon } from "@/components/react/shared/Icon";
@@ -70,14 +71,14 @@ export default function ComplianceReportsView({
         ...(filters.spaceId && { spaceId: filters.spaceId }),
       });
 
-      const response = await fetch(
+      const response = await authFetch(
         isAdmin
           ? `/api/audit/reports?${params}`
           : `/api/audit/reports/user?${params}`
       );
       if (!response.ok) throw new Error(t('analytics.failedFetchReports'));
 
-      const data = await response.json();
+      const data = await response.json() as any;
       setReports(data.reports || []);
       setError(null);
     } catch (err) {
@@ -98,7 +99,7 @@ export default function ComplianceReportsView({
         ...(filters.spaceId && { spaceId: filters.spaceId }),
       };
 
-      const response = await fetch("/api/audit/reports", {
+      const response = await authFetch("/api/audit/reports", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -106,7 +107,7 @@ export default function ComplianceReportsView({
 
       if (!response.ok) throw new Error(t('analytics.failedGenerateReport'));
 
-      const newReport = await response.json();
+      const newReport = await response.json() as any;
       setReports([newReport.report, ...reports]);
       setError(null);
     } catch (err) {

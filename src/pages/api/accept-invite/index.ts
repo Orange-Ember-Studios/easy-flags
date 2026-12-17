@@ -14,7 +14,7 @@ export const prerender = false;
 
 
 export const POST: APIRoute = async (context) => {
-  const user = getUserFromContext(context);
+  const user = await getUserFromContext(context);
   if (!user) {
     return new Response(JSON.stringify(unauthorizedResponse()), {
       status: 401,
@@ -31,7 +31,12 @@ export const POST: APIRoute = async (context) => {
       username,
       email,
       password,
-    } = await request.json();
+    } = (await request.json()) as {
+      token: string;
+      username?: string;
+      email?: string;
+      password?: string;
+    };
 
     // Verify token exists and is not expired
     const registry = getRepositoryRegistry();

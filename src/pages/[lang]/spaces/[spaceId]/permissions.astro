@@ -14,7 +14,7 @@ const initialLocale = getLocale(Astro.request);
 export const prerender = false;
 
 // Require authentication (includes redirect parameter)
-if (!requireAuth(Astro)) {
+if (!await requireAuth(Astro)) {
   return Astro.redirect(getLoginUrl(Astro));
 }
 
@@ -29,7 +29,7 @@ if (!checkResourceExists(space, Astro, "Space")) {
 }
 
 // Check if user is super user
-const user = getUserFromContext(Astro);
+const user = await getUserFromContext(Astro);
 const canManageFeaturePermissions = isSuperUser(user);
 ---
 

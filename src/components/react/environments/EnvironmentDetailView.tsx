@@ -47,7 +47,7 @@ export default function EnvironmentDetailView({
         credentials: "include",
       });
       if (spaceResponse.ok) {
-        const spaceData = await spaceResponse.json();
+        const spaceData = (await spaceResponse.json()) as { name?: string };
         setSpaceName(spaceData.name || "Space");
       }
     } catch (error) {
@@ -71,8 +71,8 @@ export default function EnvironmentDetailView({
       );
 
       if (response.ok) {
-        const updatedEnv = await response.json();
-        setCurrentApiKey(updatedEnv.api_key);
+        const updatedEnv = (await response.json()) as { api_key?: string };
+        setCurrentApiKey(updatedEnv.api_key ?? currentApiKey);
       } else {
         console.error("Failed to regenerate API key");
       }

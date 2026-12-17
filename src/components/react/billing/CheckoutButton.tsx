@@ -9,6 +9,86 @@ import { BillingSelector } from "./BillingSelector";
 import { BillingStepper } from "./BillingStepper";
 import { PhonePrefixSelector } from "./PhonePrefixSelector";
 
+
+interface GeoCountry {
+  code: string;
+  name: string;
+  phoneCode: string;
+  flag?: string;
+}
+
+interface GeoState {
+  code: string;
+  name: string;
+}
+
+interface GeoCity {
+  name: string;
+}
+
+type GeoEnvelope<T> = { success?: boolean; data?: T };
+
+interface CheckoutInitData {
+  transaction?: { reference?: string; id?: number | string };
+  signature?: string;
+  publicKey: string;
+  amountInCents: number;
+  currency: string;
+  acceptance: {
+    acceptanceToken?: string;
+    acceptanceText?: string;
+    dataPrivacyToken?: string;
+    dataPrivacyText?: string;
+  };
+  customer?: {
+    email?: string;
+    fullName?: string;
+    phoneNumber?: string;
+    phoneNumberPrefix?: string;
+    legalId?: string;
+    legalIdType?: string;
+    addressLine1?: string;
+    city?: string;
+    region?: string;
+  };
+}
+
+type CheckoutEnvelope<T> = { success?: boolean; data?: T; error?: string };
+
+interface WompiTokenError {
+  reason?: string;
+  messages?: Record<string, unknown>;
+}
+
+interface WompiTokenResult {
+  data?: { id?: string };
+  error?: WompiTokenError;
+}
+
+interface ConfirmTransaction {
+  id?: number | string;
+  status?: string;
+}
+
+interface CustomerFormData {
+  phoneNumber: string;
+  phoneNumberPrefix: string;
+  legalId: string;
+  legalIdType: string;
+  addressLine1: string;
+  country: string;
+  city: string;
+  region: string;
+  regionCode: string;
+  cardHolder: string;
+  cardNumber: string;
+  cvv: string;
+  expiryMonth: string;
+  expiryYear: string;
+  acceptTerms: boolean;
+  acceptPrivacy: boolean;
+}
+
 interface CheckoutButtonProps {
   plan: PricingPlan;
   initialLocale?: AvailableLanguages;
@@ -22,10 +102,10 @@ interface CustomerDataModalProps {
   loading: boolean;
   initialLocale?: AvailableLanguages;
   acceptanceData?: {
-    acceptanceToken: string;
-    acceptanceText: string;
-    dataPrivacyToken: string;
-    dataPrivacyText: string;
+    acceptanceToken?: string;
+    acceptanceText?: string;
+    dataPrivacyToken?: string;
+    dataPrivacyText?: string;
   };
 }
 
@@ -59,9 +139,9 @@ function CustomerDataModal({
     acceptPrivacy: false,
   });
 
-  const [countries, setCountries] = useState<any[]>([]);
-  const [states, setStates] = useState<any[]>([]);
-  const [cities, setCities] = useState<any[]>([]);
+  const [countries, setCountries] = useState<GeoCountry[]>([]);
+  const [states, setStates] = useState<GeoState[]>([]);
+  const [cities, setCities] = useState<GeoCity[]>([]);
   const [loadingGeo, setLoadingGeo] = useState(false);
 
   useEffect(() => {
@@ -81,8 +161,8 @@ function CustomerDataModal({
   const loadCountries = async () => {
     try {
       const res = await fetch("/api/system/geo?type=countries");
-      const result = await res.json();
-      if (result.success) {
+      const result = (await res.json()) as GeoEnvelope<GeoCountry[]>;
+      if (result.success && result.data) {
         setCountries(result.data);
         // Default country CO
         loadStates("CO");
@@ -98,8 +178,8 @@ function CustomerDataModal({
       const res = await fetch(
         `/api/system/geo?type=states&countryCode=${countryCode}`
       );
-      const result = await res.json();
-      if (result.success) {
+      const result = (await res.json()) as GeoEnvelope<GeoState[]>;
+      if (result.success && result.data) {
         setStates(result.data);
         setCities([]);
       }
@@ -116,8 +196,8 @@ function CustomerDataModal({
       const res = await fetch(
         `/api/system/geo?type=cities&countryCode=${countryCode}&stateCode=${stateCode}`
       );
-      const result = await res.json();
-      if (result.success) {
+      const result = (await res.json()) as GeoEnvelope<GeoCity[]>;
+      if (result.success && result.data) {
         setCities(result.data);
       }
     } catch (e) {
@@ -565,8 +645,8 @@ export default function CheckoutButton({
   const l = useLocalizedPath();
   const [loading, setLoading] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [acceptanceData, setAcceptanceData] = useState<any>(null);
-  const [initData, setInitData] = useState<any>(null);
+  const [acceptanceData, setAcceptanceData] = useState<CheckoutInitData["acceptance"] | null>(null);
+  const [initData, setInitData] = useState<CheckoutInitData | null>(null);
 
   const handleCheckoutClick = async () => {
     setLoading(true);
@@ -603,8 +683,8 @@ export default function CheckoutButton({
           }),
         });
 
-        const result = await checkoutResponse.json();
-        if (checkoutResponse.ok) {
+        const result = (await checkoutResponse.json()) as CheckoutEnvelope<CheckoutInitData>;
+        if (checkoutResponse.ok && result.data) {
           setInitData(result.data);
           setAcceptanceData(result.data.acceptance);
         }
@@ -628,7 +708,7 @@ export default function CheckoutButton({
     }
   };
 
-  const proceedToCheckout = async (formData: any) => {
+  const proceedToCheckout = async (formData: CustomerFormData) => {
     setLoading(true);
     try {
       let data = initData;
@@ -652,8 +732,8 @@ export default function CheckoutButton({
           }),
         });
 
-        const result = await checkoutResponse.json();
-        if (!checkoutResponse.ok) {
+        const result = (await checkoutResponse.json()) as CheckoutEnvelope<CheckoutInitData>;
+        if (!checkoutResponse.ok || !result.data) {
           throw new Error(result.error || t("billing.failedInitialize"));
         }
         data = result.data;
@@ -719,7 +799,7 @@ export default function CheckoutButton({
         }),
       });
 
-      const tokenResult = await tokenizeResponse.json();
+      const tokenResult = (await tokenizeResponse.json()) as WompiTokenResult;
       if (!tokenizeResponse.ok) {
         console.error("[Tokenization Failed Full Result]:", tokenResult);
 
@@ -733,12 +813,12 @@ export default function CheckoutButton({
         };
 
         let errorMessage =
-          errorMapping[tokenResult.error?.reason] ||
+          (tokenResult.error?.reason ? errorMapping[tokenResult.error.reason] : undefined) ||
           tokenResult.error?.reason ||
           "Error al tokenizar la tarjeta.";
 
         if (tokenResult.error?.messages) {
-          const detailedMessages = Object.entries(tokenResult.error.messages)
+          const detailedMessages = Object.entries(tokenResult.error.messages ?? {})
             .map(([field, msgs]) => `${field}: ${(msgs as string[]).join(", ")}`)
             .join(". ");
           if (detailedMessages) {
@@ -749,7 +829,7 @@ export default function CheckoutButton({
         throw new Error(errorMessage);
       }
 
-      const cardToken = tokenResult.data.id;
+      const cardToken = tokenResult.data?.id ?? "";
 
       // 2. Confirm payment on backend
       const confirmResponse = await fetch("/api/payments/confirm", {
@@ -761,7 +841,7 @@ export default function CheckoutButton({
           token: cardToken,
           acceptance_token: data.acceptance.acceptanceToken,
           personal_data_auth_token: data.acceptance.dataPrivacyToken,
-          reference: data.transaction.reference,
+          reference: data.transaction?.reference,
           amountInCents: data.amountInCents,
           currency: data.currency,
           customerData: {
@@ -781,12 +861,12 @@ export default function CheckoutButton({
         }),
       });
 
-      const confirmResult = await confirmResponse.json();
+      const confirmResult = (await confirmResponse.json()) as CheckoutEnvelope<ConfirmTransaction>;
       if (!confirmResponse.ok) {
         throw new Error(confirmResult.error || "Error al procesar el pago.");
       }
 
-      const transaction = confirmResult.data;
+      const transaction: ConfirmTransaction = confirmResult.data ?? {};
       if (transaction.status === "APPROVED") {
         window.location.href = `/payment-result?status=success&id=${transaction.id}`;
       } else if (transaction.status === "PENDING") {
@@ -842,7 +922,7 @@ export default function CheckoutButton({
         onSubmit={proceedToCheckout}
         loading={loading}
         initialLocale={initialLocale}
-        acceptanceData={acceptanceData}
+        acceptanceData={acceptanceData ?? undefined}
       />
     </div>
   );

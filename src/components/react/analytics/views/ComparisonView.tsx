@@ -94,8 +94,8 @@ export default function ComparisonView({ filters, initialLocale }: ComparisonVie
       const response = await fetch(`/api/analytics/comparison?${params}`);
       if (!response.ok) throw new Error(t('analytics.failedFetchComparison'));
 
-      const data = await response.json();
-      setMetrics(data.metrics);
+      const data = (await response.json()) as { metrics?: ComparisonMetrics };
+      setMetrics(data.metrics ?? null);
       setError(null);
     } catch (err) {
       setError(err instanceof Error ? err.message : t('common.error'));

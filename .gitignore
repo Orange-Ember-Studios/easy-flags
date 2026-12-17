@@ -36,3 +36,4 @@ yarn-error.log*
 data.*
 *.db
 .vercel
+.wrangler/

@@ -69,7 +69,7 @@ const limitService = LimitService.getInstance();
 export const GET: APIRoute = async (context) => {
   try {
     // Authentication check
-    const user = getUserFromContext(context);
+    const user = await getUserFromContext(context);
     if (!user) {
       return new Response(JSON.stringify(unauthorizedResponse()), {
         status: 401,
@@ -101,14 +101,12 @@ export const GET: APIRoute = async (context) => {
     let periodType: "current_month" | "custom" = "current_month";
 
     if (dateFrom && dateTo) {
-      // Custom date range
       periodStart = new Date(dateFrom);
-      periodEnd = new Date(dateTo);
+      periodEnd = endOfDay(new Date(dateTo));
       periodType = "custom";
     } else {
-      // Default to current month
       periodStart = new Date(now.getFullYear(), now.getMonth(), 1);
-      periodEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+      periodEnd = endOfDay(new Date(now.getFullYear(), now.getMonth() + 1, 0));
     }
 
     // Calculate usage metrics
@@ -160,6 +158,12 @@ export const GET: APIRoute = async (context) => {
   }
 };
 
+function endOfDay(date: Date): Date {
+  const result = new Date(date);
+  result.setHours(23, 59, 59, 999);
+  return result;
+}
+
 /**
  * Calculate usage metrics for the given user and time period
  */
@@ -189,7 +193,7 @@ async function calculateUsageMetrics(
   const apiCallLimit = getLimitValue(limits, "api_requests_per_month") || 0;
   const featureFlagLimit = getLimitValue(limits, "max_flags") || 0;
   const environmentLimit = getLimitValue(limits, "max_environments") || 0;
-  const teamMemberLimit = getLimitValue(limits, "max_members") || 0;
+  const teamMemberLimit = getLimitValue(limits, "max_team_members") || 0;
 
   return {
     api_calls: {

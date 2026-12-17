@@ -12,7 +12,7 @@ export const prerender = false;
 
 export const POST: APIRoute = async (context) => {
   try {
-    const user = getUserFromContext(context);
+    const user = await getUserFromContext(context);
 
     if (!user) {
       return new Response(JSON.stringify(errorResponse("Unauthorized", 401)), {
@@ -20,7 +20,7 @@ export const POST: APIRoute = async (context) => {
       });
     }
 
-    const body = await context.request.json();
+    const body = (await context.request.json()) as { email?: string };
     const { email } = body;
 
     if (!email || email.trim() === "") {
@@ -30,14 +30,12 @@ export const POST: APIRoute = async (context) => {
       );
     }
 
-    // Validate email format
     if (!validateEmail(email)) {
       return new Response(
         JSON.stringify(badRequestResponse("Invalid email format")),
         { status: 400 }
       );
     }
-    // Check if email is already in use
     const existingUser = await getUserByEmail(email);
     if (existingUser && existingUser.id !== user.id) {
       return new Response(

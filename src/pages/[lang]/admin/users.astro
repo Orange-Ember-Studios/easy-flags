@@ -8,7 +8,7 @@ import PageContainer from "@/components/react/shared/PageContainer";
 
 const lang = getLocale(Astro.request);
 const { t } = getTranslator(Astro.request);
-const user = getUserFromContext(Astro);
+const user = await getUserFromContext(Astro);
 
 // Security: Only super users can access this page
 if (!user || !isSuperUser(user)) {

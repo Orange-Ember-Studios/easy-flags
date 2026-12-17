@@ -15,7 +15,6 @@ export class EmailService {
 
   public static getInstance(): EmailService {
     if (!EmailService.instance) {
-      // For now we use ResendEmailGateway as default
       EmailService.instance = new EmailService(new ResendEmailGateway());
     }
     return EmailService.instance;
@@ -60,10 +59,18 @@ export class EmailService {
     if (!validateEmail(email)) {
       throw new Error("Invalid email address");
     }
+    const templates: Record<string, { subject: string; template: string }> = {
+      APPROVED: { subject: "Purchase Confirmation - Easy Flags", template: "purchase_confirmed" },
+      DECLINED: { subject: "Payment declined - Easy Flags", template: "payment_declined" },
+      VOIDED: { subject: "Payment voided - Easy Flags", template: "payment_voided" },
+      ERROR: { subject: "Payment error - Easy Flags", template: "payment_error" },
+      PENDING: { subject: "Payment pending - Easy Flags", template: "payment_pending" },
+    };
+    const selected = templates[status] ?? templates.PENDING;
     await this.gateway.sendEmail({
       to: email,
-      subject: "Purchase Confirmation - Easy Flags",
-      template: "purchase_confirmed",
+      subject: selected.subject,
+      template: selected.template,
       context: {
         planName,
         amount,

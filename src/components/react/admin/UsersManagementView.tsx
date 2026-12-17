@@ -1,3 +1,4 @@
+import { authFetch } from "@/infrastructure/auth/auth-fetch";
 import React, { useState, useEffect, useCallback } from "react";
 import type { PricingPlan, User, PaymentTransaction } from "@/domain/entities";
 
@@ -63,11 +64,11 @@ export const UsersManagementView: React.FC<UsersManagementViewProps> = ({
   const fetchUsers = useCallback(async () => {
     setLoading(true);
     try {
-      const response = await fetch(
+      const response = await authFetch(
         `/api/admin/users?page=${pagination.page}&limit=${pagination.limit}&search=${encodeURIComponent(debouncedSearch)}`
       );
       if (!response.ok) throw new Error("Failed to fetch users");
-      const data = await response.json();
+      const data = await response.json() as any;
       setUsers(data.users);
       setPagination(data.pagination);
     } catch (error) {
@@ -88,14 +89,14 @@ export const UsersManagementView: React.FC<UsersManagementViewProps> = ({
     setActionLoading(userId);
     setMessage(null);
     try {
-      const response = await fetch(`/api/admin/users/${userId}/subscription`, {
+      const response = await authFetch(`/api/admin/users/${userId}/subscription`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ planSlug }),
       });
 
       if (!response.ok) {
-        const data = await response.json();
+        const data = await response.json() as any;
         throw new Error(data.error || "Failed to assign plan");
       }
 
@@ -114,9 +115,9 @@ export const UsersManagementView: React.FC<UsersManagementViewProps> = ({
     setIsPaymentsModalOpen(true);
     setLoading(true);
     try {
-      const response = await fetch(`/api/admin/users/${user.id}/payments`);
+      const response = await authFetch(`/api/admin/users/${user.id}/payments`);
       if (!response.ok) throw new Error("Failed to fetch payments");
-      const data = await response.json();
+      const data = await response.json() as any;
       setUserPayments(data.payments);
     } catch (error) {
       console.error(error);
@@ -129,11 +130,11 @@ export const UsersManagementView: React.FC<UsersManagementViewProps> = ({
     if (!selectedUserForPayments) return;
     setIsSyncing(true);
     try {
-      const response = await fetch(`/api/admin/users/${selectedUserForPayments.id}/payments`, {
+      const response = await authFetch(`/api/admin/users/${selectedUserForPayments.id}/payments`, {
         method: "POST",
       });
       if (!response.ok) throw new Error("Failed to sync payments");
-      const data = await response.json();
+      const data = await response.json() as any;
       setUserPayments(data.payments);
       // Refresh user list in case subscription status changed
       await fetchUsers();

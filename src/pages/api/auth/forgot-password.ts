@@ -13,15 +13,14 @@ export const prerender = false;
 
 export const POST: APIRoute = async (context) => {
   try {
-    const { email } = await context.request.json();
-    const user = await getUserByEmail(email);
-
+    const { email } = (await context.request.json()) as { email?: string };
     if (!email) {
       return new Response(
         JSON.stringify(badRequestResponse("Email is required")),
         { status: 400 },
       );
     }
+    const user = await getUserByEmail(email);
 
     if (!validateEmail(email)) {
       return new Response(

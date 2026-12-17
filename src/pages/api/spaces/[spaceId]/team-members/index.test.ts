@@ -67,7 +67,7 @@ describe("POST /api/spaces/[spaceId]/team-members", () => {
   });
 
   it("should return 401 if the user is not authenticated", async () => {
-    vi.mocked(getUserFromContext).mockReturnValue(null);
+    vi.mocked(getUserFromContext).mockResolvedValue(null);
 
     const context = {
       params: { spaceId: "test-space" },
@@ -81,7 +81,7 @@ describe("POST /api/spaces/[spaceId]/team-members", () => {
   });
 
   it("should return 404 if the space is not found", async () => {
-    vi.mocked(getUserFromContext).mockReturnValue({ 
+    vi.mocked(getUserFromContext).mockResolvedValue({ 
       id: 1, 
       username: "testuser",
       email: "test@example.com"
@@ -100,7 +100,7 @@ describe("POST /api/spaces/[spaceId]/team-members", () => {
   });
 
   it("should return 403 if the user is not authorized to manage team members", async () => {
-    vi.mocked(getUserFromContext).mockReturnValue({ 
+    vi.mocked(getUserFromContext).mockResolvedValue({ 
       id: 1, 
       username: "testuser",
       email: "test@example.com"
@@ -128,7 +128,7 @@ describe("POST /api/spaces/[spaceId]/team-members", () => {
   });
 
   it("should return 201 if the team member is added successfully", async () => {
-    vi.mocked(getUserFromContext).mockReturnValue({ 
+    vi.mocked(getUserFromContext).mockResolvedValue({ 
       id: 1, 
       username: "testuser",
       email: "test@example.com"

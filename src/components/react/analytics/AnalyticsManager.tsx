@@ -1,3 +1,4 @@
+import { authFetch } from "@/infrastructure/auth/auth-fetch";
 import React, { useState, useEffect, useMemo } from "react";
 import FlagMetricsView from "./views/FlagMetricsView";
 import AuditLogsView from "./views/AuditLogsView";
@@ -107,7 +108,7 @@ export default function AnalyticsManager({
 
   const fetchViewData = async (tab: TabType) => {
     // This will be implemented in each view component
-    const response = await fetch("/api/analytics/export", {
+    const response = await authFetch("/api/analytics/export", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

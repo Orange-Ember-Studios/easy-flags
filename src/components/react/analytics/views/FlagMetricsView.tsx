@@ -51,8 +51,8 @@ export default function FlagMetricsView({
       const response = await fetch(`/api/analytics/metrics?${params}`);
       if (!response.ok) throw new Error(t('analytics.failedFetchMetrics'));
 
-      const data = await response.json();
-      const sortedData = sortMetrics(data || [], sortBy);
+      const data = (await response.json()) as FlagMetric[];
+      const sortedData = sortMetrics(Array.isArray(data) ? data : [], sortBy);
       setMetrics(sortedData);
       setError(null);
     } catch (err) {

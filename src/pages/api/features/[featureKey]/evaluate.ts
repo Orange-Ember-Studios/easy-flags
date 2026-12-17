@@ -7,14 +7,64 @@
 export const prerender = false;
 
 import type { APIRoute } from "astro";
-import { getUserFromContext } from "@/utils/auth";
-import { unauthorizedResponse, badRequestResponse } from "@/utils/api";
+import { badRequestResponse } from "@/utils/api";
 import { getAnalyticsMiddleware, type EvaluationContext } from "@/lib/analytics-middleware";
 import { FlagEvaluationService, LimitService } from "@application/services";
 
 const analyticsMiddleware = getAnalyticsMiddleware();
 const evaluationService = new FlagEvaluationService();
 const limitService = LimitService.getInstance();
+
+const TRACK_TIMEOUT_MS = 1500;
+
+function jsonResponse(body: unknown, status: number): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
+}
+
+function parseIntParam(raw: string | undefined | null): number | null {
+  if (raw === null || raw === undefined || raw === "") return null;
+  const value = Number(raw);
+  return Number.isInteger(value) ? value : null;
+}
+
+function parseBodyInt(raw: unknown): number | null {
+  if (typeof raw === "number") return Number.isInteger(raw) ? raw : null;
+  if (typeof raw === "string" && raw.trim() !== "") {
+    const value = Number(raw);
+    return Number.isInteger(value) ? value : null;
+  }
+  return null;
+}
+
+async function trackWithTimeout(fn: () => Promise<void>): Promise<void> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    await Promise.race([
+      fn(),
+      new Promise<never>((_resolve, reject) => {
+        timer = setTimeout(() => reject(new Error("tracking timeout")), TRACK_TIMEOUT_MS);
+      }),
+    ]);
+  } catch (error) {
+    console.error("Failed to track evaluation:", error);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+function mapEvaluationError(error: string | undefined, featureKey: string): Response | null {
+  if (!error) return null;
+  if (error.startsWith("Unauthorized")) {
+    return jsonResponse({ error, feature_key: featureKey }, 401);
+  }
+  if (error.includes("not found")) {
+    return jsonResponse({ error, feature_key: featureKey }, 404);
+  }
+  return jsonResponse({ error: "Failed to evaluate feature flag", feature_key: featureKey }, 500);
+}
 
 /**
  * GET /api/features/[featureKey]/evaluate
@@ -39,13 +89,6 @@ const limitService = LimitService.getInstance();
  */
 export const GET: APIRoute = async (context) => {
   try {
-    const user = getUserFromContext(context);
-    if (!user) {
-      return new Response(JSON.stringify(unauthorizedResponse()), {
-        status: 401,
-        headers: { "Content-Type": "application/json" },
-      });
-    }
 
     const { params } = context;
     const featureKey = params.featureKey as string;
@@ -80,8 +123,25 @@ export const GET: APIRoute = async (context) => {
       );
     }
 
-    // Check monthly API rate limit
-    const rateLimit = await limitService.checkApiRateLimit(parseInt(spaceId));
+    const parsedSpaceId = parseIntParam(spaceId);
+    const parsedEnvironmentId = parseIntParam(environmentId);
+    if (parsedSpaceId === null || parsedEnvironmentId === null) {
+      return jsonResponse(badRequestResponse("space_id and environment_id must be integers"), 400);
+    }
+
+    let parsedContext: Record<string, any> = {};
+    if (contextData) {
+      try {
+        parsedContext = JSON.parse(contextData);
+      } catch {
+        return jsonResponse(badRequestResponse("context must be valid JSON"), 400);
+      }
+      if (parsedContext === null || typeof parsedContext !== "object" || Array.isArray(parsedContext)) {
+        return jsonResponse(badRequestResponse("context must be a JSON object"), 400);
+      }
+    }
+
+    const rateLimit = await limitService.checkApiRateLimit(parsedSpaceId);
     if (!rateLimit.allowed) {
       return new Response(
         JSON.stringify(badRequestResponse(rateLimit.error || "API rate limit exceeded")),
@@ -94,34 +154,28 @@ export const GET: APIRoute = async (context) => {
 
     // Evaluate using our core service
     const result = await evaluationService.evaluateFlag(featureKey, {
-      spaceId: parseInt(spaceId),
-      environmentId: parseInt(environmentId),
+      spaceId: parsedSpaceId,
+      environmentId: parsedEnvironmentId,
       apiKey,
       userId: userId || undefined,
-      customContext: contextData ? JSON.parse(contextData) : {},
+      customContext: parsedContext,
     });
 
-    if (result.error && result.error.includes("not found")) {
-      return new Response(JSON.stringify({ error: result.error, feature_key: featureKey }), {
-        status: 404,
-        headers: { "Content-Type": "application/json" },
-      });
-    }
+    const mappedError = mapEvaluationError(result.error, featureKey);
+    if (mappedError) return mappedError;
 
     // Track the evaluation asynchronously if we got a featureId
     if (result.featureId) {
       const trackContext: EvaluationContext = {
-        spaceId: parseInt(spaceId),
-        environmentId: parseInt(environmentId),
+        spaceId: parsedSpaceId,
+        environmentId: parsedEnvironmentId,
         featureId: result.featureId,
         apiKey,
         userId: userId || undefined,
-        customContext: contextData ? JSON.parse(contextData) : {},
+        customContext: parsedContext,
       };
 
-      analyticsMiddleware.trackEvaluation(trackContext, result).catch((err) => {
-        console.error("Failed to track evaluation:", err);
-      });
+      await trackWithTimeout(() => analyticsMiddleware.trackEvaluation(trackContext, result));
     }
 
     return new Response(
@@ -129,7 +183,7 @@ export const GET: APIRoute = async (context) => {
         feature_key: featureKey,
         value: result.value,
         evaluation_time_ms: result.evaluationTimeMs,
-        environment: parseInt(environmentId),
+        environment: parsedEnvironmentId,
         tracked: !!result.featureId,
         error: result.error,
         rate_limit: {
@@ -173,17 +227,16 @@ export const GET: APIRoute = async (context) => {
  */
 export const POST: APIRoute = async (context) => {
   try {
-    const user = getUserFromContext(context);
-    if (!user) {
-      return new Response(JSON.stringify(unauthorizedResponse()), {
-        status: 401,
-        headers: { "Content-Type": "application/json" },
-      });
-    }
 
     const { params } = context;
     const featureKey = params.featureKey as string;
-    const body = await context.request.json();
+
+    let body: any;
+    try {
+      body = await context.request.json();
+    } catch {
+      return jsonResponse(badRequestResponse("Request body must be valid JSON"), 400);
+    }
 
     const { space_id, environment_id, api_key, user_id, context: customContext } =
       body;
@@ -202,27 +255,37 @@ export const POST: APIRoute = async (context) => {
       );
     }
 
-    // Evaluate using our core service
+    const parsedSpaceId = parseBodyInt(space_id);
+    const parsedEnvironmentId = parseBodyInt(environment_id);
+    if (parsedSpaceId === null || parsedEnvironmentId === null) {
+      return jsonResponse(badRequestResponse("space_id and environment_id must be integers"), 400);
+    }
+
+    if (customContext !== undefined && (customContext === null || typeof customContext !== "object" || Array.isArray(customContext))) {
+      return jsonResponse(badRequestResponse("context must be an object"), 400);
+    }
+
+    const rateLimit = await limitService.checkApiRateLimit(parsedSpaceId);
+    if (!rateLimit.allowed) {
+      return jsonResponse(badRequestResponse(rateLimit.error || "API rate limit exceeded"), 429);
+    }
+
     const result = await evaluationService.evaluateFlag(featureKey, {
-      spaceId: space_id,
-      environmentId: environment_id,
+      spaceId: parsedSpaceId,
+      environmentId: parsedEnvironmentId,
       apiKey: api_key,
       userId: user_id,
       customContext: customContext || {},
     });
 
-    if (result.error && result.error.includes("not found")) {
-      return new Response(JSON.stringify({ error: result.error, feature_key: featureKey }), {
-        status: 404,
-        headers: { "Content-Type": "application/json" },
-      });
-    }
+    const mappedError = mapEvaluationError(result.error, featureKey);
+    if (mappedError) return mappedError;
 
     // Prepare evaluation context for tracking
     if (result.featureId) {
       const trackContext: EvaluationContext = {
-        spaceId: space_id,
-        environmentId: environment_id,
+        spaceId: parsedSpaceId,
+        environmentId: parsedEnvironmentId,
         featureId: result.featureId,
         apiKey: api_key,
         userId: user_id,
@@ -230,9 +293,7 @@ export const POST: APIRoute = async (context) => {
       };
 
       // Track the evaluation
-      analyticsMiddleware.trackEvaluation(trackContext, result).catch((err) => {
-        console.error("Failed to track evaluation:", err);
-      });
+      await trackWithTimeout(() => analyticsMiddleware.trackEvaluation(trackContext, result));
     }
 
     return new Response(
@@ -240,9 +301,12 @@ export const POST: APIRoute = async (context) => {
         feature_key: featureKey,
         value: result.value,
         evaluation_time_ms: result.evaluationTimeMs,
-        environment: environment_id,
+        environment: parsedEnvironmentId,
         tracked: !!result.featureId,
-        error: result.error,
+        rate_limit: {
+          remaining: rateLimit.remaining,
+          limit: rateLimit.limit,
+        },
       }),
       {
         status: 200,

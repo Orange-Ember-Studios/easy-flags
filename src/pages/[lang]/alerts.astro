@@ -12,12 +12,12 @@ import { getTranslator } from "@/infrastructure/i18n/astro";
 export const prerender = false;
 
 // Check authentication
-if (!requireAuth(Astro)) {
+if (!await requireAuth(Astro)) {
   return Astro.redirect(getLoginUrl(Astro));
 }
 
 // Get user
-const user = getUserFromAstroContext(Astro);
+const user = await getUserFromAstroContext(Astro);
 const { lang } = getTranslator(Astro.request);
 ---
 

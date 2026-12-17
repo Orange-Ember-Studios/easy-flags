@@ -10,7 +10,7 @@ import { getLocale, getLocalizedPath } from "@/infrastructure/i18n/astro";
 export const prerender = false;
 
 // Require authentication (includes redirect parameter)
-if (!requireAuth(Astro)) {
+if (!await requireAuth(Astro)) {
   return Astro.redirect(getLoginUrl(Astro));
 }
 

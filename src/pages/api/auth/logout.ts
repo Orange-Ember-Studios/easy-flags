@@ -3,27 +3,38 @@ import {
   clearAuthCookie,
   clearRefreshTokenCookie,
   getUserFromContext,
+  getRefreshTokenFromCookies,
+  verifyRefreshToken,
+  revokeAllRefreshTokens,
 } from "@/utils/auth";
 import { revokeUserTokens } from "@/lib/auth-service";
-import { revokeAllRefreshTokens } from "@/utils/auth";
 import { successResponse, unauthorizedResponse } from "@/utils/api";
 
 export const prerender = false;
 
 export const POST: APIRoute = async (context) => {
-  const user = getUserFromContext(context);
-  if (!user) {
+  const user = await getUserFromContext(context);
+  let userId: number | null = user?.id ?? null;
+  if (!userId) {
+    const refreshToken = getRefreshTokenFromCookies(context);
+    if (refreshToken) {
+      const verified = await verifyRefreshToken(refreshToken);
+      if (verified) {
+        userId = verified.userId;
+      }
+    }
+  }
+  if (!userId) {
+    clearAuthCookie(context);
+    clearRefreshTokenCookie(context);
     return new Response(JSON.stringify(unauthorizedResponse()), {
       status: 401,
     });
   }
-
-  await revokeUserTokens(user.id);
-  await revokeAllRefreshTokens(user.id);
-
+  await revokeUserTokens(userId);
+  await revokeAllRefreshTokens(userId);
   clearAuthCookie(context);
   clearRefreshTokenCookie(context);
-
   return new Response(
     JSON.stringify(
       successResponse({

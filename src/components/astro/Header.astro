@@ -9,7 +9,7 @@ import { getTranslator, getLocale, getLocalizedPath } from "@/infrastructure/i18
 
 const lang = getLocale(Astro.request);
 const { t } = getTranslator(Astro.request);
-const user = getUserFromContext(Astro);
+const user = await getUserFromContext(Astro);
 // Get current path safely - for prerendered pages, this will be undefined
 let currentPath = "";
 try {

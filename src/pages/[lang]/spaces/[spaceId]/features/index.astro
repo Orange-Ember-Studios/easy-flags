@@ -11,7 +11,7 @@ export const prerender = false;
 const initialLocale = getLocale(Astro.request);
 
 // Require authentication (includes redirect parameter)
-if (!requireAuth(Astro)) {
+if (!await requireAuth(Astro)) {
   return Astro.redirect(getLoginUrl(Astro));
 }
 

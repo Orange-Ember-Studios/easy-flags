@@ -31,7 +31,7 @@ interface AlertConfig {
  */
 export const GET: APIRoute = async (context) => {
   try {
-    const user = getUserFromContext(context);
+    const user = await getUserFromContext(context);
     if (!user) {
       return new Response(JSON.stringify(unauthorizedResponse()), {
         status: 401,
@@ -96,7 +96,7 @@ export const GET: APIRoute = async (context) => {
  */
 export const POST: APIRoute = async (context) => {
   try {
-    const user = getUserFromContext(context);
+    const user = await getUserFromContext(context);
     if (!user) {
       return new Response(JSON.stringify(unauthorizedResponse()), {
         status: 401,
@@ -104,7 +104,7 @@ export const POST: APIRoute = async (context) => {
       });
     }
 
-    const body = await context.request.json();
+    const body = (await context.request.json()) as AlertConfig;
     const alertConfig: AlertConfig = body;
 
     // Validate the configuration
@@ -150,7 +150,7 @@ export const POST: APIRoute = async (context) => {
  */
 export const CHECK: APIRoute = async (context) => {
   try {
-    const user = getUserFromContext(context);
+    const user = await getUserFromContext(context);
     if (!user) {
       return new Response(JSON.stringify(unauthorizedResponse()), {
         status: 401,
@@ -164,7 +164,7 @@ export const CHECK: APIRoute = async (context) => {
       throw new Error("Failed to fetch usage data");
     }
 
-    const usageData = await usageResponse.json();
+    const usageData = (await usageResponse.json()) as any;
     const usage = usageData.usage;
 
     // Check each metric against thresholds
@@ -231,7 +231,7 @@ export const CHECK: APIRoute = async (context) => {
  */
 export const TEST: APIRoute = async (context) => {
   try {
-    const user = getUserFromContext(context);
+    const user = await getUserFromContext(context);
     if (!user) {
       return new Response(JSON.stringify(unauthorizedResponse()), {
         status: 401,

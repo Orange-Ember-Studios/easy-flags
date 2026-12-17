@@ -9,9 +9,8 @@ import { PricingService } from "@application/services";
 
 export const prerender = false;
 
-// GET /api/pricing/subscription - Get subscription for the current user
 export const GET: APIRoute = async (context) => {
-  const user = getUserFromContext(context);
+  const user = await getUserFromContext(context);
 
   if (!user) {
     return new Response(JSON.stringify(unauthorizedResponse()), {

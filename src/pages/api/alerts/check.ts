@@ -19,7 +19,7 @@ const limitService = LimitService.getInstance();
  */
 export const GET: APIRoute = async (context) => {
   try {
-    const user = getUserFromContext(context);
+    const user = await getUserFromContext(context);
     
     if (!user) {
       console.warn('Alerts API: User not authenticated');

@@ -47,7 +47,7 @@ export default function SpacesDashboard({ initialLocale }: SpacesDashboardProps)
     try {
       const response = await fetch("/api/spaces");
       if (response.ok) {
-        const data = await response.json();
+        const data = (await response.json()) as { data?: Space[] };
         setSpaces(data.data || []);
       }
     } catch (error) {

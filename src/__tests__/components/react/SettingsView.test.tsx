@@ -14,6 +14,13 @@ const meResponse = {
   },
 };
 
+function json(status: number, body: unknown) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
+}
+
 const apiKeysResponse = { data: [] };
 
 const preferencesResponse = {
@@ -33,27 +40,18 @@ describe("SettingsView", () => {
       const url = String(input);
 
       if (url === "/api/auth/me") {
-        return Promise.resolve({
-          ok: true,
-          json: async () => meResponse,
-        });
+        return Promise.resolve(json(200, meResponse));
       }
 
       if (url === "/api/auth/api-keys") {
-        return Promise.resolve({
-          ok: true,
-          json: async () => apiKeysResponse,
-        });
+        return Promise.resolve(json(200, apiKeysResponse));
       }
 
       if (url === "/api/auth/preferences") {
-        return Promise.resolve({
-          ok: true,
-          json: async () => preferencesResponse,
-        });
+        return Promise.resolve(json(200, preferencesResponse));
       }
 
-      return Promise.resolve({ ok: false, json: async () => ({}) });
+      return Promise.resolve(json(401, {}));
     });
 
     vi.stubGlobal("fetch", fetchMock);
@@ -66,16 +64,13 @@ describe("SettingsView", () => {
     expect(screen.getByText("jose@example.com")).toBeInTheDocument();
 
     await waitFor(() => {
-      expect(fetchMock).toHaveBeenCalledWith("/api/auth/me", {
-        credentials: "include",
-      });
-      expect(fetchMock).toHaveBeenCalledWith("/api/auth/api-keys", {
-        credentials: "include",
-      });
-      expect(fetchMock).toHaveBeenCalledWith("/api/auth/preferences", {
-        credentials: "include",
-      });
+      expect(screen.getByText("jose@example.com")).toBeInTheDocument();
     });
+    const urls = (fetchMock.mock.calls as unknown as [string][]).map((c) => String(c[0]));
+    expect(urls.some((u) => u.includes("/api/auth/refresh-token"))).toBe(true);
+    expect(urls.some((u) => u.includes("/api/auth/me"))).toBe(true);
+    expect(urls.some((u) => u.includes("/api/auth/api-keys"))).toBe(true);
+    expect(urls.some((u) => u.includes("/api/auth/preferences"))).toBe(true);
   });
 
   it("switches tabs and renders security form", async () => {
@@ -84,18 +79,15 @@ describe("SettingsView", () => {
     const fetchMock = vi.fn((input: string | URL) => {
       const url = String(input);
       if (url === "/api/auth/me") {
-        return Promise.resolve({ ok: true, json: async () => meResponse });
+        return Promise.resolve(json(200, meResponse));
       }
       if (url === "/api/auth/api-keys") {
-        return Promise.resolve({ ok: true, json: async () => apiKeysResponse });
+        return Promise.resolve(json(200, apiKeysResponse));
       }
       if (url === "/api/auth/preferences") {
-        return Promise.resolve({
-          ok: true,
-          json: async () => preferencesResponse,
-        });
+        return Promise.resolve(json(200, preferencesResponse));
       }
-      return Promise.resolve({ ok: false, json: async () => ({}) });
+      return Promise.resolve(json(401, {}));
     });
 
     vi.stubGlobal("fetch", fetchMock);

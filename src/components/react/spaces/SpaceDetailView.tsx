@@ -49,7 +49,7 @@ export default function SpaceDetailView({ spaceId, initialLocale }: SpaceDetailV
           credentials: "include",
         });
         if (response.ok) {
-          const data = await response.json();
+          const data = (await response.json()) as Space;
           setSpace(data);
 
           // Fetch stats

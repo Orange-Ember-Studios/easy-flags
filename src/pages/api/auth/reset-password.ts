@@ -11,7 +11,10 @@ export const prerender = false;
 
 export const POST: APIRoute = async (context) => {
   try {
-    const { token, newPassword } = await context.request.json();
+    const { token, newPassword } = (await context.request.json()) as {
+      token?: string;
+      newPassword?: string;
+    };
 
     if (!token || !newPassword) {
       return new Response(

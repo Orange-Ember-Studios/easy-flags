@@ -7,7 +7,7 @@ export const prerender = false;
 
 export const DELETE: APIRoute = async (context) => {
   try {
-    const user = getUserFromContext(context);
+    const user = await getUserFromContext(context);
 
     if (!user) {
       return new Response(JSON.stringify(errorResponse("Unauthorized", 401)), {

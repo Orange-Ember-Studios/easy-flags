@@ -7,16 +7,18 @@ interface RateLimitEntry {
 
 const store = new Map<string, RateLimitEntry>();
 
-function cleanup(): void {
+let lastCleanup = 0;
+
+function cleanupIfNeeded(): void {
   const now = Date.now();
+  if (now - lastCleanup < 60 * 1000) return;
+  lastCleanup = now;
   for (const [key, entry] of store) {
     if (entry.resetAt < now) {
       store.delete(key);
     }
   }
 }
-
-setInterval(cleanup, 60 * 1000);
 
 export interface RateLimitConfig {
   windowMs: number;
@@ -35,6 +37,7 @@ export function checkRateLimit(
   config: RateLimitConfig = defaults.default,
 ): { allowed: boolean; remaining: number; resetAt: number } {
   const now = Date.now();
+  cleanupIfNeeded();
   const key = identifier;
   const entry = store.get(key);
 

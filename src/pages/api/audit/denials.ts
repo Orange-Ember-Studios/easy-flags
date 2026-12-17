@@ -11,7 +11,7 @@ import { AuditService } from "@/application/services";
 export const GET: APIRoute = async (context: any) => {
   try {
     // Check authentication
-    const user = getUserFromContext(context);
+    const user = await getUserFromContext(context);
     if (!user) {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
         status: 401,

@@ -64,7 +64,7 @@ export default function AnalyticsDashboard({
           throw new Error(t('analytics.failedFetch'));
         }
 
-        const usageMetrics = await response.json();
+        const usageMetrics = (await response.json()) as FlagUsageMetric[];
 
         setMetricsData((prev) => ({
           ...prev,

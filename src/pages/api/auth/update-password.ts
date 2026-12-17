@@ -16,7 +16,7 @@ export const prerender = false;
 
 export const POST: APIRoute = async (context) => {
   try {
-    const user = getUserFromContext(context);
+    const user = await getUserFromContext(context);
 
     if (!user) {
       return new Response(JSON.stringify(errorResponse("Unauthorized", 401)), {
@@ -24,7 +24,10 @@ export const POST: APIRoute = async (context) => {
       });
     }
 
-    const body = await context.request.json();
+    const body = (await context.request.json()) as {
+      currentPassword?: string;
+      newPassword?: string;
+    };
     const { currentPassword, newPassword } = body;
 
     if (!currentPassword || !newPassword) {
@@ -45,7 +48,6 @@ export const POST: APIRoute = async (context) => {
       );
     }
 
-    // Verify current password
     const db = await getDatabase();
     const userResult = await db.execute({
       sql: "SELECT password_hash FROM users WHERE id = ?",

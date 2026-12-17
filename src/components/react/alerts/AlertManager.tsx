@@ -1,3 +1,4 @@
+import { authFetch } from "@/infrastructure/auth/auth-fetch";
 import React, { useState, useEffect } from "react";
 import { useTranslate } from "@/infrastructure/i18n/context";
 import type { AvailableLanguages } from "@/infrastructure/i18n/locales";
@@ -52,20 +53,20 @@ export default function AlertManager({ userId, initialLocale }: AlertManagerProp
 
       try {
         const [alertsRes, configRes] = await Promise.all([
-          fetch('/api/alerts/check'),
-          fetch('/api/alerts/config'),
+          authFetch('/api/alerts/check'),
+          authFetch('/api/alerts/config'),
         ]);
 
         if (!alertsRes.ok) {
           throw new Error(t('common.error'));
         }
 
-        const alertsData = await alertsRes.json();
+        const alertsData = await alertsRes.json() as any;
         const alertsList = alertsData.data?.alerts ?? alertsData.alerts ?? [];
         setAlerts(alertsList);
 
         if (configRes.ok) {
-          const configData = await configRes.json();
+          const configData = await configRes.json() as any;
           setConfigurations(configData.data?.config ?? configData.config ?? defaultConfigs);
         }
       } catch (err) {
@@ -112,7 +113,7 @@ export default function AlertManager({ userId, initialLocale }: AlertManagerProp
     setConfigurations(newConfigs);
 
     try {
-      await fetch('/api/alerts/config', {
+      await authFetch('/api/alerts/config', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(updatedConfig),

@@ -2,9 +2,6 @@ import type { APIContext } from "astro";
 import { getUserFromContext, type UserPayload } from "./auth";
 import { getDatabase } from "@/lib/db";
 
-/**
- * Role IDs
- */
 export const ROLES = {
   SUPER_USER: 1,
   ADMIN: 2,
@@ -12,9 +9,6 @@ export const ROLES = {
   VIEWER: 4,
 } as const;
 
-/**
- * Role names
- */
 export const ROLE_NAMES = {
   [ROLES.SUPER_USER]: "super_user",
   [ROLES.ADMIN]: "admin",
@@ -22,9 +16,6 @@ export const ROLE_NAMES = {
   [ROLES.VIEWER]: "viewer",
 } as const;
 
-/**
- * Feature names - granular control
- */
 export const FEATURES = {
   FEATURE_FLAGS: "feature_flags",
   SPACES: "spaces",
@@ -35,9 +26,6 @@ export const FEATURES = {
   API_REFERENCE: "api_reference",
 } as const;
 
-/**
- * Default feature permissions by role
- */
 export const DEFAULT_FEATURE_PERMISSIONS: Record<
   number,
   (typeof FEATURES)[keyof typeof FEATURES][]
@@ -68,42 +56,28 @@ export const DEFAULT_FEATURE_PERMISSIONS: Record<
   [ROLES.VIEWER]: [FEATURES.FEATURE_FLAGS, FEATURES.API_REFERENCE],
 };
 
-/**
- * Check if a user is a global admin
- */
 export function isGlobalAdmin(user: UserPayload | null): boolean {
   if (!user) return false;
   return user.role_id === ROLES.SUPER_USER;
 }
 
-/**
- * Check if a user is a super user
- */
 export function isSuperUser(user: UserPayload | null): boolean {
   if (!user) return false;
   return user.role_id === ROLES.SUPER_USER;
 }
 
-/**
- * Check if a user has access to a specific feature
- */
 export function hasFeatureAccess(
   user: UserPayload | null,
   feature: (typeof FEATURES)[keyof typeof FEATURES],
 ): boolean {
   if (!user) return false;
 
-  // Super users have access to all features
   if (user.role_id === ROLES.SUPER_USER) return true;
 
-  // Check default feature permissions by role
   const allowedFeatures = DEFAULT_FEATURE_PERMISSIONS[user.role_id as keyof typeof DEFAULT_FEATURE_PERMISSIONS];
   return allowedFeatures ? allowedFeatures.includes(feature) : false;
 }
 
-/**
- * Require feature access or throw error
- */
 export function requireFeatureAccess(
   user: UserPayload | null,
   feature: (typeof FEATURES)[keyof typeof FEATURES],
@@ -114,9 +88,6 @@ export function requireFeatureAccess(
   return true;
 }
 
-/**
- * Check feature access asynchronously from database
- */
 export async function hasFeatureAccessFromDB(
   userId: number,
   feature: (typeof FEATURES)[keyof typeof FEATURES],
@@ -124,7 +95,6 @@ export async function hasFeatureAccessFromDB(
   try {
     const db = await getDatabase();
 
-    // Get user's role
     const userResult = await db.execute({
       sql: "SELECT role_id FROM users WHERE id = ?",
       args: [userId],
@@ -136,12 +106,10 @@ export async function hasFeatureAccessFromDB(
 
     const roleId = userResult.rows[0]?.role_id as number;
 
-    // Check if super user (role_id = 1)
     if (roleId === ROLES.SUPER_USER) {
       return true;
     }
 
-    // Check feature permissions table
     const permResult = await db.execute({
       sql: "SELECT feature_name FROM feature_permissions WHERE role_id = ? AND feature_name = ?",
       args: [roleId, feature],
@@ -154,27 +122,20 @@ export async function hasFeatureAccessFromDB(
   }
 }
 
-/**
- * Middleware: Check feature access
- */
 export async function checkFeatureAuth(
   context: APIContext,
   feature: (typeof FEATURES)[keyof typeof FEATURES],
 ): Promise<{ isAuthorized: boolean; user: UserPayload | null }> {
-  const user = getUserFromContext(context);
+  const user = await getUserFromContext(context);
 
   if (!user) {
     return { isAuthorized: false, user: null };
   }
 
-  // Check from database for more granular control
   const hasAccess = await hasFeatureAccessFromDB(user.id, feature);
   return { isAuthorized: hasAccess, user };
 }
 
-/**
- * Check if a user owns a space
- */
 export async function isSpaceOwner(
   userId: number,
   spaceId: number,
@@ -197,10 +158,6 @@ export async function isSpaceOwner(
   }
 }
 
-/**
- * Get user's role in a space
- * Returns role_id or null if user is not a member
- */
 export async function getUserSpaceRole(
   userId: number,
   spaceId: number,
@@ -209,14 +166,13 @@ export async function getUserSpaceRole(
     const db = await getDatabase();
     const result = await db.execute({
       sql: `
-        SELECT role_id FROM space_members 
+        SELECT role_id FROM space_members
         WHERE user_id = ? AND space_id = ?
       `,
       args: [userId, spaceId],
     });
 
     if (result.rows.length === 0) {
-      // Check if user is the space owner
       const ownerResult = await db.execute({
         sql: "SELECT owner_id FROM spaces WHERE id = ?",
         args: [spaceId],
@@ -226,7 +182,6 @@ export async function getUserSpaceRole(
         ownerResult.rows.length > 0 &&
         (ownerResult.rows[0]?.owner_id as number) === userId
       ) {
-        // Owner has admin role in their space
         return ROLES.ADMIN;
       }
 
@@ -240,9 +195,6 @@ export async function getUserSpaceRole(
   }
 }
 
-/**
- * Check if user has at least a specific role in a space
- */
 export async function hasSpaceRole(
   userId: number,
   spaceId: number,
@@ -255,8 +207,6 @@ export async function hasSpaceRole(
       return false;
     }
 
-    // Lower role IDs have higher permissions
-    // Admin (1) > Editor (2) > Viewer (3)
     return userRole <= requiredRole;
   } catch (error) {
     console.error("Error checking space role:", error);
@@ -264,9 +214,6 @@ export async function hasSpaceRole(
   }
 }
 
-/**
- * Check if user is admin in a space
- */
 export async function isSpaceAdmin(
   userId: number,
   spaceId: number,
@@ -274,9 +221,6 @@ export async function isSpaceAdmin(
   return hasSpaceRole(userId, spaceId, ROLES.ADMIN);
 }
 
-/**
- * Check if user is editor or above in a space
- */
 export async function isSpaceEditor(
   userId: number,
   spaceId: number,
@@ -284,9 +228,6 @@ export async function isSpaceEditor(
   return hasSpaceRole(userId, spaceId, ROLES.EDITOR);
 }
 
-/**
- * Check if user can access a space (is a member or owner)
- */
 export async function canAccessSpace(
   userId: number,
   spaceId: number,
@@ -295,71 +236,56 @@ export async function canAccessSpace(
   return role !== null;
 }
 
-/**
- * Middleware: Check if user is authenticated and is a space admin
- */
 export async function checkSpaceAdminAuth(
   context: APIContext,
   spaceId: number,
 ): Promise<{ isAuthorized: boolean; user: UserPayload | null }> {
-  const user = getUserFromContext(context);
+  const user = await getUserFromContext(context);
 
   if (!user) {
     return { isAuthorized: false, user: null };
   }
 
-  // Global admins have access to everything
   if (isGlobalAdmin(user)) {
     return { isAuthorized: true, user };
   }
 
-  // Check if user is admin in the specific space
   const isAdmin = await isSpaceAdmin(user.id, spaceId);
   return { isAuthorized: isAdmin, user };
 }
 
-/**
- * Middleware: Check if user is authenticated and can edit a space
- */
 export async function checkSpaceEditorAuth(
   context: APIContext,
   spaceId: number,
 ): Promise<{ isAuthorized: boolean; user: UserPayload | null }> {
-  const user = getUserFromContext(context);
+  const user = await getUserFromContext(context);
 
   if (!user) {
     return { isAuthorized: false, user: null };
   }
 
-  // Global admins have access to everything
   if (isGlobalAdmin(user)) {
     return { isAuthorized: true, user };
   }
 
-  // Check if user is editor or above in the specific space
   const isEditor = await isSpaceEditor(user.id, spaceId);
   return { isAuthorized: isEditor, user };
 }
 
-/**
- * Middleware: Check if user can access a space
- */
 export async function checkSpaceAccessAuth(
   context: APIContext,
   spaceId: number,
 ): Promise<{ isAuthorized: boolean; user: UserPayload | null }> {
-  const user = getUserFromContext(context);
+  const user = await getUserFromContext(context);
 
   if (!user) {
     return { isAuthorized: false, user: null };
   }
 
-  // Global admins have access to everything
   if (isGlobalAdmin(user)) {
     return { isAuthorized: true, user };
   }
 
-  // Check if user can access the space
   const canAccess = await canAccessSpace(user.id, spaceId);
   return { isAuthorized: canAccess, user };
 }

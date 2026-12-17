@@ -50,7 +50,7 @@ describe("POST /api/accept-invite", () => {
   });
 
   it("should return 401 if the user is not authenticated", async () => {
-    vi.mocked(getUserFromContext).mockReturnValue(null);
+    vi.mocked(getUserFromContext).mockResolvedValue(null);
 
     const context = {
       params: {},
@@ -65,7 +65,7 @@ describe("POST /api/accept-invite", () => {
   });
 
   it("should return 400 if the token is invalid or expired", async () => {
-    vi.mocked(getUserFromContext).mockReturnValue({ 
+    vi.mocked(getUserFromContext).mockResolvedValue({ 
       id: 1, 
       username: "testuser",
       email: "test@example.com"
@@ -92,7 +92,7 @@ describe("POST /api/accept-invite", () => {
   });
 
   it("should return 200 if the invitation is accepted successfully", async () => {
-    vi.mocked(getUserFromContext).mockReturnValue({ 
+    vi.mocked(getUserFromContext).mockResolvedValue({ 
       id: 1, 
       username: "testuser",
       email: "test@example.com"

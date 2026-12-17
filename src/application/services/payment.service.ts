@@ -4,6 +4,10 @@ import type { PaymentStatus } from "@domain/entities";
 import { PricingService } from "./pricing.service";
 import { WompiPaymentGateway } from "@infrastructure/adapters/wompi.adapter";
 
+const TERMINAL_STATUSES: PaymentStatus[] = ["APPROVED", "DECLINED", "VOIDED", "ERROR"];
+const GEOIP_TIMEOUT_MS = 3000;
+const DEFAULT_COUNTRY = "CO";
+
 export class PaymentService {
   private static instance: PaymentService | null = null;
   private paymentGateway: PaymentGateway;
@@ -30,13 +34,13 @@ export class PaymentService {
   }
 
   async initializePayment(
-    userId: number, 
-    planSlug: string, 
-    ip: string = "", 
-    customerData?: { 
-      phoneNumber?: string; 
-      phoneNumberPrefix?: string; 
-      legalId?: string; 
+    userId: number,
+    planSlug: string,
+    ip: string = "",
+    customerData?: {
+      phoneNumber?: string;
+      phoneNumberPrefix?: string;
+      legalId?: string;
       legalIdType?: string;
       addressLine1?: string;
       city?: string;
@@ -52,32 +56,24 @@ export class PaymentService {
     if (!user) {
       throw new Error("User not found");
     }
-
     const plan = await planRepo.findBySlug(planSlug);
     if (!plan) {
       throw new Error("Pricing plan not found");
     }
-
-    // Detect country based on IP
     const country = await this.detectCountry(ip);
-
     let currency = "USD";
     let amount = plan.price_usd;
-
     if (country === "CO") {
       currency = "COP";
       amount = plan.price_cop;
     }
-
     const reference = `EF-USR-${userId}-${plan.id}-${Date.now()}`;
     const amountInCents = Math.round(amount * 100);
     const normalizedCurrency = currency.toUpperCase();
-
     const publicKey = this.paymentGateway.getPublicKey();
     if (!publicKey) {
       throw new Error("Wompi Public Key is not configured.");
     }
-
     const transaction = await paymentRepo.create({
       user_id: userId,
       pricing_plan_id: plan.id,
@@ -86,15 +82,12 @@ export class PaymentService {
       reference,
       status: "PENDING",
     });
-
     const signature = this.paymentGateway.generateIntegritySignature(
       reference,
       amountInCents,
       normalizedCurrency
     );
-
     const acceptance = await this.getAcceptanceTokens();
-
     return {
       transaction,
       signature,
@@ -121,9 +114,6 @@ export class PaymentService {
     };
   }
 
-  /**
-   * Updates a payment status and triggers plan assignment if approved
-   */
   async updatePaymentStatus(transactionId: number, status: PaymentStatus): Promise<void> {
     const registry = getRepositoryRegistry();
     const paymentRepo = registry.getPaymentRepository();
@@ -131,42 +121,46 @@ export class PaymentService {
     const subRepo = registry.getUserSubscriptionRepository();
     const userRepo = registry.getUserRepository();
 
-    // 1. Update status
+    const existing = await paymentRepo.findById(transactionId);
+    if (!existing) {
+      return;
+    }
+    if (TERMINAL_STATUSES.includes(existing.status)) {
+      return;
+    }
+    if (existing.status === status) {
+      return;
+    }
     await paymentRepo.update(transactionId, { status });
-
-    // 2. Get transaction and user details for email
     const tx = await paymentRepo.findById(transactionId);
-    if (tx) {
-      const user = await userRepo.findById(tx.user_id);
-      const plan = await planRepo.findById(tx.pricing_plan_id);
-      
-      if (user && plan) {
-        try {
-          const { EmailService } = await import("./email.service");
-          await EmailService.getInstance().sendPurchaseConfirmationEmail(
-            user.email,
-            plan.name,
-            tx.amount,
-            tx.currency,
-            status
-          );
-        } catch (emailError) {
-          console.error("Failed to send payment update email:", emailError);
-        }
+    if (!tx) {
+      return;
+    }
+    const user = await userRepo.findById(tx.user_id);
+    const plan = await planRepo.findById(tx.pricing_plan_id);
+    if (status === "APPROVED" && user && plan) {
+      try {
+        const { EmailService } = await import("./email.service");
+        await EmailService.getInstance().sendPurchaseConfirmationEmail(
+          user.email,
+          plan.name,
+          tx.amount,
+          tx.currency,
+          status
+        );
+      } catch (emailError) {
+        console.error("Failed to send payment update email:", emailError);
       }
-
-      // 3. If approved, assign plan (ensure idempotency)
-      if (status === "APPROVED") {
-        if (plan) {
-          await PricingService.getInstance().assignPlanToUser(tx.user_id, plan.slug);
-        }
-      } else if (status === "VOIDED") {
-        // If payment is voided, ensure any existing subscription for this user is cancelled
-        const subscription = await subRepo.findByUserId(tx.user_id);
-        if (subscription) {
-          await subRepo.update(subscription.id, { status: "canceled" });
-          console.log(`Subscription ${subscription.id} cancelled due to payment ${transactionId} being voided.`);
-        }
+    }
+    if (status === "APPROVED") {
+      if (plan) {
+        await PricingService.getInstance().assignPlanToUser(tx.user_id, plan.slug);
+      }
+    } else if (status === "VOIDED") {
+      const subscription = await subRepo.findByUserId(tx.user_id);
+      if (subscription) {
+        await subRepo.update(subscription.id, { status: "canceled" });
+        console.log(`Subscription ${subscription.id} cancelled due to payment ${transactionId} being voided.`);
       }
     }
   }
@@ -178,8 +172,8 @@ export class PaymentService {
       acceptance_token: string;
       personal_data_auth_token: string;
       reference: string;
-      amountInCents: number;
-      currency: string;
+      amountInCents?: number;
+      currency?: string;
       customerData: any;
       shippingAddress?: any;
     }
@@ -191,23 +185,37 @@ export class PaymentService {
     if (!transaction || transaction.user_id !== userId) {
       throw new Error("Transaction not found or unauthorized");
     }
-
-    // Generate integrity signature again to be safe
+    if (TERMINAL_STATUSES.includes(transaction.status)) {
+      throw new Error("Transaction already processed");
+    }
+    const expectedAmountInCents = Math.round(transaction.amount * 100);
+    const expectedCurrency = transaction.currency.toUpperCase();
+    if (
+      paymentData.amountInCents !== undefined &&
+      paymentData.amountInCents !== expectedAmountInCents
+    ) {
+      throw new Error("Payment amount does not match the stored transaction amount");
+    }
+    if (
+      paymentData.currency !== undefined &&
+      paymentData.currency.toUpperCase() !== expectedCurrency
+    ) {
+      throw new Error("Payment currency does not match the stored transaction currency");
+    }
     const signature = this.paymentGateway.generateIntegritySignature(
       paymentData.reference,
-      paymentData.amountInCents,
-      paymentData.currency
+      expectedAmountInCents,
+      expectedCurrency
     );
-
     const payload = {
-      amount_in_cents: paymentData.amountInCents,
-      currency: paymentData.currency,
+      amount_in_cents: expectedAmountInCents,
+      currency: expectedCurrency,
       signature,
       customer_email: paymentData.customerData.email,
       payment_method: {
         type: "CARD",
         token: paymentData.token,
-        installments: 1, // Default to 1 for simplicity
+        installments: 1,
       },
       reference: paymentData.reference,
       acceptance_token: paymentData.acceptance_token,
@@ -226,63 +234,54 @@ export class PaymentService {
         country: "CO",
       } : undefined,
     };
-
     const wompiTx = await this.paymentGateway.createTransaction(payload);
     const paymentStatus = this.mapWompiStatus(wompiTx.status);
-
-    // Update transaction with external ID
     await paymentRepo.update(transaction.id, {
       external_id: wompiTx.id,
     });
-    
     await this.updatePaymentStatus(transaction.id, paymentStatus);
-
     return wompiTx;
   }
 
   async syncTransactionStatus(transactionId: number): Promise<void> {
     const registry = getRepositoryRegistry();
     const paymentRepo = registry.getPaymentRepository();
-    
     const transaction = await paymentRepo.findById(transactionId);
     if (!transaction) {
       throw new Error("Transaction not found");
     }
-
     if (!transaction.external_id) {
-       return;
+      return;
     }
-
     const wompiTx = await this.paymentGateway.getTransactionStatus(transaction.external_id);
     const newStatus = this.mapWompiStatus(wompiTx.status);
-
     if (newStatus !== transaction.status) {
       await this.updatePaymentStatus(transaction.id, newStatus);
     }
   }
 
   private async detectCountry(ip: string): Promise<string> {
-    // In production, use Cloudflare CF-IPCountry header or a GeoIP service
-    // For this implementation, we will check if the user is in Colombia
-    // as per requirements. 
-    // If IP is empty or local, default to CO for testing if needed, 
-    // or use a real service.
-
-    if (!ip || ip === "::1" || ip === "127.0.0.1") {
-      // Default to CO for testing if requested, or US
-      return "CO";
+    if (!ip || ip === "::1" || ip === "127.0.0.1" || ip === "localhost") {
+      return DEFAULT_COUNTRY;
     }
-
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), GEOIP_TIMEOUT_MS);
     try {
-      const response = await fetch(`https://ipapi.co/${ip}/country/`);
+      const response = await fetch(`https://ipapi.co/${ip}/country/`, {
+        signal: controller.signal,
+      });
       if (response.ok) {
-        return (await response.text()).trim();
+        const country = (await response.text()).trim().toUpperCase();
+        if (/^[A-Z]{2}$/.test(country)) {
+          return country;
+        }
       }
     } catch (e) {
       console.error("GeoIP Error:", e);
+    } finally {
+      clearTimeout(timeout);
     }
-
-    return "US"; // Fallback
+    return DEFAULT_COUNTRY;
   }
 
   async handleWebhook(payload: any, signature: string): Promise<boolean> {
@@ -290,28 +289,26 @@ export class PaymentService {
     if (!isValid) {
       return false;
     }
-
-    const { transaction: wompiTx } = payload.data;
+    const wompiTx = payload?.data?.transaction;
+    if (!wompiTx || !wompiTx.reference) {
+      console.warn("Webhook event ignored: missing transaction data");
+      return true;
+    }
     const externalId = wompiTx.id;
     const status = wompiTx.status;
     const reference = wompiTx.reference;
-
     const registry = getRepositoryRegistry();
     const paymentRepo = registry.getPaymentRepository();
-
     const transaction = await paymentRepo.findByReference(reference);
     if (!transaction) {
-      throw new Error("Transaction not found");
+      console.warn(`Webhook event ignored: unknown reference ${reference}`);
+      return true;
     }
-
     const paymentStatus = this.mapWompiStatus(status);
-
     await paymentRepo.update(transaction.id, {
       external_id: externalId,
     });
-
     await this.updatePaymentStatus(transaction.id, paymentStatus);
-
     return true;
   }
 

@@ -12,12 +12,12 @@ import { getTranslator, getLocalizedPath } from "@/infrastructure/i18n/astro";
 export const prerender = false;
 
 // Check authentication
-if (!requireAuth(Astro)) {
+if (!await requireAuth(Astro)) {
   return Astro.redirect(getLoginUrl(Astro));
 }
 
 // Get user and check feature access for analytics
-const user = getUserFromAstroContext(Astro);
+const user = await getUserFromAstroContext(Astro);
 const { lang } = getTranslator(Astro.request);
 
 const hasAccess = user && hasFeatureAccess(user, FEATURES.FEATURE_FLAGS);

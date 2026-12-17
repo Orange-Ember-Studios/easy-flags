@@ -11,7 +11,6 @@ import {
   getRateLimitHeaders,
 } from "@/lib/rate-limit";
 
-// Prevent static pre-rendering for this API route
 export const prerender = false;
 
 export const POST: APIRoute = async (context) => {
@@ -33,34 +32,18 @@ export const POST: APIRoute = async (context) => {
   }
 
   try {
-    console.log("🔍 login.ts - Received request");
-    console.log(
-      "📋 Content-Type:",
-      context.request.headers.get("content-type"),
-    );
-    console.log("📦 Method:", context.request.method);
-
     let body;
     try {
-      // Clone the request to avoid consuming the stream
       const clonedRequest = context.request.clone();
       const text = await clonedRequest.text();
-      console.log("📝 Raw body text:", text);
-      console.log("📐 Body length:", text.length);
-      console.log("🔤 Body trimmed:", text.trim());
-      console.log("✔ Body is empty?", !text || text.trim() === "");
-
       if (!text || text.trim() === "") {
-        console.error("❌ Empty request body");
         return new Response(
           JSON.stringify(badRequestResponse("Request body cannot be empty")),
           { status: 400, headers: { "Content-Type": "application/json" } },
         );
       }
       body = JSON.parse(text);
-      console.log("✅ Parsed body:", body);
-    } catch (parseError) {
-      console.error("❌ JSON parse error:", parseError);
+    } catch {
       return new Response(
         JSON.stringify(
           badRequestResponse("Invalid request format. Please send valid JSON."),
@@ -76,14 +59,11 @@ export const POST: APIRoute = async (context) => {
       return validationErrorResponse(validation.errors);
     }
 
-    // Validate and sanitize redirect URL
     const sanitizedRedirectUrl = getSafeRedirectUrl(redirectUrl);
 
-    // Verify credentials against database
     const user = await verifyCredentials(username, password);
 
     if (!user) {
-      console.warn(`Failed login attempt for username: ${username}`);
       return new Response(
         JSON.stringify(badRequestResponse("Invalid username or password")),
         {
@@ -96,7 +76,6 @@ export const POST: APIRoute = async (context) => {
       );
     }
 
-    // Create authentication token
     const token = signToken({
       id: user.id,
       username: user.username,
@@ -105,14 +84,10 @@ export const POST: APIRoute = async (context) => {
       token_version: user.token_version,
     });
 
-    // Create refresh token
     const refreshToken = await createRefreshToken(user.id);
 
-    // Set authentication cookies
     setAuthCookie(context, token);
     setRefreshTokenCookie(context, refreshToken);
-
-    console.log(`✅ Login successful for user: ${username} (ID: ${user.id})`);
 
     return new Response(
       JSON.stringify(
@@ -123,8 +98,6 @@ export const POST: APIRoute = async (context) => {
             email: user.email,
             role_id: user.role_id,
           },
-          token,
-          refreshToken,
           expiresIn: 3600,
           redirectUrl: sanitizedRedirectUrl,
         })
@@ -139,14 +112,12 @@ export const POST: APIRoute = async (context) => {
     );
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : "Login failed";
-    
     if (errorMessage === "ACCOUNT_NOT_VERIFIED") {
       return new Response(
         JSON.stringify(badRequestResponse("Account verification required. Please check your email.", "ACCOUNT_NOT_VERIFIED")),
         { status: 403, headers: { "Content-Type": "application/json" } }
       );
     }
-
     return new Response(
       JSON.stringify(
         badRequestResponse(

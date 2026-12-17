@@ -14,43 +14,23 @@ export interface User {
   updated_at: string;
 }
 
-/**
- * Hash a password using bcrypt
- */
 export async function hashPassword(password: string): Promise<string> {
   const rounds = 10;
   return bcrypt.hash(password, rounds);
 }
 
-/**
- * Compare a password with a hash
- */
 export async function comparePassword(
   password: string,
   hash: string,
 ): Promise<boolean> {
   try {
-    console.log(`   🔑 comparePassword called`);
-    console.log(`      Password length: ${password?.length}`);
-    console.log(`      Hash length: ${hash?.length}`);
-    console.log(`      Hash type: ${typeof hash}`);
-    console.log(`      Hash prefix: ${hash?.substring(0, 10)}`);
-
-    const result = await bcrypt.compare(password, hash);
-    console.log(`      Compare result: ${result}`);
-    return result;
+    return await bcrypt.compare(password, hash);
   } catch (error) {
-    console.error("❌ Error comparing passwords:", error);
-    if (error instanceof Error) {
-      console.error(`   Error message: ${error.message}`);
-    }
+    console.error("Error comparing passwords:", error);
     throw error;
   }
 }
 
-/**
- * Get user by username
- */
 export async function getUserByUsername(
   username: string,
 ): Promise<User | null> {
@@ -84,9 +64,6 @@ export async function getUserByUsername(
   }
 }
 
-/**
- * Get user by ID
- */
 export async function getUserById(id: number): Promise<User | null> {
   try {
     const db = await getDatabase();
@@ -118,9 +95,6 @@ export async function getUserById(id: number): Promise<User | null> {
   }
 }
 
-/**
- * Get user by email
- */
 export async function getUserByEmail(email: string): Promise<User | null> {
   try {
     const db = await getDatabase();
@@ -152,58 +126,28 @@ export async function getUserByEmail(email: string): Promise<User | null> {
   }
 }
 
-/**
- * Verify login credentials
- * Returns user if credentials are valid, null otherwise
- */
 export async function verifyCredentials(
   username: string,
   password: string,
 ): Promise<User | null> {
   try {
-    console.log(`🔐 verifyCredentials - Checking username: ${username}`);
     const db = await getDatabase();
-    console.log(`✅ Database connection established`);
-
-    // Get user with password hash (check by username or email)
     const result = await db.execute({
       sql: "SELECT id, username, email, password_hash, role_id, is_active, is_verified, token_version, created_at, updated_at FROM users WHERE (LOWER(username) = LOWER(?) OR LOWER(email) = LOWER(?)) AND is_active = 1",
       args: [username, username],
     });
-
-    console.log(`📊 Query result rows: ${result.rows.length}`);
-
     if (result.rows.length === 0) {
-      console.log(`❌ User not found or inactive: ${username}`);
       return null;
     }
-
     const row = result.rows[0];
     const passwordHash = row.password_hash as string;
-    console.log(`✅ User found: ${username}`);
-    console.log(`   Password hash exists: ${!!passwordHash}`);
-    console.log(`   Hash length: ${passwordHash?.length}`);
-    console.log(`   Hash preview: ${passwordHash?.substring(0, 20)}...`);
-
-    // Verify password
-    console.log(`🔑 Comparing passwords...`);
     const isPasswordValid = await comparePassword(password, passwordHash);
-    console.log(
-      `   Comparison result: ${isPasswordValid ? "✅ VALID" : "❌ INVALID"}`,
-    );
-
     if (!isPasswordValid) {
-      console.log(`❌ Invalid password for user: ${username}`);
       return null;
     }
-
-    // Check if user is verified
     if ((row.is_verified as number) === 0) {
-      console.log(`❌ User not verified: ${username}`);
       throw new Error("ACCOUNT_NOT_VERIFIED");
     }
-
-    // Password is valid, return user data
     const user: User = {
       id: row.id as number,
       username: row.username as string,
@@ -216,22 +160,13 @@ export async function verifyCredentials(
       created_at: row.created_at as string,
       updated_at: row.updated_at as string,
     };
-
-    console.log(`✅ Authentication successful for: ${username}`);
     return user;
   } catch (error) {
-    console.error("❌ Error verifying credentials:", error);
-    if (error instanceof Error) {
-      console.error(`   Error message: ${error.message}`);
-      console.error(`   Error stack: ${error.stack}`);
-    }
+    console.error("Error verifying credentials:", error);
     throw error;
   }
 }
 
-/**
- * Create a new user
- */
 export async function createUser(
   username: string,
   email: string,
@@ -245,7 +180,6 @@ export async function createUser(
       throw new Error("Username, email, and password are required");
     }
 
-    // Check if user already exists
     const existingUsername = await getUserByUsername(username);
     if (existingUsername) {
       throw new Error("Username already exists");
@@ -261,14 +195,13 @@ export async function createUser(
     const verificationToken = crypto.randomUUID();
 
     const result = await db.execute({
-      sql: `INSERT INTO users (username, email, password_hash, role_id, is_active, is_verified, verification_token) 
+      sql: `INSERT INTO users (username, email, password_hash, role_id, is_active, is_verified, verification_token)
             VALUES (?, ?, ?, ?, 1, 0, ?)`,
       args: [username, email, passwordHash, roleId, verificationToken],
     });
 
     const userId = parseInt(result.lastInsertRowid?.toString(10) || "0", 10);
 
-    // Return created user
     const user = await getUserById(userId);
     if (!user) {
       throw new Error("Failed to retrieve created user");
@@ -276,14 +209,11 @@ export async function createUser(
 
     console.log(`✅ User created: ${username} (ID: ${userId})`);
 
-    // Send verification email
     try {
       const emailService = EmailService.getInstance();
       await emailService.sendVerificationEmail(email, username, verificationToken);
     } catch (emailError) {
       console.error("Failed to send verification email:", emailError);
-      // We don't fail user creation if email fails, but maybe we should?
-      // For now just log it.
     }
 
     return user;
@@ -293,9 +223,6 @@ export async function createUser(
   }
 }
 
-/**
- * Update user password
- */
 export async function updateUserPassword(
   userId: number,
   newPassword: string,
@@ -311,7 +238,6 @@ export async function updateUserPassword(
 
     console.log(`✅ Password updated for user ID: ${userId}`);
 
-    // Send password changed email
     try {
       const user = await getUserById(userId);
       if (user) {
@@ -328,15 +254,11 @@ export async function updateUserPassword(
   }
 }
 
-/**
- * Update user email
- */
 export async function updateUserEmail(
   userId: number,
   newEmail: string,
 ): Promise<void> {
   try {
-    // Check if new email is already in use
     const existingUser = await getUserByEmail(newEmail);
     if (existingUser && existingUser.id !== userId) {
       throw new Error("Email already in use");
@@ -356,9 +278,6 @@ export async function updateUserEmail(
   }
 }
 
-/**
- * Generate a random API key
- */
 function generateApiKey(): string {
   const randomBytes = new Uint8Array(32);
   crypto.getRandomValues(randomBytes);
@@ -374,9 +293,6 @@ interface UserApiKey {
   created_at: string;
 }
 
-/**
- * Create a new user API key
- */
 export async function createUserApiKey(userId: number): Promise<UserApiKey> {
   try {
     const db = await getDatabase();
@@ -401,9 +317,6 @@ export async function createUserApiKey(userId: number): Promise<UserApiKey> {
   }
 }
 
-/**
- * Get all API keys for a user
- */
 export async function getUserApiKeys(userId: number): Promise<UserApiKey[]> {
   try {
     const db = await getDatabase();
@@ -424,9 +337,6 @@ export async function getUserApiKeys(userId: number): Promise<UserApiKey[]> {
   }
 }
 
-/**
- * Delete a user API key
- */
 export async function deleteUserApiKey(
   userId: number,
   keyId: number,
@@ -455,9 +365,6 @@ export interface UserPreferences {
   updated_at: string;
 }
 
-/**
- * Get user preferences
- */
 export async function getUserPreferences(
   userId: number,
 ): Promise<UserPreferences> {
@@ -487,9 +394,6 @@ export async function getUserPreferences(
   }
 }
 
-/**
- * Create default user preferences
- */
 export async function createUserPreferences(
   userId: number,
 ): Promise<UserPreferences> {
@@ -515,9 +419,6 @@ export async function createUserPreferences(
   }
 }
 
-/**
- * Update user preferences
- */
 export async function updateUserPreferences(
   userId: number,
   preferences: Partial<
@@ -557,9 +458,6 @@ export async function updateUserPreferences(
   }
 }
 
-/**
- * Deactivate user
- */
 export async function deactivateUser(userId: number): Promise<void> {
   try {
     const db = await getDatabase();
@@ -576,10 +474,6 @@ export async function deactivateUser(userId: number): Promise<void> {
   }
 }
 
-/**
- * Revoke all tokens for a user by incrementing their token version
- * This invalidates all existing JWT tokens issued before this call
- */
 export async function revokeUserTokens(userId: number): Promise<void> {
   try {
     const db = await getDatabase();
@@ -596,14 +490,10 @@ export async function revokeUserTokens(userId: number): Promise<void> {
   }
 }
 
-/**
- * Verify user account using token
- */
 export async function verifyUserAccount(token: string): Promise<User> {
   try {
     const db = await getDatabase();
 
-    // Find user by token
     const result = await db.execute({
       sql: "SELECT id FROM users WHERE verification_token = ?",
       args: [token],
@@ -615,7 +505,6 @@ export async function verifyUserAccount(token: string): Promise<User> {
 
     const userId = result.rows[0].id as number;
 
-    // Update user status
     await db.execute({
       sql: "UPDATE users SET is_verified = 1, verification_token = NULL, updated_at = CURRENT_TIMESTAMP WHERE id = ?",
       args: [userId],

@@ -5,7 +5,7 @@
     "strictNullChecks": true,
     "resolveJsonModule": true,
     "baseUrl": ".",
-    "types": ["vitest/globals", "@testing-library/jest-dom"],
+    "types": ["vitest/globals", "@testing-library/jest-dom", "astro/client"],
     "paths": {
       "@/*": [
         "src/*"

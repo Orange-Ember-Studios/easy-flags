@@ -144,23 +144,17 @@ export class LimitService {
     startOfMonth.setHours(0, 0, 0, 0);
 
     const result = await db.execute({
-      sql: `SELECT COUNT(*) as count FROM flag_evaluations 
-            WHERE space_id = ? AND created_at >= ?`,
-      args: [spaceId, startOfMonth.toISOString()],
+      sql: `SELECT COUNT(*) as count FROM flag_evaluations
+            WHERE space_id = ? AND datetime(created_at) >= datetime(?)`,
+      args: [spaceId, this.formatSqliteDateTime(startOfMonth)],
     });
 
     return Number(result.rows[0]?.count || 0);
   }
 
-  /**
-   * Record an API call for rate limiting
-   */
-  async recordApiCall(spaceId: number): Promise<void> {
-    const db = await getDatabase();
-    const now = new Date().toISOString();
-    
-    // This is already recorded by analytics middleware
-    // This method is for explicit tracking if needed
+  private formatSqliteDateTime(date: Date): string {
+    const pad = (n: number) => String(n).padStart(2, "0");
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
   }
 
   /**
@@ -183,9 +177,9 @@ export class LimitService {
   async getApiCallUsage(userId: number, spaceId: number | undefined, periodStart: Date, periodEnd: Date): Promise<number> {
     const db = await getDatabase();
     
-    let sql = `SELECT COUNT(*) as count FROM flag_evaluations 
-               WHERE created_at BETWEEN ? AND ?`;
-    let args: (string | number)[] = [periodStart.toISOString(), periodEnd.toISOString()];
+    let sql = `SELECT COUNT(*) as count FROM flag_evaluations
+               WHERE datetime(created_at) BETWEEN datetime(?) AND datetime(?)`;
+    let args: (string | number)[] = [this.formatSqliteDateTime(periodStart), this.formatSqliteDateTime(periodEnd)];
     
     if (spaceId) {
       sql += " AND space_id = ?";
@@ -326,16 +320,16 @@ export class LimitService {
       "api_requests_per_month",
     ];
 
-    const results: Record<string, LimitResult> = {};
+    const entries = await Promise.all(
+      limits.map(async (limit) => {
+        const result =
+          limit === "api_requests_per_month"
+            ? await this.checkApiRateLimit(spaceId)
+            : await this.checkLimit(spaceId, limit);
+        return [limit, result] as const;
+      }),
+    );
 
-    for (const limit of limits) {
-      if (limit === "api_requests_per_month") {
-        results[limit] = await this.checkApiRateLimit(spaceId);
-      } else {
-        results[limit] = await this.checkLimit(spaceId, limit);
-      }
-    }
-
-    return results;
+    return Object.fromEntries(entries) as Record<string, LimitResult>;
   }
 }

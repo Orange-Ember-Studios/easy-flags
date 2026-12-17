@@ -7,7 +7,7 @@ import { PricingService } from "@/application/services/pricing.service";
 export const prerender = false;
 
 export const GET: APIRoute = async (context) => {
-  const user = getUserFromContext(context);
+  const user = await getUserFromContext(context);
   
   if (!user || !isSuperUser(user)) {
     return new Response(JSON.stringify(unauthorizedResponse()), {

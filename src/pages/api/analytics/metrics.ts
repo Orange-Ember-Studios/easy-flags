@@ -26,7 +26,7 @@ const analyticsService = new AnalyticsService();
  */
 export const GET: APIRoute = async (context) => {
   try {
-    const user = getUserFromContext(context);
+    const user = await getUserFromContext(context);
     if (!user) {
       return new Response(
         JSON.stringify({ error: "Unauthorized" }),
