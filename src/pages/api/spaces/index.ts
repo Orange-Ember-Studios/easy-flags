@@ -6,6 +6,7 @@ import {
   badRequestResponse,
 } from "@/utils/api";
 import { SpaceService, TeamMemberService } from "@application/services";
+import { toPlainObject, toPlainObjects } from "@/lib/serialize";
 
 export const prerender = false;
 
@@ -21,7 +22,7 @@ export const GET: APIRoute = async (context) => {
   try {
     const spaceService = new SpaceService();
     const spaces = await spaceService.getUserSpaces(user.id);
-    return new Response(JSON.stringify(successResponse(spaces)), {
+    return new Response(JSON.stringify(successResponse(toPlainObjects(spaces))), {
       status: 200,
     });
   } catch (error) {
@@ -69,7 +70,7 @@ export const POST: APIRoute = async (context) => {
       console.error("Warning: Failed to add space owner as team member:", err);
     }
 
-    return new Response(JSON.stringify(successResponse(newSpace)), {
+    return new Response(JSON.stringify(successResponse(toPlainObject(newSpace))), {
       status: 201,
     });
   } catch (error) {

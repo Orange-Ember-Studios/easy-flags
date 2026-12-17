@@ -3,6 +3,7 @@ import { getUserFromContext } from "@/utils/auth";
 import { unauthorizedResponse, forbiddenResponse, badRequestResponse } from "@/utils/api";
 import { checkSpaceAccessAuth, checkSpaceAdminAuth } from "@/utils/permissions";
 import { SpaceService } from "@application/services";
+import { toPlainObject, toPlainObjects } from "@/lib/serialize";
 
 export const prerender = false;
 
@@ -24,10 +25,10 @@ export const GET: APIRoute = async (context) => {
       if (!access.isAuthorized) {
         return new Response(JSON.stringify(forbiddenResponse()), { status: 403 });
       }
-      return new Response(JSON.stringify(space), { status: 200 });
+      return new Response(JSON.stringify(toPlainObject(space)), { status: 200 });
     }
     const spaces = await spaceService.getUserSpaces(user.id);
-    return new Response(JSON.stringify(spaces), { status: 200 });
+    return new Response(JSON.stringify(toPlainObjects(spaces)), { status: 200 });
   } catch (error) {
     return new Response(
       JSON.stringify({ error: error instanceof Error ? error.message : "Internal server error" }),
@@ -51,7 +52,7 @@ export const POST: APIRoute = async (context) => {
       name: body.name,
       description: body.description || "",
     });
-    return new Response(JSON.stringify(space), { status: 201 });
+    return new Response(JSON.stringify(toPlainObject(space)), { status: 201 });
   } catch (error) {
     return new Response(
       JSON.stringify({ error: error instanceof Error ? error.message : "Internal server error" }),
@@ -85,7 +86,7 @@ export const PUT: APIRoute = async (context) => {
       name: body.name,
       description: body.description,
     });
-    return new Response(JSON.stringify(updated), { status: 200 });
+    return new Response(JSON.stringify(toPlainObject(updated)), { status: 200 });
   } catch (error) {
     return new Response(
       JSON.stringify({ error: error instanceof Error ? error.message : "Internal server error" }),
