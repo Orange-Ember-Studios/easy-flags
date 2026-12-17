@@ -137,7 +137,7 @@ export const PhonePrefixSelector: React.FC<PhonePrefixSelectorProps> = ({
                 </li>
               ))
             ) : (
-              <li className="px-4 py-3 text-[10px] text-slate-600 text-center uppercase font-bold">Sin resultados</li>
+              <li className="px-4 py-3 text-xs text-slate-400 text-center uppercase font-bold">Sin resultados</li>
             )}
           </ul>
         </div>

@@ -137,6 +137,21 @@ export const fr = {
       authenticationFailed: "Échec de l'authentification",
       joinNexus: "Rejoindre le Nexus",
       secureNodesFooter: "CONNEXION CHIFFRÉE • NŒUDS SÉCURISÉS",
+      digitalMailbox: "Boîte Numérique",
+      uniqueCodename: "Nom de Code Unique",
+      securityKey: "Clé de Sécurité",
+      verifyKey: "Vérifier la Clé",
+      initializeAccount: "Initialiser le Compte",
+      existingOperator: "Opératif existant ?",
+      signInAction: "Se Connecter",
+      passphraseMismatch: "Les phrases secrètes ne correspondent pas.",
+      incompleteProfile: "Profil de données incomplet.",
+      enrollmentFailed: "Échec de l'inscription.",
+      networkUplinkFailure: "Échec de la liaison réseau.",
+      uplinkEstablished: "Liaison Établie",
+      verificationSent: "Nous avons envoyé un protocole de vérification à",
+      verificationSentSuffix: "Autorisez votre accès via le lien sécurisé.",
+      returnToLogin: "Retour à la Connexion",
       forgotPassword: "Mot de passe oublié ?",
       sendResetLink: "Envoyer le lien de réinitialisation",
       passwordResetSuccess: "Réinitialisation du mot de passe réussie. Vous pouvez maintenant vous connecter avec votre nouveau mot de passe.",
@@ -210,8 +225,10 @@ export const fr = {
     cvv: "CVV",
     monthLabel: "Mois",
     yearLabel: "Année",
-    termsAcceptance: "J'accepte les Conditions Générales du service.",
-    privacyAcceptance: "J'accepte le Traitement des Données Personnelles.",
+    termsAcceptance: "J'accepte les {terms} du service.",
+    privacyAcceptance: "J'accepte le {privacy}.",
+    termsLink: "Conditions Générales",
+    privacyLink: "Traitement des Données Personnelles",
     payNow: "Payer Maintenant",
     securePayment: "Paiement Sécurisé via Wompi",
     next: "Suivant",
@@ -222,6 +239,7 @@ export const fr = {
     searchCountry: "Rechercher un pays ou un code...",
     plans: {
       lab: {
+        title: "Forfait Lab",
         name: "Lab",
         description: "Parfait pour tester et apprendre",
         features: [
@@ -232,6 +250,7 @@ export const fr = {
         ]
       },
       basic: {
+        title: "Forfait Basic",
         name: "Basique",
         description: "Fonctionnalités essentielles pour votre projet",
         features: [
@@ -243,6 +262,7 @@ export const fr = {
         ]
       },
       pro: {
+        title: "Forfait Pro",
         name: "Pro",
         description: "Fonctionnalités avancées pour les équipes en croissance",
         features: [
@@ -1076,6 +1096,7 @@ featureFlags: 'Drapeaux de Fonctionnalité',
     apiReferenceDesc: 'Intégrez les feature flags dans votre application.',
     support: 'Support',
     supportDesc: 'Obtenez de l\'aide de notre équipe de support ou de la communauté.',
+    explore: 'Explorer',
   },
   whyLove: {
     title: 'Pourquoi choisir Easy Flags ?',

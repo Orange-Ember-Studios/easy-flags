@@ -62,7 +62,7 @@ export default function QuickStartSection({ initialLocale }: QuickStartSectionPr
               {resource.description}
             </p>
             <div className="mt-auto flex items-center text-cyan-500 font-semibold group-hover:translate-x-1 transition-transform">
-              Explore <Icon name="ChevronRight" size={16} className="ml-1" />
+              {t('quickstart.explore')} <Icon name="ChevronRight" size={16} className="ml-1" />
             </div>
           </a>
         ))}

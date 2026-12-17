@@ -8,7 +8,7 @@ vi.mock("@/infrastructure/i18n/context", () => ({
     const translations: Record<string, string> = {
       "whyLove.title": "Why Choose Easy Flags?",
       "whyLove.subtitle": "Engineered for performance, built for developers, and designed to give you absolute control over your release cycle.",
-      "whyLove.instantRollout": "Instant Rollback",
+      "whyLove.instantRollback": "Instant Rollback",
       "whyLove.instantRollbackDesc": "Roll back any feature instantly without redeploying your application.",
       "whyLove.targetedRollout": "Targeted Rollout",
       "whyLove.targetedRolloutDesc": "Release features to specific user segments and gradually increase visibility.",

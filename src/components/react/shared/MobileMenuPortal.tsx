@@ -51,7 +51,7 @@ export function MobileMenuPortal({ isOpen, onClose, children }: MobileMenuPortal
       {/* Close Button */}
       <button
         onClick={onClose}
-        className="absolute top-6 right-6 z-20 w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 hover:text-cyan-400 transition-all"
+        className="absolute top-4 right-4 z-20 w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 hover:text-cyan-400 transition-all"
         aria-label="Close menu"
       >
         <Icon name="X" size={20} />

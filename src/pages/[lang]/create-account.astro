@@ -28,7 +28,7 @@ if (await redirectIfAuthenticated(Astro)) {
             <img src="/logo.svg" alt="Easy Flags" class="w-16 h-16 relative z-10 shadow-2xl rounded-2xl group-hover:scale-110 transition-transform duration-700" />
            </div>
         </div>
-        <h1 class="text-4xl font-black text-white mb-4 tracking-tighter uppercase whitespace-nowrap">
+        <h1 class="font-black text-white mb-4 tracking-tighter uppercase" style="font-size: clamp(1.75rem, 7vw, 2.25rem); line-height: 1.1;">
           {t('auth.joinNexus').split(' ').slice(0, -1).join(' ')} <span class="bg-linear-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">{t('auth.joinNexus').split(' ').slice(-1)}</span>
         </h1>
         <p class="text-slate-400 text-lg font-medium tracking-tight">
@@ -36,10 +36,10 @@ if (await redirectIfAuthenticated(Astro)) {
         </p>
       </div>
 
-      <RegisterForm client:load />
+      <RegisterForm client:load initialLocale={lang} />
 
       <div class="mt-12 text-center">
-        <p class="text-[10px] font-black text-slate-700 uppercase tracking-[0.4em]">
+        <p class="text-xs font-black text-slate-400 uppercase tracking-[0.4em]">
           {t('auth.secureNodesFooter')}
         </p>
       </div>

@@ -58,6 +58,17 @@
         color-scheme: dark;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+
     body {
         background-color: var(--color-bg-base);
         font-family: var(--font-family-sans);
@@ -79,7 +90,7 @@
         position: relative;
         overflow: hidden;
         background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
-        color: white;
+        color: #04121a;
         padding: 0.875rem 2rem;
         border-radius: 9999px;
         font-weight: 600;

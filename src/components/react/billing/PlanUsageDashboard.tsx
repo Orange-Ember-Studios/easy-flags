@@ -530,7 +530,7 @@ function UsageMetricCard({ title, current, limit, percentage, period, color, ico
       {/* Progress Bar */}
       <div className="mb-6">
         <div className="flex justify-between items-center mb-2">
-          <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider">
+          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
             {t("billing.usageProgress")}
           </span>
           <span className={`font-bold text-xs ${colorMap[color].text}`}>
@@ -548,7 +548,7 @@ function UsageMetricCard({ title, current, limit, percentage, period, color, ico
       {/* Status Indicator */}
       <div className="flex items-center gap-2">
         <div className="w-1.5 h-1.5 rounded-full bg-slate-800"></div>
-        <p className="text-[10px] font-bold text-slate-600 uppercase tracking-widest">
+        <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">
           {percentage >= 90 
             ? t("billing.criticalUsage")
             : percentage >= 80

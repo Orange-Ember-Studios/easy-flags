@@ -311,7 +311,7 @@ export default function AnalyticsDashboard({
                         <span className="font-mono font-bold text-purple-400">
                           {metric.avg_evaluation_time_ms.toFixed(2)}
                         </span>
-                        <span className="text-[9px] font-black text-slate-700 uppercase tracking-tighter">
+                        <span className="text-xs font-black text-slate-400 uppercase tracking-tighter">
                           ms
                         </span>
                       </div>
@@ -380,7 +380,7 @@ function StatCard({ title, value, subtext, icon, color, t }: StatCardProps) {
       </div>
       <div className="flex items-center gap-2">
         <div className="w-1.5 h-1.5 rounded-full bg-slate-800"></div>
-        <p className="text-[10px] font-bold text-slate-600 uppercase tracking-widest">
+        <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">
           {subtext}
         </p>
       </div>

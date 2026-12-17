@@ -1,6 +1,7 @@
 ---
 import "@/styles/globals.css";
 import Header from "@/components/astro/Header.astro";
+import Footer from "@/components/astro/Footer.astro";
 import Modals from "@/components/react/shared/Modals";
 import { I18nProvider } from "@/infrastructure/i18n/context";
 import {
@@ -16,6 +17,7 @@ interface Props {
   ogImage?: string;
   ogType?: "website" | "article";
   includeHeader?: boolean;
+  includeFooter?: boolean;
   fullWidth?: boolean;
   children?: any;
 }
@@ -23,6 +25,7 @@ interface Props {
 const {
   seoKey,
   includeHeader = true,
+  includeFooter = true,
   fullWidth = false,
   ogImage = "/og-image.png", // Default image
   ogType = "website",
@@ -178,6 +181,7 @@ const canonicalURL = new URL(Astro.url.pathname, siteOrigin);
             </main>
           )
         }
+        {includeFooter && <Footer />}
         <Modals client:load initialLocale={locale} />
       </div>
     </I18nProvider>

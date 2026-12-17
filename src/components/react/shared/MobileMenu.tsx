@@ -30,6 +30,12 @@ interface MobileMenuProps {
   currentPath: string;
 }
 
+const LANGUAGES = [
+  { code: "en", name: "English", flag: "🇺🇸" },
+  { code: "es", name: "Español", flag: "🇪🇸" },
+  { code: "fr", name: "Français", flag: "🇫🇷" },
+];
+
 export default function MobileMenu({ navItems, user, t, lang, currentPath }: MobileMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -120,6 +126,31 @@ export default function MobileMenu({ navItems, user, t, lang, currentPath }: Mob
 
         <div className="w-20 h-px bg-white/10 my-4"></div>
 
+        <div className="flex flex-col items-center gap-3 w-full">
+          <span className="text-xs font-bold uppercase tracking-[0.3em] text-slate-400 text-center">
+            Language
+          </span>
+          <div className="flex items-center gap-2">
+            {LANGUAGES.map((language) => (
+              <a
+                key={language.code}
+                href={`/api/i18n/set-language?lang=${language.code}&redirect=${encodeURIComponent(currentPath || "/")}`}
+                aria-current={lang === language.code ? "true" : undefined}
+                className={`flex min-h-11 items-center gap-2 px-4 rounded-full border text-sm font-bold transition-colors ${
+                  lang === language.code
+                    ? "border-cyan-500/40 bg-cyan-500/10 text-cyan-400"
+                    : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white"
+                }`}
+              >
+                <span className="text-base leading-none">{language.flag}</span>
+                <span className="uppercase tracking-widest text-xs">{language.code}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div className="w-20 h-px bg-white/10 my-4"></div>
+
         {user ? (
           <div className="flex flex-col items-center gap-8 w-full">
             <div className="flex flex-col items-center gap-3">
@@ -129,11 +160,11 @@ export default function MobileMenu({ navItems, user, t, lang, currentPath }: Mob
               <span className="text-white text-xl font-medium tracking-tight">{user.username}</span>
             </div>
 
-            <div className="flex flex-col items-center gap-4 mt-2">
-              <a href={getLocalizedPath("/billing")} className="text-slate-400 hover:text-white transition-colors uppercase tracking-widest text-xs font-bold">Billing</a>
-              <a href={getLocalizedPath("/settings")} className="text-slate-400 hover:text-white transition-colors uppercase tracking-widest text-xs font-bold">Settings</a>
+            <div className="flex flex-col items-center gap-2 mt-2">
+              <a href={getLocalizedPath("/billing")} className="flex min-h-11 items-center text-slate-400 hover:text-white transition-colors uppercase tracking-widest text-xs font-bold">Billing</a>
+              <a href={getLocalizedPath("/settings")} className="flex min-h-11 items-center text-slate-400 hover:text-white transition-colors uppercase tracking-widest text-xs font-bold">Settings</a>
               <form action="/api/auth/logout" method="POST">
-                <button type="submit" className="text-red-500/60 hover:text-red-500 transition-colors uppercase tracking-widest text-xs font-bold">
+                <button type="submit" className="flex min-h-11 items-center text-red-500/60 hover:text-red-500 transition-colors uppercase tracking-widest text-xs font-bold">
                   Logout
                 </button>
               </form>
@@ -141,7 +172,7 @@ export default function MobileMenu({ navItems, user, t, lang, currentPath }: Mob
           </div>
         ) : (
           <div className="flex flex-col items-center gap-6 w-full max-w-xs">
-            <a href={navItems.login.href} onClick={handleLinkClick} className="text-xl font-bold text-white uppercase tracking-widest hover:text-cyan-400 transition-colors">
+            <a href={navItems.login.href} onClick={handleLinkClick} className="flex min-h-11 items-center text-xl font-bold text-white uppercase tracking-widest hover:text-cyan-400 transition-colors">
               {navItems.login.label}
             </a>
             <a href={getLocalizedPath("/create-account")} onClick={handleLinkClick} className="w-full text-center py-5 rounded-2xl bg-cyan-500 text-white font-bold uppercase tracking-widest hover:bg-cyan-400 transition-all shadow-2xl shadow-cyan-500/20">

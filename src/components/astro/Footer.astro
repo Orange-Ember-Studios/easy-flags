@@ -1,0 +1,49 @@
+---
+import { getTranslator, getLocale, getLocalizedPath } from "@/infrastructure/i18n/astro";
+
+const lang = getLocale(Astro.request);
+const { t } = getTranslator(Astro.request);
+const currentPath = Astro.url.pathname;
+
+const languages = [
+  { code: "en", label: "EN" },
+  { code: "es", label: "ES" },
+  { code: "fr", label: "FR" },
+];
+---
+
+<footer class="w-full border-t border-white/5 mt-16">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 py-8 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-bold uppercase tracking-[0.2em]">
+      <a href={getLocalizedPath("/privacy", lang)} class="min-h-11 inline-flex items-center text-slate-400 hover:text-cyan-400 transition-colors">
+        {t("privacy.title")}
+      </a>
+      <a href={getLocalizedPath("/terms", lang)} class="min-h-11 inline-flex items-center text-slate-400 hover:text-cyan-400 transition-colors">
+        {t("terms.title")}
+      </a>
+      <a href={getLocalizedPath("/contact", lang)} class="min-h-11 inline-flex items-center text-slate-400 hover:text-cyan-400 transition-colors">
+        {t("contact.title")}
+      </a>
+    </div>
+
+    <div class="flex items-center gap-1" aria-label="Language">
+      {languages.map((language) => (
+        <a
+          href={`/api/i18n/set-language?lang=${language.code}&redirect=${encodeURIComponent(currentPath)}`}
+          aria-current={lang === language.code ? "true" : undefined}
+          class={`min-h-11 min-w-11 inline-flex items-center justify-center rounded-full border text-xs font-black tracking-widest transition-colors ${
+            lang === language.code
+              ? "border-cyan-500/40 bg-cyan-500/10 text-cyan-400"
+              : "border-white/10 bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white"
+          }`}
+        >
+          {language.label}
+        </a>
+      ))}
+    </div>
+
+    <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">
+      &copy; 2026 Orange Ember Studios
+    </p>
+  </div>
+</footer>

@@ -632,7 +632,7 @@ export default function EnvironmentsView({
             <button
               onClick={handleDeleteEnvironment}
               disabled={isSubmitting}
-              className="flex-1 btn-primary py-4! shadow-xl shadow-rose-500/20 bg-linear-to-r! from-rose-600! to-red-700!"
+              className="flex-1 btn-primary py-4! shadow-xl shadow-rose-500/20 bg-linear-to-r! from-rose-600! to-red-700! text-white!"
             >
               {isSubmitting
                 ? t("environments.processing")

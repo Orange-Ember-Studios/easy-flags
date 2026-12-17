@@ -239,7 +239,7 @@ export default function MetricsMonitor({ userId, initialLocale }: MetricsMonitor
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-500">
           <div className="flex items-center justify-between px-4">
              <h2 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">{t('metrics.monitoredSpaces')}</h2>
-             <span className="text-[10px] font-black text-slate-600 uppercase tracking-widest bg-white/5 border border-white/10 px-4 py-1.5 rounded-full">{t('metrics.activeNodes', { count: metrics.length })}</span>
+             <span className="text-xs font-black text-slate-400 uppercase tracking-widest bg-white/5 border border-white/10 px-4 py-1.5 rounded-full">{t('metrics.activeNodes', { count: metrics.length })}</span>
           </div>
           <div className="space-y-6">
             {metrics.map((space) => (
@@ -311,7 +311,7 @@ function SummaryCard({ title, value, icon, trend, color, subtext }: SummaryCardP
       <div className="relative z-10">
         <h3 className="text-slate-500 text-[9px] font-black mb-2 uppercase tracking-[0.25em]">{title}</h3>
         <p className="text-4xl font-black text-white tracking-tighter mb-2 group-hover:text-cyan-400 transition-colors">{value}</p>
-        <p className="text-[9px] font-bold text-slate-700 uppercase tracking-widest">{subtext}</p>
+        <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">{subtext}</p>
       </div>
     </div>
   );
@@ -376,7 +376,7 @@ function SpaceMetricsCard({ space, isSelected, onSelect, initialLocale }: SpaceM
                <h4 className="text-xl font-extrabold text-white tracking-tight mb-2">{t('metrics.topPerformingFlags')}</h4>
                <p className="text-slate-500 text-xs font-medium">{t('metrics.evaluationDistribution')}</p>
             </div>
-            <div className="px-5 py-2 rounded-full bg-white/5 border border-white/10 text-[10px] font-black text-slate-600 uppercase tracking-widest">{t('metrics.usageDistribution')}</div>
+            <div className="px-5 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-black text-slate-400 uppercase tracking-widest">{t('metrics.usageDistribution')}</div>
           </div>
 
           {space.topFlags.length > 0 ? (

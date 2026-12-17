@@ -1,8 +1,14 @@
 import { useState } from "react";
 import { Icon } from "@/components/react/shared/Icon";
-import { useLocalizedPath } from "@/infrastructure/i18n/context";
+import { useTranslate, useLocalizedPath } from "@/infrastructure/i18n/context";
+import type { AvailableLanguages } from "@/infrastructure/i18n/locales";
 
-export default function RegisterForm() {
+interface RegisterFormProps {
+  initialLocale?: AvailableLanguages;
+}
+
+export default function RegisterForm({ initialLocale }: RegisterFormProps) {
+  const t = useTranslate(initialLocale);
   const l = useLocalizedPath();
   const [formData, setFormData] = useState({
     username: "",
@@ -24,7 +30,7 @@ export default function RegisterForm() {
     setError("");
 
     if (formData.password !== formData.confirmPassword) {
-      setError("Passphrase mismatch detected.");
+      setError(t("auth.passphraseMismatch"));
       return;
     }
 
@@ -33,7 +39,7 @@ export default function RegisterForm() {
       !formData.email.trim() ||
       !formData.password.trim()
     ) {
-      setError("Incomplete data profile.");
+      setError(t("auth.incompleteProfile"));
       return;
     }
 
@@ -54,13 +60,13 @@ export default function RegisterForm() {
       const data = (await response.json()) as { error?: string; message?: string };
 
       if (!response.ok) {
-        setError(data.error || data.message || "Enrollment failed.");
+        setError(data.error || data.message || t("auth.enrollmentFailed"));
         return;
       }
 
       setIsSuccess(true);
     } catch (err) {
-      setError("Network uplink failure.");
+      setError(t("auth.networkUplinkFailure"));
     } finally {
       setIsLoading(false);
     }
@@ -73,15 +79,15 @@ export default function RegisterForm() {
           <Icon name="Mail" size={40} className="text-white" />
         </div>
         <div>
-          <h2 className="text-3xl font-black text-white uppercase tracking-tighter mb-4">Uplink Established</h2>
-          <p className="text-slate-400 text-lg">We've sent a verification protocol to <span className="text-white font-bold">{formData.email}</span>. Please authorize your access via the secure link.</p>
+          <h2 className="text-3xl font-black text-white uppercase tracking-tighter mb-4">{t("auth.uplinkEstablished")}</h2>
+          <p className="text-slate-400 text-lg">{t("auth.verificationSent")} <span className="text-white font-bold">{formData.email}</span>. {t("auth.verificationSentSuffix")}</p>
         </div>
         <div className="pt-8 border-t border-white/5">
           <a
             href={l("/login")}
             className="inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 px-8 py-4 rounded-2xl font-black text-xs uppercase tracking-widest text-white transition-all border border-white/5"
           >
-            Return to Login <Icon name="ArrowRight" size={16} />
+            {t("auth.returnToLogin")} <Icon name="ArrowRight" size={16} />
           </a>
         </div>
       </div>
@@ -109,9 +115,9 @@ export default function RegisterForm() {
             <div className="group/input col-span-1 md:col-span-2">
             <label
                 htmlFor="email"
-                className="block text-[10px] font-black text-slate-500 uppercase tracking-[0.25em] mb-3 px-1 group-focus-within/input:text-purple-400 transition-colors"
+                className="block text-xs font-black text-slate-400 uppercase tracking-[0.25em] mb-3 px-1 group-focus-within/input:text-purple-400 transition-colors"
             >
-                Digital Mailbox
+                {t("auth.digitalMailbox")}
             </label>
             <div className="relative">
                 <div className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within/input:text-purple-400 transition-colors">
@@ -133,9 +139,9 @@ export default function RegisterForm() {
             <div className="group/input col-span-1 md:col-span-2">
             <label
                 htmlFor="username"
-                className="block text-[10px] font-black text-slate-500 uppercase tracking-[0.25em] mb-3 px-1 group-focus-within/input:text-cyan-400 transition-colors"
+                className="block text-xs font-black text-slate-400 uppercase tracking-[0.25em] mb-3 px-1 group-focus-within/input:text-cyan-400 transition-colors"
             >
-                Unique Codename
+                {t("auth.uniqueCodename")}
             </label>
             <div className="relative">
                 <div className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within/input:text-cyan-400 transition-colors">
@@ -157,9 +163,9 @@ export default function RegisterForm() {
             <div className="group/input">
             <label
                 htmlFor="password"
-                className="block text-[10px] font-black text-slate-500 uppercase tracking-[0.25em] mb-3 px-1 group-focus-within/input:text-white transition-colors"
+                className="block text-xs font-black text-slate-400 uppercase tracking-[0.25em] mb-3 px-1 group-focus-within/input:text-white transition-colors"
             >
-                Security Key
+                {t("auth.securityKey")}
             </label>
             <div className="relative">
                 <div className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within/input:text-white transition-colors">
@@ -181,9 +187,9 @@ export default function RegisterForm() {
             <div className="group/input">
             <label
                 htmlFor="confirmPassword"
-                className="block text-[10px] font-black text-slate-500 uppercase tracking-[0.25em] mb-3 px-1 group-focus-within/input:text-white transition-colors"
+                className="block text-xs font-black text-slate-400 uppercase tracking-[0.25em] mb-3 px-1 group-focus-within/input:text-white transition-colors"
             >
-                Verify Key
+                {t("auth.verifyKey")}
             </label>
             <div className="relative">
                 <div className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within/input:text-white transition-colors">
@@ -212,7 +218,7 @@ export default function RegisterForm() {
             <div className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
           ) : (
             <>
-              <span className="font-black text-xs uppercase tracking-widest text-white">Initialize Account</span>
+              <span className="font-black text-xs uppercase tracking-widest text-white">{t("auth.initializeAccount")}</span>
               <Icon name="Rocket" size={16} className="text-white" />
             </>
           )}
@@ -220,12 +226,12 @@ export default function RegisterForm() {
 
         <div className="pt-8 border-t border-white/5 text-center">
           <p className="text-slate-500 text-xs font-medium">
-            Existing operator?{" "}
+            {t("auth.existingOperator")}{" "}
             <a
               href={l("/login")}
               className="text-white font-bold hover:text-cyan-400 transition-colors underline underline-offset-4 decoration-white/20"
             >
-              Sign In
+              {t("auth.signInAction")}
             </a>
           </p>
         </div>

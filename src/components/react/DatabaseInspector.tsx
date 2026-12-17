@@ -165,10 +165,10 @@ export default function DatabaseInspector() {
                         </span>
                       </div>
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[9px] font-black tracking-widest ${
+                        className={`px-2 py-0.5 rounded-full text-xs font-black tracking-widest ${
                           tableInspection.selectedTable === table.name
                             ? "bg-slate-950/20 text-slate-900"
-                            : "bg-white/5 text-slate-600 border border-white/5"
+                            : "bg-white/5 text-slate-400 border border-white/5"
                         }`}
                       >
                         {table.rowCount}
@@ -178,7 +178,7 @@ export default function DatabaseInspector() {
                 )}
               </div>
               <div className="p-4 border-t border-white/5 bg-white/[0.01]">
-                <p className="text-[9px] font-black text-slate-600 uppercase tracking-widest text-center">
+                <p className="text-xs font-black text-slate-400 uppercase tracking-widest text-center">
                   Total Objects: {tableInspection.tables.length}
                 </p>
               </div>
@@ -321,7 +321,7 @@ export default function DatabaseInspector() {
                           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 pt-10 border-t border-white/5">
                             <div className="flex items-center gap-4">
                               <div className="w-1.5 h-1.5 rounded-full bg-cyan-500" />
-                              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-600">
+                              <p className="text-xs font-black uppercase tracking-[0.2em] text-slate-400">
                                 Page {dataManipulation.currentPage} of{" "}
                                 {dataManipulation.getTotalPages()} •{" "}
                                 {dataManipulation.getFilteredData().length}{" "}

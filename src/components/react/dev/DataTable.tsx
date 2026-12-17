@@ -104,7 +104,7 @@ export function DataTable({
                           : String(row[col.name])}
                       </span>
                     ) : (
-                      <span className="text-slate-700 italic text-[10px] font-sans">null</span>
+                      <span className="text-slate-400 italic text-xs font-sans">null</span>
                     )}
                   </td>
                 ))}

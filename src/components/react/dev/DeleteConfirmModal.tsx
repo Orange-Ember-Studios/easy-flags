@@ -55,7 +55,7 @@ export function DeleteConfirmModal({
               <p className="text-[10px] font-black text-slate-500 uppercase tracking-[0.3em] mb-4">Object Identity Snapshot</p>
               {Object.entries(rowData).slice(0, 5).map(([key, value]) => (
                 <div key={key} className="flex items-center justify-between gap-6 border-b border-white/[0.03] pb-3 last:border-0 last:pb-0">
-                  <span className="text-[10px] font-black text-slate-600 uppercase tracking-widest truncate w-1/3">{key}</span>
+                  <span className="text-xs font-black text-slate-400 uppercase tracking-widest truncate w-1/3">{key}</span>
                   <span className="text-[11px] font-mono text-rose-300 font-bold truncate text-right w-2/3">
                     {value === null ? <span className="italic opacity-30">null</span> : String(value)}
                   </span>

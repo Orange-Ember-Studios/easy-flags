@@ -178,18 +178,18 @@ export default function AdvancedConfigurationView({
 
               <div className="flex flex-wrap gap-4">
                 <div className="bg-white/[0.03] backdrop-blur-md border border-white/5 rounded-3xl p-5 min-w-[160px] hover:bg-white/[0.05] transition-colors shadow-inner">
-                  <p className="text-[9px] font-black text-slate-600 uppercase tracking-widest mb-1.5">
+                  <p className="text-xs font-black text-slate-400 uppercase tracking-widest mb-1.5">
                     Feature Flag
                   </p>
                   <p className="text-base font-bold text-cyan-400 truncate max-w-[180px]">
                     {featureName}
                   </p>
-                  <p className="text-[9px] text-slate-600 font-black mt-1 font-mono tracking-tighter uppercase">
+                  <p className="text-xs text-slate-400 font-black mt-1 font-mono tracking-tighter uppercase">
                     {featureKey}
                   </p>
                 </div>
                 <div className="bg-white/[0.03] backdrop-blur-md border border-white/5 rounded-3xl p-5 min-w-[120px] hover:bg-white/[0.05] transition-colors shadow-inner">
-                  <p className="text-[9px] font-black text-slate-600 uppercase tracking-widest mb-1.5">
+                  <p className="text-xs font-black text-slate-400 uppercase tracking-widest mb-1.5">
                     Schema Type
                   </p>
                   <p className="text-base font-bold text-purple-400 capitalize flex items-center gap-2">
@@ -230,7 +230,7 @@ export default function AdvancedConfigurationView({
                     <h3 className="text-2xl font-extrabold text-white tracking-tight">
                       Rollout Strategy
                     </h3>
-                    <p className="text-[10px] font-black text-slate-600 uppercase tracking-widest mt-1">
+                    <p className="text-xs font-black text-slate-400 uppercase tracking-widest mt-1">
                       Gradual Traffic Exposure Control
                     </p>
                   </div>
@@ -270,7 +270,7 @@ export default function AdvancedConfigurationView({
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                       <div className="bg-white/[0.02] rounded-3xl p-6 border border-white/5 transition-all hover:bg-white/[0.04]">
-                        <p className="text-[9px] font-black text-slate-600 uppercase tracking-[0.2em] mb-3 leading-none">
+                        <p className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-3 leading-none">
                           System Mode
                         </p>
                         <p
@@ -284,7 +284,7 @@ export default function AdvancedConfigurationView({
                         </p>
                       </div>
                       <div className="bg-white/[0.02] rounded-3xl p-6 border border-white/5 transition-all hover:bg-white/[0.04]">
-                        <p className="text-[9px] font-black text-slate-600 uppercase tracking-[0.2em] mb-3 leading-none">
+                        <p className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-3 leading-none">
                           In-Scope Base
                         </p>
                         <p className="text-sm font-black text-purple-500 uppercase tracking-widest">
@@ -300,7 +300,7 @@ export default function AdvancedConfigurationView({
                     </p>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                       <div className="space-y-3">
-                        <label className="text-[10px] font-black text-slate-600 ml-2 uppercase tracking-widest">
+                        <label className="text-xs font-black text-slate-400 ml-2 uppercase tracking-widest">
                           RELEASE START
                         </label>
                         <div className="relative group/input">
@@ -314,7 +314,7 @@ export default function AdvancedConfigurationView({
                         </div>
                       </div>
                       <div className="space-y-3">
-                        <label className="text-[10px] font-black text-slate-600 ml-2 uppercase tracking-widest">
+                        <label className="text-xs font-black text-slate-400 ml-2 uppercase tracking-widest">
                           RELEASE END
                         </label>
                         <div className="relative group/input">
@@ -347,7 +347,7 @@ export default function AdvancedConfigurationView({
                       <h3 className="text-2xl font-extrabold text-white tracking-tight">
                         Targeting Logic {!features?.targeting && <span className="text-[10px] bg-purple-500/20 text-purple-400 px-3 py-1 rounded-full ml-3 border border-purple-500/20">PRO</span>}
                       </h3>
-                      <p className="text-[10px] font-black text-slate-600 uppercase tracking-widest mt-1">
+                      <p className="text-xs font-black text-slate-400 uppercase tracking-widest mt-1">
                         {features?.targeting 
                           ? "Define precise segments for exclusion or inclusion"
                           : "Target specific users or domains with premium rules"}
@@ -420,7 +420,7 @@ export default function AdvancedConfigurationView({
                       </p>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
                         <div className="space-y-3">
-                          <label className="text-[9px] font-black text-slate-600 ml-2 uppercase tracking-widest">
+                          <label className="text-xs font-black text-slate-400 ml-2 uppercase tracking-widest">
                             ATTRIBUTE
                           </label>
                           <select
@@ -439,7 +439,7 @@ export default function AdvancedConfigurationView({
                           </select>
                         </div>
                         <div className="space-y-3">
-                          <label className="text-[9px] font-black text-slate-600 ml-2 uppercase tracking-widest">
+                          <label className="text-xs font-black text-slate-400 ml-2 uppercase tracking-widest">
                             OPERATOR
                           </label>
                           <select
@@ -457,7 +457,7 @@ export default function AdvancedConfigurationView({
                           </select>
                         </div>
                         <div className="space-y-3">
-                          <label className="text-[9px] font-black text-slate-600 ml-2 uppercase tracking-widest">
+                          <label className="text-xs font-black text-slate-400 ml-2 uppercase tracking-widest">
                             VALUE
                           </label>
                           <input
@@ -503,20 +503,20 @@ export default function AdvancedConfigurationView({
                   <div className="grid grid-cols-2 gap-3 p-1.5 bg-slate-950/60 rounded-[22px] border border-white/10 shadow-inner">
                     <button
                       onClick={() => setDefaultValue("false")}
-                      className={`py-4 rounded-[18px] font-black text-[10px] uppercase tracking-[0.2em] transition-all duration-500 ${
+                      className={`py-4 rounded-[18px] font-black text-xs uppercase tracking-[0.2em] transition-all duration-500 ${
                         defaultValue === "false"
                           ? "bg-red-500/20 border border-red-500/20 text-red-500 shadow-[0_0_20px_rgba(239,68,68,0.2)]"
-                          : "text-slate-600 hover:text-slate-400"
+                          : "text-slate-400 hover:text-slate-400"
                       }`}
                     >
                       LOCAL OFF
                     </button>
                     <button
                       onClick={() => setDefaultValue("true")}
-                      className={`py-4 rounded-[18px] font-black text-[10px] uppercase tracking-[0.2em] transition-all duration-500 ${
+                      className={`py-4 rounded-[18px] font-black text-xs uppercase tracking-[0.2em] transition-all duration-500 ${
                         defaultValue === "true"
                           ? "bg-emerald-500/20 border border-emerald-500/20 text-emerald-500 shadow-[0_0_20px_rgba(16,185,129,0.2)]"
-                          : "text-slate-600 hover:text-slate-400"
+                          : "text-slate-400 hover:text-slate-400"
                       }`}
                     >
                       LOCAL ON
@@ -585,7 +585,7 @@ export default function AdvancedConfigurationView({
                 <div className="space-y-8 pt-2 animate-in fade-in slide-in-from-top-4 duration-500 relative z-10">
                   <div className="grid grid-cols-1 gap-5">
                     <div className="space-y-3">
-                      <p className="text-[9px] font-black text-slate-600 uppercase tracking-widest ml-2">
+                      <p className="text-xs font-black text-slate-400 uppercase tracking-widest ml-2">
                         AUTO-RELEASE START
                       </p>
                       <div className="flex gap-3">
@@ -604,7 +604,7 @@ export default function AdvancedConfigurationView({
                       </div>
                     </div>
                     <div className="space-y-3">
-                      <p className="text-[9px] font-black text-slate-600 uppercase tracking-widest ml-2">
+                      <p className="text-xs font-black text-slate-400 uppercase tracking-widest ml-2">
                         AUTO-RELEASE END
                       </p>
                       <div className="flex gap-3">
@@ -645,7 +645,7 @@ export default function AdvancedConfigurationView({
               </button>
               <a
                 href={l(`/spaces/${spaceId}/features`)}
-                className="w-full py-4 text-center text-slate-600 hover:text-white font-black text-[10px] uppercase tracking-[0.25em] transition-all flex items-center justify-center gap-3 group/link"
+                className="w-full py-4 text-center text-slate-400 hover:text-white font-black text-xs uppercase tracking-[0.25em] transition-all flex items-center justify-center gap-3 group/link"
               >
                 <Icon
                   name="X"

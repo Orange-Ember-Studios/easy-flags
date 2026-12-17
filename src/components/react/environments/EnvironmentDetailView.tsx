@@ -293,14 +293,14 @@ export default function EnvironmentDetailView({
 
               <div className="space-y-6 relative z-10">
                 <div className="p-5 bg-white/[0.02] border border-white/5 rounded-2xl group/sub">
-                  <p className="text-[9px] font-black text-slate-600 uppercase tracking-[0.25em] mb-2 leading-none group-hover/sub:text-cyan-500/50 transition-colors">
+                  <p className="text-xs font-black text-slate-400 uppercase tracking-[0.25em] mb-2 leading-none group-hover/sub:text-cyan-500/50 transition-colors">
                     {t('environmentDetail.digitalFingerprint')}
                   </p>
                   <p className="text-slate-400 font-mono text-xs break-all leading-relaxed whitespace-pre-wrap">{envId}</p>
                 </div>
 
                 <div className="p-5 bg-white/[0.02] border border-white/5 rounded-2xl group/sub">
-                  <p className="text-[9px] font-black text-slate-600 uppercase tracking-[0.25em] mb-2 leading-none group-hover/sub:text-cyan-500/50 transition-colors">
+                  <p className="text-xs font-black text-slate-400 uppercase tracking-[0.25em] mb-2 leading-none group-hover/sub:text-cyan-500/50 transition-colors">
                     {t('environmentDetail.originDate')}
                   </p>
                   <p className="text-slate-200 font-extrabold text-base tracking-tight">
@@ -351,7 +351,7 @@ export default function EnvironmentDetailView({
         <div className="space-y-8">
           <div className="text-center p-6 bg-slate-950/40 border border-white/5 rounded-3xl relative overflow-hidden group">
             <div className="absolute top-0 left-0 w-full h-1 bg-linear-to-r from-transparent via-cyan-500/50 to-transparent"></div>
-            <p className="text-[9px] font-bold text-slate-600 uppercase tracking-[0.2em] mb-4">{t('environmentDetail.yourApiKey')}</p>
+            <p className="text-xs font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">{t('environmentDetail.yourApiKey')}</p>
             
             <div className="relative group/key">
               <div className="p-5 bg-black border border-white/5 rounded-2xl font-mono text-sm break-all text-cyan-400 pr-14 leading-relaxed">

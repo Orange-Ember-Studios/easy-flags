@@ -55,7 +55,7 @@ export default function HeaderMegaMenu({
         <div key={index} className="relative">
           <button
             onClick={() => handleGroupClick(index)}
-            className={`flex items-center gap-1.5 px-3 py-2 text-[10px] font-black uppercase tracking-[0.2em] transition-all duration-300 hover:text-cyan-400 ${
+            className={`flex items-center gap-1.5 px-3 py-2 text-xs font-black uppercase tracking-[0.2em] transition-all duration-300 hover:text-cyan-400 ${
               openGroup === index
                 ? "text-cyan-400"
                 : user

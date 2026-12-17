@@ -89,7 +89,7 @@ export default function ForgotPasswordForm({ redirectUrl = "/spaces", initialLoc
           <div className="group/input">
             <label
               htmlFor="email"
-              className="block text-[10px] font-black text-slate-500 uppercase tracking-[0.25em] mb-3 px-1 group-focus-within/input:text-cyan-400 transition-colors"
+              className="block text-xs font-black text-slate-400 uppercase tracking-[0.25em] mb-3 px-1 group-focus-within/input:text-cyan-400 transition-colors"
             >
               {t('auth.email')}
             </label>

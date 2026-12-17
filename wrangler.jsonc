@@ -6,6 +6,12 @@
   "compatibility_flags": ["nodejs_compat"],
   "account_id": "9838de2739ccf6600c30aff1ae57f829",
   "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "easy-flags.orangeember.com",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": "dist/client",
     "binding": "ASSETS"

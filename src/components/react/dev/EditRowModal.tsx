@@ -96,7 +96,7 @@ export function EditRowModal({
                         <span className="text-rose-500 ml-1.5">*</span>
                       )}
                     </label>
-                    <span className="text-[9px] font-black text-slate-600 bg-white/5 px-2.5 py-1 rounded-lg uppercase border border-white/5 tracking-widest leading-none">
+                    <span className="text-xs font-black text-slate-400 bg-white/5 px-2.5 py-1 rounded-lg uppercase border border-white/5 tracking-widest leading-none">
                       {col.type}
                     </span>
                   </div>

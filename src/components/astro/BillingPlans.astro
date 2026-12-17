@@ -10,27 +10,22 @@ const { t } = getTranslator(Astro.request);
 const locale = getLocale(Astro.request);
 const user: UserPayload | null = await getUserFromContext(Astro);
 
-// Detect user country (simplified)
-let ip = "";
-try {
-  ip = Astro.clientAddress;
-} catch (e) {
-  ip =
-    Astro.request.headers.get("x-forwarded-for") ||
-    Astro.request.headers.get("x-real-ip") ||
-    "";
-}
+const currencyByLocale: Record<string, string> = {
+  en: "USD",
+  es: "COP",
+  fr: "EUR",
+};
 
-const isColombia =
-  ip === "::1" ||
-  ip === "127.0.0.1" ||
-  (await (async () => {
-    try {
-      const res = await fetch(`https://ipapi.co/${ip}/country/`);
-      if (res.ok) return (await res.text()).trim() === "CO";
-    } catch (e) {}
-    return true; // Default to true (CO) for this example/demo
-  })());
+const formatPrice = (plan: PricingPlan) => {
+  if (plan.price_usd === 0) return t("billing.free");
+  const currency = currencyByLocale[locale] ?? "USD";
+  const amount = currency === "COP" ? plan.price_cop : plan.price_usd;
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency,
+    maximumFractionDigits: currency === "COP" ? 0 : 2,
+  }).format(amount);
+};
 
 // Fetch pricing plans from database
 const pricingService = PricingService.getInstance();
@@ -114,12 +109,12 @@ const currentPlanPrice = userSubscription?.plan?.price_usd ?? -1;
           <div
             class={`relative group flex flex-col p-10 rounded-[48px] transition-all duration-700 border backdrop-blur-2xl ${
               plan.is_recommended
-                ? "bg-white/[0.05] border-cyan-500/40 shadow-[0_40px_80px_-20px_rgba(6,182,212,0.3)] scale-105 md:-translate-y-4 z-10"
+                ? "bg-white/[0.05] border-cyan-500/40 shadow-[0_40px_80px_-20px_rgba(6,182,212,0.3)] md:scale-105 md:-translate-y-4 z-10"
                 : "bg-white/[0.02] border-white/5 hover:border-white/20 hover:bg-white/[0.04] shadow-2xl"
             }`}
           >
             {plan.is_recommended && (
-              <div class="absolute -top-5 left-1/2 -translate-x-1/2 px-6 py-2 bg-linear-to-r from-cyan-500 to-blue-600 rounded-full text-[10px] font-black text-white tracking-[0.2em] uppercase shadow-2xl shadow-cyan-500/40 border border-white/20">
+              <div class="absolute -top-5 left-1/2 -translate-x-1/2 px-6 py-2 bg-linear-to-r from-cyan-500 to-blue-600 rounded-full text-[10px] font-black text-[#04121a] tracking-[0.2em] uppercase whitespace-nowrap shadow-2xl shadow-cyan-500/40 border border-white/20">
                 {t("billing.mostPopular")}
               </div>
             )}
@@ -128,15 +123,15 @@ const currentPlanPrice = userSubscription?.plan?.price_usd ?? -1;
               <div class={`w-14 h-14 rounded-2xl flex items-center justify-center mb-8 border transition-transform duration-700 group-hover:scale-110 shadow-inner ${
                 plan.is_recommended ? "bg-cyan-500/10 border-cyan-500/20 text-cyan-400" : "bg-white/5 border-white/5 text-slate-400"
               }`}>
-                 <Icon name={plan.slug === 'base' ? 'Package' : plan.slug === 'basic' ? 'Zap' : 'Rocket'} size={28} />
+                 <Icon name={plan.slug === 'lab' ? 'Box' : plan.slug === 'basic' ? 'Zap' : 'Shield'} size={28} />
               </div>
-              <h1
+              <h2
                 class={`text-2xl font-black mb-3 tracking-tight ${
                   plan.is_recommended ? "text-cyan-400" : "text-white"
                 }`}
               >
                 {t(`billing.plans.${plan.slug}.name`) || plan.name}
-              </h1>
+              </h2>
               <p class="text-slate-400 text-sm leading-relaxed font-medium">
                 {t(`billing.plans.${plan.slug}.description`) ||
                   plan.description}
@@ -147,16 +142,10 @@ const currentPlanPrice = userSubscription?.plan?.price_usd ?? -1;
               <span class="text-5xl font-black text-white tracking-tighter">
                 {plan.price_usd === 0
                   ? t("billing.free")
-                  : isColombia
-                    ? `${new Intl.NumberFormat("es-CO", {
-                        style: "currency",
-                        currency: "COP",
-                        maximumFractionDigits: 0,
-                      }).format(plan.price_cop)}`
-                    : `$${plan.price_usd}`}
+                  : formatPrice(plan)}
               </span>
-              <span class="text-slate-500 font-black text-[10px] uppercase tracking-widest">
-                / {t("billing.perMonth")}
+              <span class="text-slate-400 font-black text-xs uppercase tracking-widest">
+                {t("billing.perMonth")}
               </span>
             </div>
 
@@ -170,18 +159,14 @@ const currentPlanPrice = userSubscription?.plan?.price_usd ?? -1;
             </div>
 
             <div class="space-y-5 flex-1 p-6 bg-white/[0.02] border border-white/5 rounded-3xl shadow-inner">
-              <p class="text-[9px] font-black uppercase tracking-[0.25em] text-slate-500 mb-6">
+              <p class="text-xs font-black uppercase tracking-[0.25em] text-slate-400 mb-6">
                 {t("billing.whatsIncluded")}
               </p>
               {plan.features?.length ? (
                 plan.features.map((feature, index) => (
                   <div class="flex gap-4 items-center group/feature">
                     <div
-                      class={`shrink-0 w-6 h-6 rounded-full flex items-center justify-center border transition-all duration-300 group-hover/feature:scale-110 ${
-                        plan.is_recommended
-                          ? "bg-cyan-500/10 border-cyan-500/20 text-cyan-400 shadow-lg shadow-cyan-500/10"
-                          : "bg-white/5 border-white/10 text-slate-500"
-                      }`}
+                      class="shrink-0 w-6 h-6 rounded-full flex items-center justify-center border transition-all duration-300 group-hover/feature:scale-110 bg-cyan-500/10 border-cyan-500/20 text-cyan-400 shadow-lg shadow-cyan-500/10"
                     >
                       <Icon name="Check" size={14} strokeWidth={4} />
                     </div>

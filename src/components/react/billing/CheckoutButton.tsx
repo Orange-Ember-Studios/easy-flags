@@ -524,7 +524,7 @@ function CustomerDataModal({
                       />
                       <label
                         htmlFor="acceptTerms"
-                        className="text-[10px] text-slate-400 leading-relaxed"
+                        className="text-xs text-slate-400 leading-relaxed"
                       >
                         {t("billing.termsAcceptance").split("{terms}")[0]}
                         <a
@@ -554,7 +554,7 @@ function CustomerDataModal({
                       />
                       <label
                         htmlFor="acceptPrivacy"
-                        className="text-[10px] text-slate-400 leading-relaxed"
+                        className="text-xs text-slate-400 leading-relaxed"
                       >
                         {t("billing.privacyAcceptance").split("{privacy}")[0]}
                         <a

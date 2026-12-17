@@ -85,7 +85,7 @@ export default function LoginForm({ redirectUrl = "/spaces", initialLocale }: Lo
           <div className="group/input">
             <label
               htmlFor="username"
-              className="block text-[10px] font-black text-slate-500 uppercase tracking-[0.25em] mb-3 px-1 group-focus-within/input:text-cyan-400 transition-colors"
+              className="block text-xs font-black text-slate-400 uppercase tracking-[0.25em] mb-3 px-1 group-focus-within/input:text-cyan-400 transition-colors"
             >
               {t('auth.identityHash')}
             </label>
@@ -109,7 +109,7 @@ export default function LoginForm({ redirectUrl = "/spaces", initialLocale }: Lo
           <div className="group/input">
             <label
               htmlFor="password"
-              className="block text-[10px] font-black text-slate-500 uppercase tracking-[0.25em] mb-3 px-1 group-focus-within/input:text-purple-400 transition-colors"
+              className="block text-xs font-black text-slate-400 uppercase tracking-[0.25em] mb-3 px-1 group-focus-within/input:text-purple-400 transition-colors"
             >
               {t('auth.accessCryptogram')}
             </label>
@@ -158,8 +158,7 @@ export default function LoginForm({ redirectUrl = "/spaces", initialLocale }: Lo
             </a>
           </p>
           <div className="flex gap-6">
-            <a href={l("/forgot-password")} className="text-[9px] font-black text-slate-700 uppercase tracking-widest hover:text-slate-400 transition-colors">{t('auth.protocolReset')}</a>
-            <a href="#" className="text-[9px] font-black text-slate-700 uppercase tracking-widest hover:text-slate-400 transition-colors">{t('auth.systemStatus')}</a>
+            <a href={l("/forgot-password")} className="inline-flex min-h-11 items-center text-xs font-black text-slate-400 uppercase tracking-widest hover:text-white transition-colors">{t('auth.protocolReset')}</a>
           </div>
         </div>
       </form>

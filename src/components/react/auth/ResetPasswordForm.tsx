@@ -106,7 +106,7 @@ export default function ResetPasswordForm({ token, redirectUrl = "/spaces", init
           <div className="group/input">
             <label
               htmlFor="newPassword"
-              className="block text-[10px] font-black text-slate-500 uppercase tracking-[0.25em] mb-3 px-1 group-focus-within/input:text-cyan-400 transition-colors"
+              className="block text-xs font-black text-slate-400 uppercase tracking-[0.25em] mb-3 px-1 group-focus-within/input:text-cyan-400 transition-colors"
             >
               {t('auth.newPassword')}
             </label>
@@ -130,7 +130,7 @@ export default function ResetPasswordForm({ token, redirectUrl = "/spaces", init
           <div className="group/input">
             <label
               htmlFor="confirmPassword"
-              className="block text-[10px] font-black text-slate-500 uppercase tracking-[0.25em] mb-3 px-1 group-focus-within/input:text-cyan-400 transition-colors"
+              className="block text-xs font-black text-slate-400 uppercase tracking-[0.25em] mb-3 px-1 group-focus-within/input:text-cyan-400 transition-colors"
             >
               {t('auth.confirmPassword')}
             </label>

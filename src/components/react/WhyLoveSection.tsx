@@ -19,7 +19,7 @@ export default function WhyLoveSection({ initialLocale }: WhyLoveSectionProps) {
   const features: Feature[] = [
     {
       icon: "Rocket",
-      title: t('whyLove.instantRollout'),
+      title: t('whyLove.instantRollback'),
       description: t('whyLove.instantRollbackDesc'),
     },
     {
