@@ -342,7 +342,7 @@ export default function FeaturesView({
     >
       <div className="space-y-8 max-w-7xl mx-auto">
         {/* Header Section */}
-        <div className="relative group overflow-hidden bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-8 md:p-12 transition-all hover:bg-white/[0.04] hover:border-white/10 shadow-2xl">
+        <div className="relative group overflow-hidden bg-surface-1 backdrop-blur-xl border border-line rounded-xl p-8 md:p-12 transition-all hover:bg-surface-2 hover:border-line shadow-2xl">
           <div className="absolute top-0 right-0 w-full h-full bg-linear-to-br from-cyan-500/[0.05] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
 
           <div className="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8">
@@ -351,10 +351,10 @@ export default function FeaturesView({
                 <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 animate-pulse"></span>
                 Control Center
               </div>
-              <h1 className="text-3xl md:text-5xl font-black text-white mb-4 tracking-tight leading-tight">
+              <h1 className="text-3xl md:text-5xl font-black text-fg mb-4 tracking-tight leading-tight">
                 {t("navigation.flags")}
               </h1>
-              <p className="text-slate-400 text-sm md:text-base leading-relaxed font-medium">
+              <p className="text-fg-secondary text-sm md:text-base leading-relaxed font-medium">
                 Manage your application's behavior in real-time. Toggle features
                 instantly across all environments.
               </p>
@@ -366,14 +366,14 @@ export default function FeaturesView({
                 <Icon
                   name="Search"
                   size={16}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within/search:text-cyan-400 transition-colors"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-fg-muted group-focus-within/search:text-accent transition-colors"
                 />
                 <input
                   type="text"
                   placeholder="Search flags..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full bg-white/[0.03] border border-white/10 rounded-2xl pl-11 pr-4 py-3.5 text-sm text-white focus:outline-none focus:border-cyan-500/30 focus:bg-white/[0.05] transition-all"
+                  className="w-full bg-surface-2 border border-line rounded-2xl pl-11 pr-4 py-3.5 text-sm text-fg focus:outline-none focus:border-cyan-500/30 focus:bg-surface-2 transition-all"
                 />
               </div>
 
@@ -405,12 +405,12 @@ export default function FeaturesView({
             {environments.map((env) => (
               <div
                 key={env.id}
-                className="flex items-center gap-2 bg-white/[0.02] border border-white/5 px-3 py-1.5 rounded-full hover:bg-white/[0.05] transition-all group"
+                className="flex items-center gap-2 bg-surface-2 border border-line px-3 py-1.5 rounded-full hover:bg-surface-2 transition-all group"
               >
                 <span className="text-sm group-hover:scale-110 transition-transform">
                   {getEnvironmentEmoji(env.type)}
                 </span>
-                <span className="text-[10px] font-bold text-slate-400 group-hover:text-white transition-colors capitalize">
+                <span className="text-[10px] font-bold text-fg-secondary group-hover:text-fg transition-colors capitalize">
                   {env.name}
                 </span>
               </div>
@@ -423,7 +423,7 @@ export default function FeaturesView({
           {/* Subtle background glow */}
           <div className="absolute -inset-4 bg-cyan-500/5 blur-3xl rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
 
-          <div className="relative bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl overflow-hidden shadow-2xl">
+          <div className="relative bg-surface-1 backdrop-blur-xl border border-line rounded-xl overflow-hidden shadow-2xl">
             {isLoading ? (
               <div className="p-8 space-y-4">
                 {Array(5)
@@ -431,7 +431,7 @@ export default function FeaturesView({
                   .map((_, i) => (
                     <div
                       key={i}
-                      className="h-16 w-full bg-white/[0.03] animate-pulse rounded-2xl"
+                      className="h-16 w-full bg-surface-2 animate-pulse rounded-2xl"
                     ></div>
                   ))}
               </div>
@@ -444,10 +444,10 @@ export default function FeaturesView({
                     className="text-cyan-500/40 group-hover:scale-110 group-hover:text-cyan-400 transition-all duration-500"
                   />
                 </div>
-                <h3 className="text-xl font-bold text-white mb-2">
+                <h3 className="text-xl font-bold text-fg mb-2">
                   No flags found
                 </h3>
-                <p className="text-slate-500 text-sm max-w-xs transition-colors group-hover:text-slate-400">
+                <p className="text-fg-muted text-sm max-w-xs transition-colors group-hover:text-fg-secondary">
                   {searchTerm
                     ? `No flags match your search "${searchTerm}"`
                     : "Ready to start toggling? Create your first feature flag to begin."}
@@ -455,7 +455,7 @@ export default function FeaturesView({
                 {searchTerm && (
                   <button
                     onClick={() => setSearchTerm("")}
-                    className="mt-6 text-cyan-400 text-xs font-bold uppercase tracking-widest hover:text-white transition-colors"
+                    className="mt-6 text-accent text-xs font-bold uppercase tracking-widest hover:text-fg transition-colors"
                   >
                     Clear Search
                   </button>
@@ -465,40 +465,40 @@ export default function FeaturesView({
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-white/5 bg-white/[0.01]">
-                      <th className="px-8 py-6 text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">
+                    <tr className="border-b border-line bg-surface-2">
+                      <th className="px-8 py-6 text-[10px] font-black text-fg-muted uppercase tracking-[0.2em]">
                         Flag
                       </th>
-                      <th className="px-6 py-6 text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] hidden xl:table-cell">
+                      <th className="px-6 py-6 text-[10px] font-black text-fg-muted uppercase tracking-[0.2em] hidden xl:table-cell">
                         Key
                       </th>
-                      <th className="px-6 py-6 text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">
+                      <th className="px-6 py-6 text-[10px] font-black text-fg-muted uppercase tracking-[0.2em]">
                         Type
                       </th>
-                      <th className="px-6 py-6 text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">
+                      <th className="px-6 py-6 text-[10px] font-black text-fg-muted uppercase tracking-[0.2em]">
                         Environments
                       </th>
-                      <th className="px-8 py-6 text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] text-right">
+                      <th className="px-8 py-6 text-[10px] font-black text-fg-muted uppercase tracking-[0.2em] text-right">
                         Actions
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/[0.03]">
+                  <tbody className="divide-y divide-line">
                     {filteredFeatures.map((feature) => (
                       <tr
                         key={feature.id}
-                        className="group/row hover:bg-white/[0.03] transition-all duration-300"
+                        className="group/row hover:bg-surface-2 transition-all duration-300"
                       >
                         <td className="px-8 py-6">
                           <div className="flex flex-col">
-                            <span className="text-white font-bold text-sm mb-1 group-hover/row:text-cyan-400 transition-colors">
+                            <span className="text-fg font-bold text-sm mb-1 group-hover/row:text-cyan-400 transition-colors">
                               {feature.name}
                             </span>
-                            <span className="text-slate-500 text-[11px] font-medium xl:hidden">
+                            <span className="text-fg-muted text-[11px] font-medium xl:hidden">
                               {feature.key}
                             </span>
                             {feature.description && (
-                              <p className="text-slate-500 text-xs mt-2 line-clamp-1 max-w-xs font-medium">
+                              <p className="text-fg-muted text-xs mt-2 line-clamp-1 max-w-xs font-medium">
                                 {feature.description}
                               </p>
                             )}
@@ -531,7 +531,7 @@ export default function FeaturesView({
                         <td className="px-6 py-6">
                           <div className="flex items-center gap-2">
                             {feature.environments.length === 0 && (
-                              <span className="text-slate-600 text-xs font-medium">
+                              <span className="text-fg-muted text-xs font-medium">
                                 No environments
                               </span>
                             )}
@@ -550,7 +550,7 @@ export default function FeaturesView({
                                   className={`relative w-8 h-8 rounded-xl flex items-center justify-center transition-all duration-500 group/env overflow-hidden border ${
                                     envConfig.enabled
                                       ? "bg-cyan-500/20 border-cyan-500/30 text-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.2)]"
-                                      : "bg-white/[0.03] border-white/5 text-slate-600 hover:bg-white/[0.08] hover:border-white/10"
+                                      : "bg-surface-2 border-line text-fg-muted hover:bg-surface-2 hover:border-line"
                                   }`}
                                   title={`${env.name}: ${envConfig.enabled ? "Enabled" : "Disabled"}`}
                                 >
@@ -571,21 +571,21 @@ export default function FeaturesView({
                           <div className="flex items-center justify-end gap-2 opacity-100 focus-within:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/row:opacity-100 pointer-events-auto focus-within:pointer-events-auto [@media(hover:hover)]:pointer-events-none [@media(hover:hover)]:group-hover/row:pointer-events-auto transition-all transform translate-x-0 [@media(hover:hover)]:translate-x-2 [@media(hover:hover)]:group-hover/row:translate-x-0">
                             <a
                               href={l(`/spaces/${spaceId}/features/${feature.id}`)}
-                              className="w-9 h-9 flex items-center justify-center rounded-xl bg-white/[0.05] text-slate-400 hover:text-cyan-400 hover:bg-cyan-500/10 border border-white/5 hover:border-cyan-500/20 transition-all shadow-inner"
+                              className="w-9 h-9 flex items-center justify-center rounded-xl bg-surface-2 text-fg-muted hover:text-accent hover:bg-cyan-500/10 border border-line hover:border-cyan-500/20 transition-all shadow-inner"
                               title="Advanced Configuration"
                             >
                               <Icon name="Settings" size={16} />
                             </a>
                             <button
                               onClick={() => startEditingFeature(feature)}
-                              className="w-9 h-9 flex items-center justify-center rounded-xl bg-white/[0.05] text-slate-400 hover:text-white hover:bg-white/10 border border-white/5 transition-all shadow-inner"
+                              className="w-9 h-9 flex items-center justify-center rounded-xl bg-surface-2 text-fg-muted hover:text-fg hover:bg-surface-2 border border-line transition-all shadow-inner"
                               title="Edit Details"
                             >
                               <Icon name="Edit" size={16} />
                             </button>
                             <button
                               onClick={() => confirmDeleteFeature(feature)}
-                              className="w-9 h-9 flex items-center justify-center rounded-xl bg-white/[0.05] text-slate-400 hover:text-red-400 hover:bg-red-500/10 border border-white/5 transition-all shadow-inner"
+                              className="w-9 h-9 flex items-center justify-center rounded-xl bg-surface-2 text-fg-muted hover:text-red-400 hover:bg-red-500/10 border border-line transition-all shadow-inner"
                               title="Delete Flag"
                             >
                               <Icon name="Trash" size={16} />
@@ -619,7 +619,7 @@ export default function FeaturesView({
         >
           <div className="space-y-6">
             <div className="animate-in fade-in slide-in-from-bottom-2 duration-500">
-              <label className="block text-[10px] font-black text-slate-500 uppercase tracking-[0.3em] mb-2 px-1">
+              <label className="block text-[10px] font-black text-fg-muted uppercase tracking-[0.3em] mb-2 px-1">
                 Feature Key
               </label>
               <input
@@ -631,14 +631,14 @@ export default function FeaturesView({
                   )
                 }
                 placeholder="e.g., NEW_DASHBOARD"
-                className="w-full bg-slate-950/40 border border-white/10 rounded-2xl px-5 py-3.5 text-white placeholder-slate-700 focus:outline-none focus:border-cyan-500/50 transition-all font-mono text-xs shadow-inner"
+                className="w-full bg-surface-2 border border-line rounded-2xl px-5 py-3.5 text-fg placeholder:text-fg-muted focus:outline-none focus:border-cyan-500/50 transition-all font-mono text-xs shadow-inner"
                 required
                 disabled={!!editingFeature}
               />
             </div>
 
             <div className="animate-in fade-in slide-in-from-bottom-3 duration-700">
-              <label className="block text-[10px] font-black text-slate-500 uppercase tracking-[0.3em] mb-2 px-1">
+              <label className="block text-[10px] font-black text-fg-muted uppercase tracking-[0.3em] mb-2 px-1">
                 Display Name
               </label>
               <input
@@ -646,25 +646,25 @@ export default function FeaturesView({
                 value={newFeatureName}
                 onChange={(e) => setNewFeatureName(e.target.value)}
                 placeholder="e.g., New Dashboard"
-                className="w-full bg-slate-950/40 border border-white/10 rounded-2xl px-5 py-3.5 text-white placeholder-slate-700 focus:outline-none focus:border-cyan-500/50 transition-all font-bold text-xs shadow-inner"
+                className="w-full bg-surface-2 border border-line rounded-2xl px-5 py-3.5 text-fg placeholder:text-fg-muted focus:outline-none focus:border-cyan-500/50 transition-all font-bold text-xs shadow-inner"
                 required
               />
             </div>
 
             <div className="animate-in fade-in slide-in-from-bottom-4 duration-1000">
-              <label className="block text-[10px] font-black text-slate-500 uppercase tracking-[0.3em] mb-2 px-1">
+              <label className="block text-[10px] font-black text-fg-muted uppercase tracking-[0.3em] mb-2 px-1">
                 Description
               </label>
               <textarea
                 value={newFeatureDescription}
                 onChange={(e) => setNewFeatureDescription(e.target.value)}
                 placeholder="What does this feature flag do?"
-                className="w-full bg-slate-950/40 border border-white/10 rounded-2xl px-5 py-3.5 text-white placeholder-slate-700 focus:outline-none focus:border-cyan-500/50 transition-all h-24 resize-none text-xs font-medium leading-relaxed shadow-inner"
+                className="w-full bg-surface-2 border border-line rounded-2xl px-5 py-3.5 text-fg placeholder:text-fg-muted focus:outline-none focus:border-cyan-500/50 transition-all h-24 resize-none text-xs font-medium leading-relaxed shadow-inner"
               />
             </div>
 
             <div className="animate-in fade-in slide-in-from-bottom-5 duration-1000">
-              <label className="block text-[10px] font-black text-slate-500 uppercase tracking-[0.3em] mb-3 px-1">
+              <label className="block text-[10px] font-black text-fg-muted uppercase tracking-[0.3em] mb-3 px-1">
                 Flag Type
               </label>
               <div className="grid grid-cols-3 gap-3">
@@ -682,15 +682,15 @@ export default function FeaturesView({
                       onClick={() => setNewFeatureType(type)}
                       className={`group/type flex flex-col items-center justify-center gap-2 py-3 rounded-2xl font-black transition-all border ${
                         isActive
-                          ? "text-cyan-400 border-cyan-500/30 bg-white/[0.03] shadow-xl shadow-white/5 ring-1 ring-white/5"
-                          : "bg-slate-950/40 border-transparent text-slate-600 hover:text-slate-400 hover:bg-white/[0.01]"
+                          ? "text-accent border-cyan-500/30 bg-surface-2 shadow-xl shadow-white/5 ring-1 ring-line"
+                          : "bg-surface-2 border-transparent text-fg-muted hover:text-fg-secondary hover:bg-surface-2"
                       }`}
                     >
                       <div
                         className={`w-8 h-8 rounded-xl flex items-center justify-center transition-all ${
                           isActive
-                            ? "bg-white/5 shadow-inner"
-                            : "bg-white/[0.02]"
+                            ? "bg-surface-2 shadow-inner"
+                            : "bg-surface-2"
                         }`}
                       >
                         <Icon
@@ -698,8 +698,8 @@ export default function FeaturesView({
                           size={16}
                           className={
                             isActive
-                              ? "text-cyan-400"
-                              : "text-slate-700 group-hover/type:text-slate-500"
+                              ? "text-accent"
+                              : "text-fg-muted group-hover/type:text-fg-secondary"
                           }
                         />
                       </div>
@@ -713,7 +713,7 @@ export default function FeaturesView({
             </div>
           </div>
 
-          <div className="flex gap-4 pt-6 mt-4 border-t border-white/5">
+          <div className="flex gap-4 pt-6 mt-4 border-t border-line">
             <button
               type="button"
               onClick={() => {
@@ -721,7 +721,7 @@ export default function FeaturesView({
                 setShowEditModal(false);
                 resetForm();
               }}
-              className="flex-1 py-4 text-slate-500 font-black uppercase tracking-[0.3em] text-[10px] hover:text-white transition-colors border border-transparent hover:bg-white/5 rounded-2xl"
+              className="flex-1 py-4 text-fg-muted font-black uppercase tracking-[0.3em] text-[10px] hover:text-fg transition-colors border border-transparent hover:bg-surface-2 rounded-2xl"
             >
               {t("common.cancel")}
             </button>
@@ -751,24 +751,24 @@ export default function FeaturesView({
           </div>
 
           <div className="space-y-4">
-            <h3 className="text-xl font-bold text-white">Are you sure?</h3>
-            <p className="text-slate-400 text-sm leading-relaxed max-w-xs mx-auto">
+            <h3 className="text-xl font-bold text-fg">Are you sure?</h3>
+            <p className="text-fg-secondary text-sm leading-relaxed max-w-xs mx-auto">
               You are about to permanently delete the flag{" "}
-              <span className="text-white font-mono bg-white/5 px-2 py-1 rounded">
+              <span className="text-fg font-mono bg-surface-2 px-2 py-1 rounded">
                 {featureToDelete?.key}
               </span>
               . This action cannot be undone.
             </p>
           </div>
 
-          <div className="flex gap-4 pt-6 mt-4 border-t border-white/5">
+          <div className="flex gap-4 pt-6 mt-4 border-t border-line">
             <button
               type="button"
               onClick={() => {
                 setShowDeleteModal(false);
                 setFeatureToDelete(null);
               }}
-              className="flex-1 py-4 text-slate-500 font-black uppercase tracking-[0.3em] text-[10px] hover:text-white transition-colors border border-transparent hover:bg-white/5 rounded-2xl"
+              className="flex-1 py-4 text-fg-muted font-black uppercase tracking-[0.3em] text-[10px] hover:text-fg transition-colors border border-transparent hover:bg-surface-2 rounded-2xl"
             >
               Cancel
             </button>
@@ -787,9 +787,9 @@ export default function FeaturesView({
 
 function SkeletonCard() {
   return (
-    <div className="bg-white/5 border border-white/5 rounded-2xl p-5 animate-pulse">
-      <div className="w-16 h-4 bg-white/10 rounded mb-4"></div>
-      <div className="w-full h-8 bg-white/5 rounded"></div>
+    <div className="bg-surface-2 border border-line rounded-2xl p-5 animate-pulse">
+      <div className="w-16 h-4 bg-surface-2 rounded mb-4"></div>
+      <div className="w-full h-8 bg-surface-2 rounded"></div>
     </div>
   );
 }
