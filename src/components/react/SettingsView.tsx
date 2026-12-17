@@ -400,7 +400,7 @@ export default function SettingsView({ initialLocale }: SettingsViewProps) {
           <div className="w-16 h-16 border-4 border-cyan-500/10 border-t-cyan-500 rounded-full animate-spin"></div>
           <div className="absolute inset-0 w-16 h-16 border-4 border-cyan-500/5 rounded-full blur-sm"></div>
         </div>
-        <p className="text-slate-500 font-bold uppercase tracking-[0.3em] text-[10px] animate-pulse">
+        <p className="text-fg-muted font-bold uppercase tracking-[0.3em] text-[10px] animate-pulse">
             {t('common.fetching')}
         </p>
       </div>
@@ -417,11 +417,11 @@ export default function SettingsView({ initialLocale }: SettingsViewProps) {
       <div className="max-w-6xl mx-auto px-4 relative z-10">
         {/* Header Section */}
         <header className="mb-12 animate-in slide-in-from-top-4 duration-500">
-          <h1 className="text-5xl font-extrabold text-white tracking-tight mb-3">
+          <h1 className="text-5xl font-extrabold text-fg tracking-tight mb-3">
              {t('settings.title')}
              <span className="text-cyan-500">.</span>
           </h1>
-          <p className="text-slate-400 text-lg max-w-2xl">
+          <p className="text-fg-muted text-lg max-w-2xl">
             {t('settings.subtitle') || "Configure your personal experience and manage account security."}
           </p>
         </header>

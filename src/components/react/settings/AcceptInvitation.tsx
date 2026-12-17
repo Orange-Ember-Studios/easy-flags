@@ -60,8 +60,8 @@ const handleAcceptInvitation = async () => {
 
   return (
     <div className="card">
-      <h2 className="text-xl font-bold text-white tracking-tight">{t("invite.acceptTitle")}</h2>
-      <p className="text-slate-400 text-sm leading-relaxed">{t("invite.acceptDescription")}</p>
+      <h2 className="text-xl font-bold text-fg tracking-tight">{t("invite.acceptTitle")}</h2>
+      <p className="text-fg-muted text-sm leading-relaxed">{t("invite.acceptDescription")}</p>
       {isAuthLoading || isLoading ? (
         <div className="flex items-center gap-3 mt-4">
           <Icon name="Rocket" size={24} className="animate-spin" />
@@ -76,7 +76,7 @@ const handleAcceptInvitation = async () => {
             value={token}
             onChange={(e) => setToken(e.target.value)}
             placeholder={t("invite.tokenPlaceholder")}
-            className="w-full bg-slate-950/40 border border-white/5 rounded-2xl px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500/50 transition-all font-medium"
+            className="w-full bg-surface-2 border border-line rounded-2xl px-4 py-3 text-fg placeholder:text-fg-muted focus:outline-none focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500/50 transition-all font-medium"
           />
           <div className="flex items-center gap-2">
             <input
@@ -84,9 +84,9 @@ const handleAcceptInvitation = async () => {
               id="hasAccount"
               checked={hasAccount}
               onChange={(e) => setHasAccount(e.target.checked)}
-              className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+              className="h-4 w-4 rounded border-line text-indigo-600 focus:ring-indigo-500"
             />
-            <label htmlFor="hasAccount" className="block text-sm text-white">
+            <label htmlFor="hasAccount" className="block text-sm text-fg">
               {t("invite.hasAccount")}
             </label>
           </div>
@@ -97,21 +97,21 @@ const handleAcceptInvitation = async () => {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder={t("invite.usernamePlaceholder")}
-                className="w-full bg-slate-950/40 border border-white/5 rounded-2xl px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500/50 transition-all font-medium"
+                className="w-full bg-surface-2 border border-line rounded-2xl px-4 py-3 text-fg placeholder:text-fg-muted focus:outline-none focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500/50 transition-all font-medium"
               />
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={t("invite.emailPlaceholder")}
-                className="w-full bg-slate-950/40 border border-white/5 rounded-2xl px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500/50 transition-all font-medium"
+                className="w-full bg-surface-2 border border-line rounded-2xl px-4 py-3 text-fg placeholder:text-fg-muted focus:outline-none focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500/50 transition-all font-medium"
               />
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder={t("invite.passwordPlaceholder")}
-                className="w-full bg-slate-950/40 border border-white/5 rounded-2xl px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500/50 transition-all font-medium"
+                className="w-full bg-surface-2 border border-line rounded-2xl px-4 py-3 text-fg placeholder:text-fg-muted focus:outline-none focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500/50 transition-all font-medium"
               />
             </div>
           )}

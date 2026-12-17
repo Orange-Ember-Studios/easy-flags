@@ -32,18 +32,18 @@ const MetricCard: React.FC<{
     title.toLowerCase().includes("error") || title.toLowerCase().includes("failed") ? !isPositive : isPositive;
 
   return (
-    <div className="bg-slate-800 rounded-lg p-4 border border-slate-700">
-      <h4 className="text-slate-400 text-sm mb-3">{title}</h4>
+    <div className="bg-surface-2 rounded-lg p-4 border border-line">
+      <h4 className="text-fg-muted text-sm mb-3">{title}</h4>
       <div className="space-y-2">
         <div>
-          <p className="text-xs text-slate-500">{t('analytics.currentPeriod')}</p>
-          <p className="text-2xl font-bold text-white">
+          <p className="text-xs text-fg-muted">{t('analytics.currentPeriod')}</p>
+          <p className="text-2xl font-bold text-fg">
             {format(current)}{unit}
           </p>
         </div>
         <div>
-          <p className="text-xs text-slate-500">{t('analytics.previousPeriod')}</p>
-          <p className="text-lg text-slate-400">
+          <p className="text-xs text-fg-muted">{t('analytics.previousPeriod')}</p>
+          <p className="text-lg text-fg-muted">
             {format(previous)}{unit}
           </p>
         </div>
@@ -108,7 +108,7 @@ export default function ComparisonView({ filters, initialLocale }: ComparisonVie
   if (loading) {
     return (
       <div className="flex justify-center items-center py-20">
-        <div className="text-slate-400 flex items-center gap-2">
+        <div className="text-fg-muted flex items-center gap-2">
           <div className="animate-spin">⏳</div>
           {t('analytics.loadingComparison')}
         </div>
@@ -120,7 +120,7 @@ export default function ComparisonView({ filters, initialLocale }: ComparisonVie
     <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold text-white">{t('analytics.periodComparison')}</h2>
+        <h2 className="text-2xl font-bold text-fg">{t('analytics.periodComparison')}</h2>
         <div className="flex gap-2">
           {(
             [
@@ -135,7 +135,7 @@ export default function ComparisonView({ filters, initialLocale }: ComparisonVie
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                 comparisonType === type
                   ? "bg-blue-600 text-white"
-                  : "bg-slate-700 text-slate-300 hover:bg-slate-600"
+                  : "bg-surface-2 text-fg-secondary hover:bg-surface-2"
               }`}
             >
               {t(`analytics.${type}`)}
@@ -211,16 +211,16 @@ export default function ComparisonView({ filters, initialLocale }: ComparisonVie
           />
         </div>
       ) : (
-        <div className="bg-slate-800 rounded-lg border border-slate-700 p-12 text-center">
-          <p className="text-slate-400">{t('analytics.noComparisonData')}</p>
+        <div className="bg-surface-2 rounded-lg border border-line p-12 text-center">
+          <p className="text-fg-muted">{t('analytics.noComparisonData')}</p>
         </div>
       )}
 
       {/* Insights */}
       {metrics && (
-        <div className="bg-slate-800 rounded-lg border border-slate-700 p-6">
-          <h3 className="text-lg font-semibold text-white mb-4">{t('analytics.keyInsights')}</h3>
-          <div className="space-y-3 text-slate-300 text-sm">
+        <div className="bg-surface-2 rounded-lg border border-line p-6">
+          <h3 className="text-lg font-semibold text-fg mb-4">{t('analytics.keyInsights')}</h3>
+          <div className="space-y-3 text-fg-secondary text-sm">
             {metrics.evaluations.change > 10 && (
               <div className="flex items-start gap-2 p-3 bg-green-500/10 rounded border border-green-500/30">
                 <span className="text-green-400 font-bold">+</span>

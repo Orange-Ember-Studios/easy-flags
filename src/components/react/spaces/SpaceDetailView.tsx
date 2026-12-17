@@ -132,7 +132,7 @@ export default function SpaceDetailView({ spaceId, initialLocale }: SpaceDetailV
     return (
         <div className="flex flex-col items-center justify-center py-24 gap-4">
             <div className="w-12 h-12 border-4 border-cyan-500/20 border-t-cyan-500 rounded-full animate-spin"></div>
-            <p className="text-slate-500 font-bold uppercase tracking-widest text-xs">{t('spaces.loadingDetails')}</p>
+            <p className="text-fg-muted font-bold uppercase tracking-widest text-xs">{t('spaces.loadingDetails')}</p>
         </div>
     );
   }
@@ -140,10 +140,10 @@ export default function SpaceDetailView({ spaceId, initialLocale }: SpaceDetailV
   if (!space) {
     return (
       <div className="max-w-4xl mx-auto py-24 px-4 h-screen flex items-center justify-center">
-        <div className="card text-center p-12 border-dashed border-2 border-white/10 bg-transparent max-w-md">
+        <div className="card text-center p-12 border-dashed border-2 border-line bg-transparent max-w-md">
           <div className="text-6xl mb-6">🛰️</div>
-          <h2 className="text-2xl font-bold text-white mb-2">{t('spaces.notFoundTitle')}</h2>
-          <p className="text-slate-500 mb-8 font-medium">{t('spaces.notFoundDesc')}</p>
+          <h2 className="text-2xl font-bold text-fg mb-2">{t('spaces.notFoundTitle')}</h2>
+          <p className="text-fg-muted mb-8 font-medium">{t('spaces.notFoundDesc')}</p>
           <a href={l("/spaces")} className="btn-primary px-8!">
             {t('spaces.returnToBase')}
           </a>
@@ -157,7 +157,7 @@ export default function SpaceDetailView({ spaceId, initialLocale }: SpaceDetailV
       <div className="space-y-12 animate-in fade-in duration-1000">
         
         {/* Hero Section */}
-        <div className="relative group overflow-hidden bg-white/[0.02] backdrop-blur-md border border-white/5 rounded-xl p-8 md:p-14 transition-all hover:bg-white/[0.04] hover:border-white/10">
+        <div className="relative group overflow-hidden bg-surface-1 backdrop-blur-md border border-line rounded-xl p-8 md:p-14 transition-all hover:bg-surface-2 hover:border-line">
           <div className="absolute top-0 right-0 w-full h-full bg-linear-to-br from-cyan-500/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
           
           <div className="relative z-10">
@@ -171,28 +171,28 @@ export default function SpaceDetailView({ spaceId, initialLocale }: SpaceDetailV
                     <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 animate-pulse"></span>
                     {t('spaces.overviewHeader')}
                   </div>
-                  <h1 className="text-4xl md:text-6xl font-extrabold text-white tracking-tight drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">
+                  <h1 className="text-4xl md:text-6xl font-extrabold text-fg tracking-tight drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">
                     {space.name}
                   </h1>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-4">
-                <div className="px-5 py-3 rounded-2xl bg-white/5 border border-white/5 flex items-center gap-3">
-                    <Icon name="Calendar" size={14} className="text-slate-500" />
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                <div className="px-5 py-3 rounded-2xl bg-surface-2 border border-line flex items-center gap-3">
+                    <Icon name="Calendar" size={14} className="text-fg-muted" />
+                    <span className="text-[10px] font-bold text-fg-muted uppercase tracking-widest">
                         {new Date(space.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
                     </span>
                 </div>
-                <div className="px-5 py-3 rounded-2xl bg-white/5 border border-white/5 flex items-center gap-3">
-                    <Icon name="Hash" size={14} className="text-slate-500" />
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">ID: {space.id}</span>
+                <div className="px-5 py-3 rounded-2xl bg-surface-2 border border-line flex items-center gap-3">
+                    <Icon name="Hash" size={14} className="text-fg-muted" />
+                    <span className="text-[10px] font-bold text-fg-muted uppercase tracking-widest">ID: {space.id}</span>
                 </div>
               </div>
             </div>
             
             {space.description && (
-              <p className="text-slate-400 text-lg md:text-xl leading-relaxed max-w-4xl font-medium">
+              <p className="text-fg-muted text-lg md:text-xl leading-relaxed max-w-4xl font-medium">
                 {space.description}
               </p>
             )}
@@ -240,7 +240,7 @@ export default function SpaceDetailView({ spaceId, initialLocale }: SpaceDetailV
                 <div className="w-8 h-8 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-400 border border-orange-500/20">
                   <Icon name="Zap" size={16} className="text-orange-400" />
                 </div>
-                <h3 className="text-xl font-bold text-white tracking-tight">{t('spaces.quickActions')}</h3>
+                <h3 className="text-xl font-bold text-fg tracking-tight">{t('spaces.quickActions')}</h3>
               </div>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -284,33 +284,33 @@ export default function SpaceDetailView({ spaceId, initialLocale }: SpaceDetailV
                   <Icon name="Activity" size={24} />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-bold text-white tracking-tight">{t('spaces.recentActivity')}</h3>
-                  <p className="text-slate-500 text-xs font-medium uppercase tracking-widest mt-1">Timeline</p>
+                  <h3 className="text-2xl font-bold text-fg tracking-tight">{t('spaces.recentActivity')}</h3>
+                  <p className="text-fg-muted text-xs font-medium uppercase tracking-widest mt-1">Timeline</p>
                 </div>
               </div>
 
               {stats.recentActivity.length > 0 ? (
                 <div className="space-y-4">
                   {stats.recentActivity.map((activity, idx) => (
-                    <div key={idx} className="group bg-white/[0.02] backdrop-blur-md border border-white/5 rounded-3xl p-5 flex items-center gap-6 hover:bg-white/[0.05] hover:border-white/10 transition-all duration-300">
-                       <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                    <div key={idx} className="group bg-surface-1 backdrop-blur-md border border-line rounded-3xl p-5 flex items-center gap-6 hover:bg-surface-2 hover:border-line transition-all duration-300">
+                       <div className="w-12 h-12 rounded-2xl bg-surface-2 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
                           {activity.icon}
                        </div>
                        <div className="flex-1">
-                          <p className="text-base text-white font-semibold">
+                          <p className="text-base text-fg font-semibold">
                             {activity.action}: <span className="text-cyan-400">{activity.name}</span>
                           </p>
-                          <p className="text-[10px] text-slate-500 font-black uppercase tracking-[0.2em] mt-2">{activity.time}</p>
+                          <p className="text-[10px] text-fg-muted font-black uppercase tracking-[0.2em] mt-2">{activity.time}</p>
                        </div>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="bg-white/[0.01] backdrop-blur-sm border border-dashed border-white/10 rounded-xl py-20 text-center">
-                  <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mx-auto mb-6 text-slate-600">
+                <div className="bg-surface-1 backdrop-blur-sm border border-dashed border-line rounded-xl py-20 text-center">
+                  <div className="w-16 h-16 rounded-full bg-surface-2 flex items-center justify-center mx-auto mb-6 text-fg-muted">
                     <Icon name="Activity" size={32} />
                   </div>
-                  <p className="text-slate-500 font-bold uppercase tracking-widest text-xs italic">{t('spaces.noActivity')}</p>
+                  <p className="text-fg-muted font-bold uppercase tracking-widest text-xs italic">{t('spaces.noActivity')}</p>
                 </div>
               )}
             </section>
@@ -318,10 +318,10 @@ export default function SpaceDetailView({ spaceId, initialLocale }: SpaceDetailV
 
           {/* Sidebar */}
           <div className="space-y-8">
-            <div className="bg-linear-to-br from-cyan-500/10 to-blue-600/5 border border-white/5 rounded-3xl p-8 sticky top-12">
+            <div className="bg-linear-to-br from-cyan-500/10 to-blue-600/5 border border-line rounded-3xl p-8 sticky top-12">
                <div className="flex items-center gap-3 mb-8">
                   <Icon name="Info" size={20} />
-                  <h4 className="font-bold text-white tracking-tight">{t('spaces.deployGuide')}</h4>
+                  <h4 className="font-bold text-fg tracking-tight">{t('spaces.deployGuide')}</h4>
                </div>
 
                <div className="space-y-8">
@@ -331,10 +331,10 @@ export default function SpaceDetailView({ spaceId, initialLocale }: SpaceDetailV
                   <Step num="04" text={t('spaces.step4')} />
                </div>
 
-               <div className="mt-10 pt-8 border-t border-white/5">
+               <div className="mt-10 pt-8 border-t border-line">
                   <a 
                     href={l("/docs")} 
-                    className="flex items-center justify-between group p-4 bg-white/5 rounded-2xl hover:bg-cyan-500/10 border border-white/5 hover:border-cyan-500/20 transition-all font-bold text-xs uppercase tracking-widest text-slate-400 hover:text-cyan-400"
+                    className="flex items-center justify-between group p-4 bg-surface-2 rounded-2xl hover:bg-cyan-500/10 border border-line hover:border-cyan-500/20 transition-all font-bold text-xs uppercase tracking-widest text-fg-muted hover:text-cyan-400"
                   >
                     {t('spaces.viewSdkDocs')}
                     <Icon name="ExternalLink" size={14} />
@@ -365,21 +365,21 @@ function StatCard({ title, count, icon, color, link, label, t }: {
   };
 
   return (
-    <a href={link} className={`group block bg-white/[0.02] backdrop-blur-md border border-white/5 rounded-xl p-10 transition-all duration-500 hover:bg-white/[0.04] hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(6,182,212,0.1)] overflow-hidden relative`}>
-       <div className="absolute -top-24 -right-24 w-48 h-48 bg-white/5 blur-[60px] rounded-full group-hover:bg-cyan-500/10 transition-all duration-700"></div>
+    <a href={link} className={`group block bg-surface-1 backdrop-blur-md border border-line rounded-xl p-10 transition-all duration-500 hover:bg-surface-2 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(6,182,212,0.1)] overflow-hidden relative`}>
+       <div className="absolute -top-24 -right-24 w-48 h-48 bg-surface-2 blur-[60px] rounded-full group-hover:bg-cyan-500/10 transition-all duration-700"></div>
        
        <div className="flex justify-between items-start mb-8 relative z-10">
           <div className={`p-4 rounded-2xl shadow-inner ${colors[color]}`}>
             {icon}
           </div>
           <div className="text-right">
-            <p className="text-[11px] font-black text-slate-600 uppercase tracking-[0.25em] mb-2">{label}</p>
-            <p className="text-5xl font-black text-white tracking-tighter drop-shadow-[0_0_10px_rgba(255,255,255,0.05)]">{count}</p>
+            <p className="text-[11px] font-black text-fg-muted uppercase tracking-[0.25em] mb-2">{label}</p>
+            <p className="text-5xl font-black text-fg tracking-tighter drop-shadow-[0_0_10px_rgba(255,255,255,0.05)]">{count}</p>
           </div>
        </div>
        <div className="relative z-10">
-         <h3 className="text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-2 tracking-tight">{title}</h3>
-         <p className="text-slate-500 text-sm font-medium leading-relaxed">{t('spaces.statCardDesc', { type: title.toLowerCase() })}</p>
+         <h3 className="text-2xl font-bold text-fg group-hover:text-cyan-400 transition-colors mb-2 tracking-tight">{title}</h3>
+         <p className="text-fg-muted text-sm font-medium leading-relaxed">{t('spaces.statCardDesc', { type: title.toLowerCase() })}</p>
        </div>
     </a>
   );
@@ -387,13 +387,13 @@ function StatCard({ title, count, icon, color, link, label, t }: {
 
 function ActionLink({ href, title, description, icon }: { href: string; title: string; description: string; icon: React.ReactNode }) {
   return (
-    <a href={href} className="group flex items-center gap-6 p-6 bg-white/[0.02] backdrop-blur-sm border border-white/5 rounded-3xl transition-all duration-300 hover:bg-white/[0.05] hover:border-white/10 hover:shadow-lg">
-        <div className="w-14 h-14 rounded-2xl bg-[#0b0e14] border border-white/5 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform duration-500 shadow-inner text-slate-400 group-hover:text-cyan-400">
+    <a href={href} className="group flex items-center gap-6 p-6 bg-surface-1 backdrop-blur-sm border border-line rounded-3xl transition-all duration-300 hover:bg-surface-2 hover:border-line hover:shadow-lg">
+        <div className="w-14 h-14 rounded-2xl bg-surface-2 border border-line flex items-center justify-center text-3xl group-hover:scale-110 transition-transform duration-500 shadow-inner text-fg-muted group-hover:text-cyan-400">
             {icon}
         </div>
         <div>
-            <h4 className="font-bold text-white text-base tracking-tight group-hover:text-cyan-400 transition-colors leading-tight mb-1">{title}</h4>
-            <p className="text-xs text-slate-500 font-medium leading-relaxed">{description}</p>
+            <h4 className="font-bold text-fg text-base tracking-tight group-hover:text-cyan-400 transition-colors leading-tight mb-1">{title}</h4>
+            <p className="text-xs text-fg-muted font-medium leading-relaxed">{description}</p>
         </div>
     </a>
   );
@@ -403,7 +403,7 @@ function Step({ num, text }: { num: string; text: string }) {
     return (
         <div className="flex gap-4">
             <span className="text-[10px] font-black text-cyan-500 tracking-widest mt-1">{num}</span>
-            <p className="text-slate-400 text-sm font-medium leading-relaxed">{text}</p>
+            <p className="text-fg-muted text-sm font-medium leading-relaxed">{text}</p>
         </div>
     );
 }

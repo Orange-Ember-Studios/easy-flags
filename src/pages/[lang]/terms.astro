@@ -11,22 +11,22 @@ const { t } = getTranslator(Astro.request);
   <article class="max-w-4xl mx-auto py-12">
     <h1 class="text-4xl font-bold text-gradient mb-6">{t('terms.title')}</h1>
 
-    <div class="card space-y-6 text-slate-300">
+    <div class="card space-y-6 text-fg-secondary">
       <section>
         <h2 class="text-2xl font-bold text-cyan-300 mb-3">
           {t('terms.acceptanceTitle')}
         </h2>
-        <p class="text-slate-400">
+        <p class="text-fg-muted">
           {t('terms.acceptanceDesc')}
         </p>
       </section>
 
       <section>
         <h2 class="text-2xl font-bold text-cyan-300 mb-3">{t('terms.licenseTitle')}</h2>
-        <p class="text-slate-400 mb-4">
+        <p class="text-fg-muted mb-4">
           {t('terms.licenseDesc')}
         </p>
-        <ul class="list-disc list-inside text-slate-400 space-y-2 ml-4">
+        <ul class="list-disc list-inside text-fg-muted space-y-2 ml-4">
           <li>{t('terms.licenseItem1')}</li>
           <li>{t('terms.licenseItem2')}</li>
           <li>{t('terms.licenseItem3')}</li>
@@ -39,14 +39,14 @@ const { t } = getTranslator(Astro.request);
 
       <section>
         <h2 class="text-2xl font-bold text-cyan-300 mb-3">{t('terms.disclaimerTitle')}</h2>
-        <p class="text-slate-400">
+        <p class="text-fg-muted">
           {t('terms.disclaimerDesc')}
         </p>
       </section>
 
       <section>
         <h2 class="text-2xl font-bold text-cyan-300 mb-3">{t('terms.limitationsTitle')}</h2>
-        <p class="text-slate-400">
+        <p class="text-fg-muted">
           {t('terms.limitationsDesc')}
         </p>
       </section>
@@ -55,7 +55,7 @@ const { t } = getTranslator(Astro.request);
         <h2 class="text-2xl font-bold text-cyan-300 mb-3">
           {t('terms.accuracyTitle')}
         </h2>
-        <p class="text-slate-400">
+        <p class="text-fg-muted">
           {t('terms.accuracyDesc')}
         </p>
       </section>

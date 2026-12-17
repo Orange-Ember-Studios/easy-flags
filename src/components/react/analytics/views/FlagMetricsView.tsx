@@ -113,7 +113,7 @@ export default function FlagMetricsView({
   if (loading) {
     return (
       <div className="flex justify-center items-center py-20">
-        <div className="text-slate-400 flex items-center gap-2">
+        <div className="text-fg-muted flex items-center gap-2">
           <div className="animate-spin">⏳</div>
           {t('analytics.loadingMetrics')}
         </div>
@@ -125,27 +125,27 @@ export default function FlagMetricsView({
     <div className="space-y-6">
       {/* Summary Stats */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="bg-slate-800 rounded-lg p-4 border border-slate-700">
-          <p className="text-slate-400 text-sm">{t('analytics.totalEvaluations')}</p>
-          <p className="text-2xl font-bold text-white mt-1">
+        <div className="bg-surface-2 rounded-lg p-4 border border-line">
+          <p className="text-fg-muted text-sm">{t('analytics.totalEvaluations')}</p>
+          <p className="text-2xl font-bold text-fg mt-1">
             {stats.totalEvaluations.toLocaleString()}
           </p>
         </div>
-        <div className="bg-slate-800 rounded-lg p-4 border border-slate-700">
-          <p className="text-slate-400 text-sm">{t('analytics.errorRateLabel')}</p>
-          <p className="text-2xl font-bold text-white mt-1">
+        <div className="bg-surface-2 rounded-lg p-4 border border-line">
+          <p className="text-fg-muted text-sm">{t('analytics.errorRateLabel')}</p>
+          <p className="text-2xl font-bold text-fg mt-1">
             {stats.avgErrorRate}%
           </p>
         </div>
-        <div className="bg-slate-800 rounded-lg p-4 border border-slate-700">
-          <p className="text-slate-400 text-sm">{t('analytics.avgResponseTime')}</p>
-          <p className="text-2xl font-bold text-white mt-1">
+        <div className="bg-surface-2 rounded-lg p-4 border border-line">
+          <p className="text-fg-muted text-sm">{t('analytics.avgResponseTime')}</p>
+          <p className="text-2xl font-bold text-fg mt-1">
             {stats.avgResponseTime}ms
           </p>
         </div>
-        <div className="bg-slate-800 rounded-lg p-4 border border-slate-700">
-          <p className="text-slate-400 text-sm">{t('analytics.activeFlagsLabel')}</p>
-          <p className="text-2xl font-bold text-white mt-1">{metrics.length}</p>
+        <div className="bg-surface-2 rounded-lg p-4 border border-line">
+          <p className="text-fg-muted text-sm">{t('analytics.activeFlagsLabel')}</p>
+          <p className="text-2xl font-bold text-fg mt-1">{metrics.length}</p>
         </div>
       </div>
 
@@ -165,7 +165,7 @@ export default function FlagMetricsView({
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               sortBy === "evaluations"
                 ? "bg-blue-600 text-white"
-                : "bg-slate-700 text-slate-300 hover:bg-slate-600"
+                : "bg-surface-2 text-fg-secondary hover:bg-surface-2"
             }`}
           >
             {t('analytics.sortByEvaluations')}
@@ -175,7 +175,7 @@ export default function FlagMetricsView({
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               sortBy === "errors"
                 ? "bg-blue-600 text-white"
-                : "bg-slate-700 text-slate-300 hover:bg-slate-600"
+                : "bg-surface-2 text-fg-secondary hover:bg-surface-2"
             }`}
           >
             {t('analytics.sortByErrors')}
@@ -185,7 +185,7 @@ export default function FlagMetricsView({
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               sortBy === "responseTime"
                 ? "bg-blue-600 text-white"
-                : "bg-slate-700 text-slate-300 hover:bg-slate-600"
+                : "bg-surface-2 text-fg-secondary hover:bg-surface-2"
             }`}
           >
             {t('analytics.sortByResponse')}
@@ -198,7 +198,7 @@ export default function FlagMetricsView({
             className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
               viewType === "table"
                 ? "bg-blue-600 text-white"
-                : "bg-slate-700 text-slate-300"
+                : "bg-surface-2 text-fg-secondary"
             }`}
           >
             {t('analytics.tableView')}
@@ -208,7 +208,7 @@ export default function FlagMetricsView({
             className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
               viewType === "cards"
                 ? "bg-blue-600 text-white"
-                : "bg-slate-700 text-slate-300"
+                : "bg-surface-2 text-fg-secondary"
             }`}
           >
             {t('analytics.cardsView')}
@@ -218,33 +218,33 @@ export default function FlagMetricsView({
 
       {/* Metrics Display */}
       {metrics.length === 0 ? (
-        <div className="bg-slate-800 rounded-lg p-12 border border-slate-700 text-center">
-          <p className="text-slate-400 mb-2">{t('analytics.noMetricsAvailable')}</p>
-          <p className="text-slate-500 text-sm">
+        <div className="bg-surface-2 rounded-lg p-12 border border-line text-center">
+          <p className="text-fg-muted mb-2">{t('analytics.noMetricsAvailable')}</p>
+          <p className="text-fg-muted text-sm">
             {t('analytics.startEvaluating')}
           </p>
         </div>
       ) : viewType === "table" ? (
-        <div className="bg-slate-800 rounded-lg border border-slate-700 overflow-hidden">
+        <div className="bg-surface-2 rounded-lg border border-line overflow-hidden">
           <table className="w-full">
             <thead>
-              <tr className="bg-slate-800 border-b border-slate-700">
-                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-300">
+              <tr className="bg-surface-2 border-b border-line">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-fg-secondary">
                   {t('analytics.flagName')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-300">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-fg-secondary">
                   {t('analytics.environment')}
                 </th>
-                <th className="px-6 py-3 text-right text-xs font-semibold text-slate-300">
+                <th className="px-6 py-3 text-right text-xs font-semibold text-fg-secondary">
                   {t('analytics.evaluations')}
                 </th>
-                <th className="px-6 py-3 text-right text-xs font-semibold text-slate-300">
+                <th className="px-6 py-3 text-right text-xs font-semibold text-fg-secondary">
                   {t('analytics.enabledDisabled')}
                 </th>
-                <th className="px-6 py-3 text-right text-xs font-semibold text-slate-300">
+                <th className="px-6 py-3 text-right text-xs font-semibold text-fg-secondary">
                   {t('analytics.errorsLabel')}
                 </th>
-                <th className="px-6 py-3 text-right text-xs font-semibold text-slate-300">
+                <th className="px-6 py-3 text-right text-xs font-semibold text-fg-secondary">
                   {t('analytics.avgResponse')}
                 </th>
               </tr>
@@ -253,18 +253,18 @@ export default function FlagMetricsView({
               {metrics.map((metric, idx) => (
                 <tr
                   key={metric.flagId}
-                  className={`border-b border-slate-700 ${
-                    idx % 2 === 0 ? "bg-slate-800/50" : "bg-slate-800/70"
-                  } hover:bg-slate-800 transition-colors`}
+                  className={`border-b border-line ${
+                    idx % 2 === 0 ? "bg-surface-2" : "bg-surface-2"
+                  } hover:bg-surface-2 transition-colors`}
                 >
-                  <td className="px-6 py-4 text-white font-medium">
+                  <td className="px-6 py-4 text-fg font-medium">
                     {metric.flagName}
                   </td>
-                  <td className="px-6 py-4 text-slate-400">{metric.environment}</td>
+                  <td className="px-6 py-4 text-fg-muted">{metric.environment}</td>
                   <td className="px-6 py-4 text-right text-blue-400 font-semibold">
                     {metric.totalEvaluations.toLocaleString()}
                   </td>
-                  <td className="px-6 py-4 text-right text-slate-300">
+                  <td className="px-6 py-4 text-right text-fg-secondary">
                     <span className="text-green-400">{metric.enabledCount}</span>/
                     <span className="text-red-400">{metric.disabledCount}</span>
                   </td>
@@ -277,7 +277,7 @@ export default function FlagMetricsView({
                       <span className="text-green-400">0</span>
                     )}
                   </td>
-                  <td className="px-6 py-4 text-right text-slate-300">
+                  <td className="px-6 py-4 text-right text-fg-secondary">
                     {metric.averageResponseTime.toFixed(2)}ms
                   </td>
                 </tr>
@@ -290,22 +290,22 @@ export default function FlagMetricsView({
           {metrics.map((metric) => (
             <div
               key={metric.flagId}
-              className="bg-slate-800 rounded-lg border border-slate-700 p-4 hover:border-slate-600 transition-colors"
+              className="bg-surface-2 rounded-lg border border-line p-4 hover:border-line transition-colors"
             >
-              <h3 className="text-lg font-semibold text-white mb-3">
+              <h3 className="text-lg font-semibold text-fg mb-3">
                 {metric.flagName}
               </h3>
-              <p className="text-slate-400 text-sm mb-4">{metric.environment}</p>
+              <p className="text-fg-muted text-sm mb-4">{metric.environment}</p>
 
               <div className="space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-slate-400 text-sm">{t('analytics.evaluations')}:</span>
+                  <span className="text-fg-muted text-sm">{t('analytics.evaluations')}:</span>
                   <span className="text-blue-400 font-semibold">
                     {metric.totalEvaluations.toLocaleString()}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400 text-sm">{t('analytics.enabledLabel')}:</span>
+                  <span className="text-fg-muted text-sm">{t('analytics.enabledLabel')}:</span>
                   <span className="text-green-400">
                     {metric.enabledCount} (
                     {((metric.enabledCount / metric.totalEvaluations) * 100).toFixed(
@@ -315,7 +315,7 @@ export default function FlagMetricsView({
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400 text-sm">{t('analytics.disabledLabel')}:</span>
+                  <span className="text-fg-muted text-sm">{t('analytics.disabledLabel')}:</span>
                   <span className="text-red-400">
                     {metric.disabledCount} (
                     {((metric.disabledCount / metric.totalEvaluations) * 100).toFixed(
@@ -325,22 +325,22 @@ export default function FlagMetricsView({
                   </span>
                 </div>
                 {metric.errorCount > 0 && (
-                  <div className="flex justify-between pt-2 border-t border-slate-700">
-                    <span className="text-slate-400 text-sm">{t('analytics.errorsLabel')}:</span>
+                  <div className="flex justify-between pt-2 border-t border-line">
+                    <span className="text-fg-muted text-sm">{t('analytics.errorsLabel')}:</span>
                     <span className="text-red-500 font-semibold">
                       {metric.errorCount}
                     </span>
                   </div>
                 )}
-                <div className="flex justify-between pt-2 border-t border-slate-700">
-                  <span className="text-slate-400 text-sm">{t('analytics.avgResponse')}:</span>
-                  <span className="text-slate-300">
+                <div className="flex justify-between pt-2 border-t border-line">
+                  <span className="text-fg-muted text-sm">{t('analytics.avgResponse')}:</span>
+                  <span className="text-fg-secondary">
                     {metric.averageResponseTime.toFixed(2)}ms
                   </span>
                 </div>
               </div>
 
-              <div className="mt-4 text-xs text-slate-500">
+              <div className="mt-4 text-xs text-fg-muted">
                 {t('analytics.updatedAt', { date: new Date(metric.lastUpdated).toLocaleDateString() })}
               </div>
             </div>

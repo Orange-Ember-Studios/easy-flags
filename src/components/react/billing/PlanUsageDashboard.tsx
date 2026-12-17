@@ -160,7 +160,7 @@ export default function PlanUsageDashboard({
   if (loading) {
     return (
       <div className="flex justify-center items-center py-20">
-        <div className="text-slate-400 flex items-center gap-2">
+        <div className="text-fg-muted flex items-center gap-2">
           <div className="animate-spin">⏳</div>
           {t("billing.loadingUsage")}
         </div>
@@ -194,11 +194,11 @@ export default function PlanUsageDashboard({
 
   if (!usageData) {
     return (
-      <div className="bg-slate-800 rounded-lg p-12 border border-slate-700 text-center">
-        <p className="text-slate-400 mb-2">
+      <div className="bg-surface-2 rounded-lg p-12 border border-line text-center">
+        <p className="text-fg-muted mb-2">
           {t("billing.noUsageData")}
         </p>
-        <p className="text-slate-500 text-sm">
+        <p className="text-fg-muted text-sm">
           {t("billing.noUsageDataDesc")}
         </p>
         <button
@@ -214,29 +214,29 @@ export default function PlanUsageDashboard({
   return (
     <div className="space-y-8 animate-in fade-in duration-1000">
       {/* Header */}
-      <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-8 md:p-12 shadow-2xl">
+      <div className="bg-surface-1 backdrop-blur-xl border border-line rounded-xl p-8 md:p-12 shadow-2xl">
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-[10px] font-black uppercase tracking-widest mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse"></span>
               {t("billing.planUsage")}
             </div>
-            <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4 tracking-tight leading-tight">
+            <h1 className="text-4xl md:text-5xl font-extrabold text-fg mb-4 tracking-tight leading-tight">
               {t("billing.usageDashboard")}
             </h1>
-            <p className="text-slate-400 text-lg font-medium max-w-2xl leading-relaxed">
+            <p className="text-fg-muted text-lg font-medium max-w-2xl leading-relaxed">
               {t("billing.usageDashboardDesc")}
             </p>
           </div>
 
            <div className="flex flex-col sm:flex-row gap-4 items-center min-w-fit">
              {/* Current Plan Card - Simple version */}
-             <div className="bg-slate-900/50 border border-white/10 rounded-2xl p-4 text-center min-w-[200px]">
+             <div className="bg-surface-1 border border-line rounded-2xl p-4 text-center min-w-[200px]">
                <div className="flex items-center justify-center gap-2">
-                 <p className="text-xl font-extrabold text-white">
+                 <p className="text-xl font-extrabold text-fg">
                    {usageData.plan.name}
                  </p>
-                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider bg-slate-800 px-2 py-0.5 rounded-full border border-white/20">
+                 <span className="text-[10px] font-bold text-fg-muted uppercase tracking-wider bg-surface-2 px-2 py-0.5 rounded-full border border-line">
                    {usageData.subscription.status}
                  </span>
                </div>
@@ -250,7 +250,7 @@ export default function PlanUsageDashboard({
                    const selected = timePeriods.find(tp => tp.value === e.target.value);
                    if (selected) setTimePeriod(selected);
                  }}
-                 className="pl-4 pr-10 py-3 bg-slate-900/50 border border-white/10 rounded-2xl text-white text-sm font-bold focus:outline-none appearance-none cursor-pointer transition-colors hover:border-white/20"
+                 className="pl-4 pr-10 py-3 bg-surface-1 border border-line rounded-2xl text-fg text-sm font-bold focus:outline-none appearance-none cursor-pointer transition-colors hover:border-line"
                >
                  {timePeriods.map((period) => (
                    <option key={period.value} value={period.value}>
@@ -258,7 +258,7 @@ export default function PlanUsageDashboard({
                    </option>
                  ))}
                </select>
-               <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-400">
+               <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-fg-muted">
                  <Icon name="ChevronDown" size={16} />
                </div>
              </div>
@@ -275,29 +275,29 @@ export default function PlanUsageDashboard({
         </div>
 
         {/* Date Range Display */}
-        <div className="mt-8 pt-8 border-t border-white/10 flex flex-wrap gap-4 items-center justify-between">
+        <div className="mt-8 pt-8 border-t border-line flex flex-wrap gap-4 items-center justify-between">
           <div className="flex items-center gap-2">
-            <Icon name="Calendar" size={16} className="text-slate-400" />
-            <span className="text-sm text-slate-400 font-medium">
+            <Icon name="Calendar" size={16} className="text-fg-muted" />
+            <span className="text-sm text-fg-muted font-medium">
               {formatDateRange()}
             </span>
           </div>
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+              <span className="text-xs font-bold text-fg-muted uppercase tracking-wider">
                 {t("billing.safeUsage")}
               </span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-amber-500"></div>
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+              <span className="text-xs font-bold text-fg-muted uppercase tracking-wider">
                 {t("billing.warningUsage")}
               </span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-red-500"></div>
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+              <span className="text-xs font-bold text-fg-muted uppercase tracking-wider">
                 {t("billing.criticalUsage")}
               </span>
             </div>
@@ -347,48 +347,48 @@ export default function PlanUsageDashboard({
       </div>
 
       {/* Detailed Usage Table */}
-      <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl overflow-hidden shadow-2xl">
-        <div className="px-10 py-8 border-b border-white/5 bg-slate-950/20">
-          <h2 className="text-xl font-extrabold text-white tracking-tight">
+      <div className="bg-surface-1 backdrop-blur-xl border border-line rounded-xl overflow-hidden shadow-2xl">
+        <div className="px-10 py-8 border-b border-line bg-surface-2">
+          <h2 className="text-xl font-extrabold text-fg tracking-tight">
             {t("billing.detailedUsage")}
           </h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-slate-950/20">
-                <th className="pl-10 pr-6 py-5 text-left text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-white/5">
+              <tr className="bg-surface-2">
+                <th className="pl-10 pr-6 py-5 text-left text-[10px] font-black text-fg-muted uppercase tracking-widest border-b border-line">
                   {t("billing.metric")}
                 </th>
-                <th className="px-6 py-5 text-left text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-white/5">
+                <th className="px-6 py-5 text-left text-[10px] font-black text-fg-muted uppercase tracking-widest border-b border-line">
                   {t("billing.currentUsage")}
                 </th>
-                <th className="px-6 py-5 text-left text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-white/5">
+                <th className="px-6 py-5 text-left text-[10px] font-black text-fg-muted uppercase tracking-widest border-b border-line">
                   {t("billing.planLimit")}
                 </th>
-                <th className="px-6 py-5 text-left text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-white/5">
+                <th className="px-6 py-5 text-left text-[10px] font-black text-fg-muted uppercase tracking-widest border-b border-line">
                   {t("billing.percentageUsed")}
                 </th>
-                <th className="px-6 py-5 text-left text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-white/5">
+                <th className="px-6 py-5 text-left text-[10px] font-black text-fg-muted uppercase tracking-widest border-b border-line">
                   {t("billing.status")}
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.02]">
+            <tbody className="divide-y divide-line">
               {Object.entries(usageData.usage).map(([key, metric]) => (
                 <tr
                   key={key}
-                  className="group/row hover:bg-white/[0.02] transition-colors"
+                  className="group/row hover:bg-surface-1 transition-colors"
                 >
                   <td className="pl-10 pr-6 py-6 text-sm">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-slate-500 group-hover/row:bg-purple-500/10 group-hover/row:text-purple-400 transition-colors shadow-inner">
+                      <div className="w-8 h-8 rounded-lg bg-surface-2 flex items-center justify-center text-fg-muted group-hover/row:bg-purple-500/10 group-hover/row:text-purple-400 transition-colors shadow-inner">
                         {key === "api_calls" && <Icon name="Zap" size={14} />}
                         {key === "feature_flags" && <Icon name="Flag" size={14} />}
                         {key === "environments" && <Icon name="Globe" size={14} />}
                         {key === "team_members" && <Icon name="Users" size={14} />}
                       </div>
-                      <span className="font-bold text-slate-300 group-hover/row:text-white transition-colors capitalize">
+                      <span className="font-bold text-fg-secondary group-hover/row:text-fg transition-colors capitalize">
                         {t(`billing.${key}`)}
                       </span>
                     </div>
@@ -396,12 +396,12 @@ export default function PlanUsageDashboard({
                   <td className="px-6 py-6 text-sm font-mono font-bold text-blue-400">
                     {metric.current.toLocaleString()}
                   </td>
-                  <td className="px-6 py-6 text-sm font-mono font-bold text-slate-400">
+                  <td className="px-6 py-6 text-sm font-mono font-bold text-fg-muted">
                     {metric.limit === -1 ? "∞" : metric.limit.toLocaleString()}
                   </td>
                   <td className="px-6 py-6 text-sm">
                     <div className="flex items-center gap-2">
-                      <div className="w-full bg-slate-800 rounded-full h-2">
+                      <div className="w-full bg-surface-2 rounded-full h-2">
                         <div
                           className={`h-2 rounded-full transition-all duration-500 ${
                             getUsageColor(metric.percentage) === "emerald"
@@ -444,11 +444,11 @@ export default function PlanUsageDashboard({
 
       {/* Upgrade CTA */}
       <div className="bg-gradient-to-r from-purple-600 to-blue-600 rounded-xl p-8 md:p-12 text-center relative overflow-hidden shadow-2xl">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-32 translate-x-32"></div>
-        <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/5 rounded-full translate-y-24 -translate-x-24"></div>
+        <div className="absolute top-0 right-0 w-64 h-64 bg-surface-2 rounded-full -translate-y-32 translate-x-32"></div>
+        <div className="absolute bottom-0 left-0 w-48 h-48 bg-surface-2 rounded-full translate-y-24 -translate-x-24"></div>
 
         <div className="relative z-10">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-fg mb-4">
             {t("billing.needMoreCapacity")}
           </h2>
           <p className="text-purple-100 text-lg mb-8 max-w-2xl mx-auto">
@@ -507,16 +507,16 @@ function UsageMetricCard({ title, current, limit, percentage, period, color, ico
   };
 
   return (
-    <div className={`bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-8 hover:bg-white/[0.06] hover:border-white/20 transition-all duration-500 group shadow-lg`}>
+    <div className={`bg-surface-1 backdrop-blur-xl border border-line rounded-xl p-8 hover:bg-surface-2 hover:border-line transition-all duration-500 group shadow-lg`}>
       <div className="flex items-start justify-between mb-8">
         <div>
-          <h3 className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] mb-3">
+          <h3 className="text-[10px] font-black text-fg-muted uppercase tracking-[0.2em] mb-3">
             {title}
           </h3>
-          <p className="text-3xl font-black text-white tracking-tighter group-hover:text-cyan-400 transition-colors">
+          <p className="text-3xl font-black text-fg tracking-tighter group-hover:text-cyan-400 transition-colors">
             {current.toLocaleString()}
           </p>
-          <p className="text-sm text-slate-400 mt-1">
+          <p className="text-sm text-fg-muted mt-1">
             {t("billing.ofLimit", { limit: limit === -1 ? "∞" : limit.toLocaleString() })}
           </p>
         </div>
@@ -530,14 +530,14 @@ function UsageMetricCard({ title, current, limit, percentage, period, color, ico
       {/* Progress Bar */}
       <div className="mb-6">
         <div className="flex justify-between items-center mb-2">
-          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+          <span className="text-xs font-bold text-fg-muted uppercase tracking-wider">
             {t("billing.usageProgress")}
           </span>
           <span className={`font-bold text-xs ${colorMap[color].text}`}>
             {percentage.toFixed(1)}%
           </span>
         </div>
-        <div className="w-full bg-slate-800 rounded-full h-3">
+        <div className="w-full bg-surface-2 rounded-full h-3">
           <div
             className={`h-3 rounded-full transition-all duration-1000 ${colorMap[color].bg} ${colorMap[color].text}`}
             style={{ width: `${percentage}%` }}
@@ -547,8 +547,8 @@ function UsageMetricCard({ title, current, limit, percentage, period, color, ico
 
       {/* Status Indicator */}
       <div className="flex items-center gap-2">
-        <div className="w-1.5 h-1.5 rounded-full bg-slate-800"></div>
-        <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">
+        <div className="w-1.5 h-1.5 rounded-full bg-surface-2"></div>
+        <p className="text-xs font-bold text-fg-muted uppercase tracking-widest">
           {percentage >= 90 
             ? t("billing.criticalUsage")
             : percentage >= 80
@@ -559,7 +559,7 @@ function UsageMetricCard({ title, current, limit, percentage, period, color, ico
 
       {/* Period Info */}
       {period && (
-        <div className="mt-4 text-xs text-slate-500">
+        <div className="mt-4 text-xs text-fg-muted">
           {t("billing.periodInfo", { period })}
         </div>
       )}

@@ -117,7 +117,7 @@ export default function PerformanceMetricsView({
   if (loading) {
     return (
       <div className="flex justify-center items-center py-20">
-        <div className="text-slate-400 flex items-center gap-2">
+        <div className="text-fg-muted flex items-center gap-2">
           <div className="animate-spin">⏳</div>
           {t('analytics.loadingPerformance')}
         </div>
@@ -129,36 +129,36 @@ export default function PerformanceMetricsView({
     <div className="space-y-6">
       {/* Summary Stats */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="bg-slate-800 rounded-lg p-4 border border-slate-700">
+        <div className="bg-surface-2 rounded-lg p-4 border border-line">
           <div className="flex items-center justify-between mb-2">
-            <p className="text-slate-400 text-sm">{t('analytics.avgResponseTime')}</p>
+            <p className="text-fg-muted text-sm">{t('analytics.avgResponseTime')}</p>
             <Icon name="Activity" size={16} className="text-blue-400" />
           </div>
-          <p className="text-2xl font-bold text-white">
+          <p className="text-2xl font-bold text-fg">
             {aggregateMetrics.avgResponseTime.toFixed(2)}ms
           </p>
         </div>
-        <div className="bg-slate-800 rounded-lg p-4 border border-slate-700">
+        <div className="bg-surface-2 rounded-lg p-4 border border-line">
           <div className="flex items-center justify-between mb-2">
-            <p className="text-slate-400 text-sm">{t('analytics.totalRequests')}</p>
+            <p className="text-fg-muted text-sm">{t('analytics.totalRequests')}</p>
             <Icon name="Rocket" size={16} className="text-green-400" />
           </div>
-          <p className="text-2xl font-bold text-white">
+          <p className="text-2xl font-bold text-fg">
             {aggregateMetrics.totalRequests.toLocaleString()}
           </p>
         </div>
-        <div className="bg-slate-800 rounded-lg p-4 border border-slate-700">
+        <div className="bg-surface-2 rounded-lg p-4 border border-line">
           <div className="flex items-center justify-between mb-2">
-            <p className="text-slate-400 text-sm">{t('analytics.avgErrorRate')}</p>
+            <p className="text-fg-muted text-sm">{t('analytics.avgErrorRate')}</p>
             <Icon name="AlertCircle" size={16} className="text-red-400" />
           </div>
-          <p className="text-2xl font-bold text-white">
+          <p className="text-2xl font-bold text-fg">
             {aggregateMetrics.avgErrorRate.toFixed(2)}%
           </p>
         </div>
-        <div className="bg-slate-800 rounded-lg p-4 border border-slate-700">
-          <p className="text-slate-400 text-sm mb-2">{t('analytics.environments')}</p>
-          <p className="text-2xl font-bold text-white">{envMetrics.length}</p>
+        <div className="bg-surface-2 rounded-lg p-4 border border-line">
+          <p className="text-fg-muted text-sm mb-2">{t('analytics.environments')}</p>
+          <p className="text-2xl font-bold text-fg">{envMetrics.length}</p>
         </div>
       </div>
 
@@ -177,7 +177,7 @@ export default function PerformanceMetricsView({
           className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
             viewType === "overview"
               ? "bg-blue-600 text-white"
-              : "bg-slate-700 text-slate-300 hover:bg-slate-600"
+              : "bg-surface-2 text-fg-secondary hover:bg-surface-2"
           }`}
         >
           {t('analytics.envOverview')}
@@ -187,7 +187,7 @@ export default function PerformanceMetricsView({
           className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
             viewType === "timeseries"
               ? "bg-blue-600 text-white"
-              : "bg-slate-700 text-slate-300 hover:bg-slate-600"
+              : "bg-surface-2 text-fg-secondary hover:bg-surface-2"
           }`}
         >
           {t('analytics.timeSeries')}
@@ -198,9 +198,9 @@ export default function PerformanceMetricsView({
       {viewType === "overview" ? (
         <>
           {envMetrics.length === 0 ? (
-            <div className="bg-slate-800 rounded-lg p-12 border border-slate-700 text-center">
-              <p className="text-slate-400 mb-2">{t('analytics.noPerformanceData')}</p>
-              <p className="text-slate-500 text-sm">
+            <div className="bg-surface-2 rounded-lg p-12 border border-line text-center">
+              <p className="text-fg-muted mb-2">{t('analytics.noPerformanceData')}</p>
+              <p className="text-fg-muted text-sm">
                 {t('analytics.performanceMetricsDesc')}
               </p>
             </div>
@@ -209,10 +209,10 @@ export default function PerformanceMetricsView({
               {envMetrics.map((env) => (
                 <div
                   key={env.environmentId}
-                  className="bg-slate-800 rounded-lg border border-slate-700 p-4"
+                  className="bg-surface-2 rounded-lg border border-line p-4"
                 >
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-lg font-semibold text-white">
+                    <h3 className="text-lg font-semibold text-fg">
                       {env.environmentName}
                     </h3>
                     <span
@@ -229,33 +229,33 @@ export default function PerformanceMetricsView({
                   </div>
 
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div className="bg-slate-700/50 rounded p-3">
-                      <p className="text-xs text-slate-400 mb-1">{t('analytics.avgResponse')}</p>
-                      <p className="text-lg font-bold text-white">
+                    <div className="bg-surface-2 rounded p-3">
+                      <p className="text-xs text-fg-muted mb-1">{t('analytics.avgResponse')}</p>
+                      <p className="text-lg font-bold text-fg">
                         {env.avgResponseTime.toFixed(2)}ms
                       </p>
                     </div>
-                    <div className="bg-slate-700/50 rounded p-3">
-                      <p className="text-xs text-slate-400 mb-1">{t('analytics.maxResponse')}</p>
-                      <p className="text-lg font-bold text-white">
+                    <div className="bg-surface-2 rounded p-3">
+                      <p className="text-xs text-fg-muted mb-1">{t('analytics.maxResponse')}</p>
+                      <p className="text-lg font-bold text-fg">
                         {env.maxResponseTime.toFixed(2)}ms
                       </p>
                     </div>
-                    <div className="bg-slate-700/50 rounded p-3">
-                      <p className="text-xs text-slate-400 mb-1">{t('analytics.minResponse')}</p>
-                      <p className="text-lg font-bold text-white">
+                    <div className="bg-surface-2 rounded p-3">
+                      <p className="text-xs text-fg-muted mb-1">{t('analytics.minResponse')}</p>
+                      <p className="text-lg font-bold text-fg">
                         {env.minResponseTime.toFixed(2)}ms
                       </p>
                     </div>
-                    <div className="bg-slate-700/50 rounded p-3">
-                      <p className="text-xs text-slate-400 mb-1">{t('analytics.totalRequests')}</p>
-                      <p className="text-lg font-bold text-white">
+                    <div className="bg-surface-2 rounded p-3">
+                      <p className="text-xs text-fg-muted mb-1">{t('analytics.totalRequests')}</p>
+                      <p className="text-lg font-bold text-fg">
                         {env.requestCount.toLocaleString()}
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-3 text-xs text-slate-500">
+                  <div className="mt-3 text-xs text-fg-muted">
                     {t('analytics.lastUpdated', { date: new Date(env.lastUpdated).toLocaleString() })}
                   </div>
                 </div>
@@ -267,39 +267,39 @@ export default function PerformanceMetricsView({
         <>
           {/* Time Series Data */}
           {timeSeriesData.length === 0 ? (
-            <div className="bg-slate-800 rounded-lg p-12 border border-slate-700 text-center">
-              <p className="text-slate-400 mb-2">{t('analytics.noTimeSeries')}</p>
-              <p className="text-slate-500 text-sm">
+            <div className="bg-surface-2 rounded-lg p-12 border border-line text-center">
+              <p className="text-fg-muted mb-2">{t('analytics.noTimeSeries')}</p>
+              <p className="text-fg-muted text-sm">
                 {t('analytics.tryLongerRange')}
               </p>
             </div>
           ) : (
-            <div className="bg-slate-800 rounded-lg border border-slate-700 overflow-x-auto">
+            <div className="bg-surface-2 rounded-lg border border-line overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="bg-slate-800 border-b border-slate-700">
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-300">
+                  <tr className="bg-surface-2 border-b border-line">
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-fg-secondary">
                       {t('analytics.timestamp')}
                     </th>
-                    <th className="px-4 py-3 text-right text-xs font-semibold text-slate-300">
+                    <th className="px-4 py-3 text-right text-xs font-semibold text-fg-secondary">
                       {t('analytics.avgResponse')}
                     </th>
-                    <th className="px-4 py-3 text-right text-xs font-semibold text-slate-300">
+                    <th className="px-4 py-3 text-right text-xs font-semibold text-fg-secondary">
                       P50
                     </th>
-                    <th className="px-4 py-3 text-right text-xs font-semibold text-slate-300">
+                    <th className="px-4 py-3 text-right text-xs font-semibold text-fg-secondary">
                       P95
                     </th>
-                    <th className="px-4 py-3 text-right text-xs font-semibold text-slate-300">
+                    <th className="px-4 py-3 text-right text-xs font-semibold text-fg-secondary">
                       P99
                     </th>
-                    <th className="px-4 py-3 text-right text-xs font-semibold text-slate-300">
+                    <th className="px-4 py-3 text-right text-xs font-semibold text-fg-secondary">
                       {t('analytics.rps')}
                     </th>
-                    <th className="px-4 py-3 text-right text-xs font-semibold text-slate-300">
+                    <th className="px-4 py-3 text-right text-xs font-semibold text-fg-secondary">
                       {t('analytics.errorRate')}
                     </th>
-                    <th className="px-4 py-3 text-right text-xs font-semibold text-slate-300">
+                    <th className="px-4 py-3 text-right text-xs font-semibold text-fg-secondary">
                       {t('analytics.cacheHits')}
                     </th>
                   </tr>
@@ -308,23 +308,23 @@ export default function PerformanceMetricsView({
                   {timeSeriesData.map((data, idx) => (
                     <tr
                       key={idx}
-                      className={`border-b border-slate-700 ${
-                        idx % 2 === 0 ? "bg-slate-800/50" : "bg-slate-800/70"
-                      } hover:bg-slate-800 transition-colors`}
+                      className={`border-b border-line ${
+                        idx % 2 === 0 ? "bg-surface-2" : "bg-surface-2"
+                      } hover:bg-surface-2 transition-colors`}
                     >
-                      <td className="px-4 py-3 text-sm text-slate-300 whitespace-nowrap">
+                      <td className="px-4 py-3 text-sm text-fg-secondary whitespace-nowrap">
                         {new Date(data.timestamp).toLocaleString()}
                       </td>
                       <td className="px-4 py-3 text-right text-blue-400 font-semibold">
                         {data.averageResponseTime.toFixed(2)}ms
                       </td>
-                      <td className="px-4 py-3 text-right text-slate-300">
+                      <td className="px-4 py-3 text-right text-fg-secondary">
                         {data.p50ResponseTime.toFixed(2)}ms
                       </td>
-                      <td className="px-4 py-3 text-right text-slate-300">
+                      <td className="px-4 py-3 text-right text-fg-secondary">
                         {data.p95ResponseTime.toFixed(2)}ms
                       </td>
-                      <td className="px-4 py-3 text-right text-slate-300">
+                      <td className="px-4 py-3 text-right text-fg-secondary">
                         {data.p99ResponseTime.toFixed(2)}ms
                       </td>
                       <td className="px-4 py-3 text-right text-green-400">
@@ -339,7 +339,7 @@ export default function PerformanceMetricsView({
                           <span className="text-green-400">0%</span>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-right text-slate-300">
+                      <td className="px-4 py-3 text-right text-fg-secondary">
                         {(data.cacheHitRate * 100).toFixed(1)}%
                       </td>
                     </tr>

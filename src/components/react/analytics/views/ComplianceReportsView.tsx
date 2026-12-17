@@ -39,7 +39,7 @@ const ReportTypeColor: Record<string, string> = {
   GDPR: "bg-purple-500/20 text-purple-300 border-purple-500/30",
   HIPAA: "bg-red-500/20 text-red-300 border-red-500/30",
   "PCI-DSS": "bg-yellow-500/20 text-yellow-300 border-yellow-500/30",
-  GENERAL: "bg-slate-500/20 text-slate-300 border-slate-500/30",
+  GENERAL: "bg-slate-500/20 text-fg-secondary border-line",
 };
 
 export default function ComplianceReportsView({
@@ -131,7 +131,7 @@ export default function ComplianceReportsView({
   if (loading) {
     return (
       <div className="flex justify-center items-center py-20">
-        <div className="text-slate-400 flex items-center gap-2">
+        <div className="text-fg-muted flex items-center gap-2">
           <div className="animate-spin">⏳</div>
           {t('analytics.loadingReports')}
         </div>
@@ -142,13 +142,13 @@ export default function ComplianceReportsView({
   return (
     <div className="space-y-6">
       {/* Generate Report Section */}
-      <div className="bg-slate-800 rounded-lg border border-slate-700 p-6">
-        <h3 className="text-lg font-semibold text-white mb-4">
+      <div className="bg-surface-2 rounded-lg border border-line p-6">
+        <h3 className="text-lg font-semibold text-fg mb-4">
           {t('analytics.generateReport')}
         </h3>
         <div className="flex gap-4 items-end flex-wrap">
           <div>
-            <label className="block text-sm text-slate-400 mb-2">{t('analytics.reportType')}</label>
+            <label className="block text-sm text-fg-muted mb-2">{t('analytics.reportType')}</label>
             <select
               value={selectedReportType}
               onChange={(e) =>
@@ -161,7 +161,7 @@ export default function ComplianceReportsView({
                     | "GENERAL"
                 )
               }
-              className="bg-slate-700 text-white rounded px-3 py-2 border border-slate-600 focus:outline-none focus:border-blue-500"
+              className="bg-surface-2 text-fg rounded px-3 py-2 border border-line focus:outline-none focus:border-blue-500"
             >
               <option value="GENERAL">{t('analytics.generalAudit')}</option>
               <option value="SOC2">{t('analytics.soc2Compliance')}</option>
@@ -191,18 +191,18 @@ export default function ComplianceReportsView({
 
       {/* Reports List */}
       {reports.length === 0 ? (
-        <div className="bg-slate-800 rounded-lg p-12 border border-slate-700 text-center">
-          <p className="text-slate-400 mb-2">{t('analytics.noComplianceReports')}</p>
-          <p className="text-slate-500 text-sm">
+        <div className="bg-surface-2 rounded-lg p-12 border border-line text-center">
+          <p className="text-fg-muted mb-2">{t('analytics.noComplianceReports')}</p>
+          <p className="text-fg-muted text-sm">
             {t('analytics.generateFirstReport')}
           </p>
         </div>
       ) : (
         <div className="space-y-4">
           {reports.map((report) => (
-            <div key={report.id} className="bg-slate-800 rounded-lg border border-slate-700">
+            <div key={report.id} className="bg-surface-2 rounded-lg border border-line">
               <div
-                className="p-4 cursor-pointer hover:bg-slate-700/30 transition-colors"
+                className="p-4 cursor-pointer hover:bg-surface-2 transition-colors"
                 onClick={() =>
                   setExpandedReportId(
                     expandedReportId === report.id ? null : report.id
@@ -211,12 +211,12 @@ export default function ComplianceReportsView({
               >
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-3">
-                    <Icon name="RefreshCw" size={20} className="text-slate-400" />
+                    <Icon name="RefreshCw" size={20} className="text-fg-muted" />
                     <div>
-                      <h4 className="text-white font-semibold">
+                      <h4 className="text-fg font-semibold">
                         {t('analytics.reportTitle', { type: report.reportType })}
                       </h4>
-                      <p className="text-slate-400 text-sm">
+                      <p className="text-fg-muted text-sm">
                         {new Date(report.periodStart).toLocaleDateString()} -{" "}
                         {new Date(report.periodEnd).toLocaleDateString()}
                       </p>
@@ -236,7 +236,7 @@ export default function ComplianceReportsView({
                         report.status === "completed"
                           ? "bg-green-500/20 text-green-300"
                           : report.status === "archived"
-                          ? "bg-slate-500/20 text-slate-300"
+                          ? "bg-slate-500/20 text-fg-secondary"
                           : "bg-yellow-500/20 text-yellow-300"
                       }`}
                     >
@@ -247,26 +247,26 @@ export default function ComplianceReportsView({
 
                 {/* Summary Stats */}
                 <div className="grid grid-cols-4 gap-2 text-sm">
-                  <div className="bg-slate-700/50 rounded p-2">
-                    <p className="text-slate-400 text-xs">{t('analytics.totalActions')}</p>
-                    <p className="text-white font-semibold">
+                  <div className="bg-surface-2 rounded p-2">
+                    <p className="text-fg-muted text-xs">{t('analytics.totalActions')}</p>
+                    <p className="text-fg font-semibold">
                       {report.totalActions.toLocaleString()}
                     </p>
                   </div>
-                  <div className="bg-slate-700/50 rounded p-2">
-                    <p className="text-slate-400 text-xs">{t('analytics.critical')}</p>
+                  <div className="bg-surface-2 rounded p-2">
+                    <p className="text-fg-muted text-xs">{t('analytics.critical')}</p>
                     <p className="text-red-400 font-semibold">
                       {report.criticalActions}
                     </p>
                   </div>
-                  <div className="bg-slate-700/50 rounded p-2">
-                    <p className="text-slate-400 text-xs">{t('analytics.failedLabel')}</p>
+                  <div className="bg-surface-2 rounded p-2">
+                    <p className="text-fg-muted text-xs">{t('analytics.failedLabel')}</p>
                     <p className="text-yellow-400 font-semibold">
                       {report.failedActions}
                     </p>
                   </div>
-                  <div className="bg-slate-700/50 rounded p-2">
-                    <p className="text-slate-400 text-xs">{t('analytics.uniqueUsers')}</p>
+                  <div className="bg-surface-2 rounded p-2">
+                    <p className="text-fg-muted text-xs">{t('analytics.uniqueUsers')}</p>
                     <p className="text-blue-400 font-semibold">
                       {report.uniqueUsers}
                     </p>
@@ -276,9 +276,9 @@ export default function ComplianceReportsView({
 
               {/* Expanded Details */}
               {expandedReportId === report.id && (
-                <div className="bg-slate-900 border-t border-slate-700 p-4 space-y-4">
+                <div className="bg-surface-1 border-t border-line p-4 space-y-4">
                   <div>
-                    <h5 className="text-white font-semibold mb-3">
+                    <h5 className="text-fg font-semibold mb-3">
                       {t('analytics.eventBreakdown')}
                     </h5>
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -314,8 +314,8 @@ export default function ComplianceReportsView({
                           color: "text-green-400",
                         },
                       ].map((item) => (
-                        <div key={item.label} className="bg-slate-800 rounded p-3">
-                          <p className="text-slate-400 text-xs mb-1">
+                        <div key={item.label} className="bg-surface-2 rounded p-3">
+                          <p className="text-fg-muted text-xs mb-1">
                             {item.label}
                           </p>
                           <p className={`text-lg font-bold ${item.color}`}>
@@ -327,11 +327,11 @@ export default function ComplianceReportsView({
                   </div>
 
                   {/* Compliance Summary */}
-                  <div className="bg-slate-800 rounded p-4 border border-slate-700">
-                    <h5 className="text-white font-semibold mb-2">
+                  <div className="bg-surface-2 rounded p-4 border border-line">
+                    <h5 className="text-fg font-semibold mb-2">
                       {t('analytics.complianceSummary', { type: report.reportType })}
                     </h5>
-                    <ul className="space-y-1 text-sm text-slate-300">
+                    <ul className="space-y-1 text-sm text-fg-secondary">
                       {report.reportType === "SOC2" && (
                         <>
                           <li>✓ Access controls and monitoring in place</li>
@@ -378,13 +378,13 @@ export default function ComplianceReportsView({
                       <Icon name="ExternalLink" size={16} />
                       {t('analytics.downloadPdf')}
                     </button>
-                    <button className="flex items-center gap-2 px-4 py-2 bg-slate-700 hover:bg-slate-600 text-slate-300 rounded-lg font-medium text-sm transition-colors">
+                    <button className="flex items-center gap-2 px-4 py-2 bg-surface-2 hover:bg-surface-2 text-fg-secondary rounded-lg font-medium text-sm transition-colors">
                       <Icon name="Activity" size={16} />
                       {t('analytics.exportData')}
                     </button>
                   </div>
 
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-fg-muted">
                     {t('analytics.generatedAt', { date: new Date(report.createdAt).toLocaleString() })}
                   </p>
                 </div>

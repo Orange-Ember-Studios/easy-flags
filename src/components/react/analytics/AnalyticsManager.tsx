@@ -120,25 +120,25 @@ export default function AnalyticsManager({
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+    <div className="min-h-screen bg-bg-base">
       {/* Header */}
-      <div className="bg-slate-800/50 backdrop-blur border-b border-slate-700">
+      <div className="bg-surface-2 backdrop-blur border-b border-line">
         <div className="p-6">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h1 className="text-3xl font-bold text-white mb-2 flex items-center gap-3">
+              <h1 className="text-3xl font-bold text-fg mb-2 flex items-center gap-3">
                 <Icon name="Activity" size={28} />
                 {t('analytics.analyticsManager')}
               </h1>
-              <p className="text-slate-400">
+              <p className="text-fg-muted">
                 {t('analytics.analyticsManagerDesc')}
               </p>
             </div>
             <div className="flex gap-4 items-center">
               {/* Quick date presets */}
               <div className="flex gap-2 items-center">
-                <Icon name="Calendar" size={16} className="text-slate-400" />
-                <span className="text-sm text-slate-300 font-medium">
+                <Icon name="Calendar" size={16} className="text-fg-muted" />
+                <span className="text-sm text-fg-secondary font-medium">
                   {dateRangeDisplay}
                 </span>
               </div>
@@ -155,13 +155,13 @@ export default function AnalyticsManager({
                 </button>
 
                 {showExportMenu && (
-                  <div className="absolute right-0 mt-2 bg-slate-800 border border-slate-700 rounded-lg overflow-hidden z-50 shadow-lg">
+                  <div className="absolute right-0 mt-2 bg-surface-2 border border-line rounded-lg overflow-hidden z-50 shadow-lg">
                     <button
                       onClick={() => {
                         setExportFormat("csv");
                         handleExport();
                       }}
-                      className="block w-full text-left px-4 py-2 text-slate-300 hover:bg-slate-700 transition-colors"
+                      className="block w-full text-left px-4 py-2 text-fg-secondary hover:bg-surface-2 transition-colors"
                     >
                       {t('analytics.exportCSV')}
                     </button>
@@ -170,7 +170,7 @@ export default function AnalyticsManager({
                         setExportFormat("json");
                         handleExport();
                       }}
-                      className="block w-full text-left px-4 py-2 text-slate-300 hover:bg-slate-700 transition-colors border-t border-slate-700"
+                      className="block w-full text-left px-4 py-2 text-fg-secondary hover:bg-surface-2 transition-colors border-t border-line"
                     >
                       {t('analytics.exportJSON')}
                     </button>
@@ -184,7 +184,7 @@ export default function AnalyticsManager({
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors ${
                   showFilters
                     ? "bg-blue-600 text-white"
-                    : "bg-slate-700 text-slate-300 hover:bg-slate-600"
+                    : "bg-surface-2 text-fg-secondary hover:bg-surface-2"
                 }`}
               >
                 <span>🔍</span>
@@ -210,7 +210,7 @@ export default function AnalyticsManager({
                     .toISOString()
                     .split("T")[0]
                     ? "bg-blue-600 text-white"
-                    : "bg-slate-700 text-slate-300 hover:bg-slate-600"
+                    : "bg-surface-2 text-fg-secondary hover:bg-surface-2"
                 }`}
               >
                 {label}
@@ -222,38 +222,38 @@ export default function AnalyticsManager({
 
       {/* Advanced Filters */}
       {showFilters && (
-        <div className="bg-slate-800/30 border-b border-slate-700 p-6">
+        <div className="bg-surface-2 border-b border-line p-6">
           <AdvancedFilters filters={filters} onChange={setFilters} />
         </div>
       )}
 
 {/* Tabs */}
-      <Tabs.Root value={activeTab} onValueChange={(value) => setActiveTab(value as TabType)} className="bg-slate-800/20 border-b border-slate-700 p-6">
+      <Tabs.Root value={activeTab} onValueChange={(value) => setActiveTab(value as TabType)} className="bg-surface-2 border-b border-line p-6">
         <Tabs.List className="flex gap-3 flex-wrap">
           <Tabs.Trigger
             value="flags"
-            className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg bg-slate-700 text-slate-300 hover:bg-slate-600"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg bg-surface-2 text-fg-secondary hover:bg-surface-2"
           >
             <Icon name="Activity" size={18} />
             {t('analytics.flagMetrics')}
           </Tabs.Trigger>
           <Tabs.Trigger
             value="audit"
-            className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg bg-slate-700 text-slate-300 hover:bg-slate-600"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg bg-surface-2 text-fg-secondary hover:bg-surface-2"
           >
             <Icon name="FileText" size={18} />
             {t('analytics.auditLogs')}
           </Tabs.Trigger>
           <Tabs.Trigger
             value="performance"
-            className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg bg-slate-700 text-slate-300 hover:bg-slate-600"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg bg-surface-2 text-fg-secondary hover:bg-surface-2"
           >
             <Icon name="Zap" size={18} />
             {t('analytics.performance')}
           </Tabs.Trigger>
           <Tabs.Trigger
             value="compliance"
-            className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg bg-slate-700 text-slate-300 hover:bg-slate-600"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg bg-surface-2 text-fg-secondary hover:bg-surface-2"
           >
             <Icon name="Check" size={18} />
             {t('analytics.compliance')}
@@ -261,7 +261,7 @@ export default function AnalyticsManager({
           {isAdmin && (
             <Tabs.Trigger
               value="comparison"
-              className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg bg-slate-700 text-slate-300 hover:bg-slate-600"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg bg-surface-2 text-fg-secondary hover:bg-surface-2"
             >
               <Icon name="Layers" size={18} />
               {t('analytics.comparisonTab')}

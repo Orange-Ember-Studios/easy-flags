@@ -138,7 +138,7 @@ export default function MetricsMonitor({ userId, initialLocale }: MetricsMonitor
   return (
     <div className="max-w-7xl mx-auto space-y-10 py-10 animate-in fade-in duration-1000 px-6">
       {/* Header Section */}
-      <div className="relative group overflow-hidden bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-8 md:p-12 transition-all hover:bg-white/[0.04] hover:border-white/10 shadow-2xl">
+      <div className="relative group overflow-hidden bg-surface-1 backdrop-blur-xl border border-line rounded-xl p-8 md:p-12 transition-all hover:bg-surface-2 hover:border-line shadow-2xl">
         <div className="absolute top-0 right-0 w-full h-full bg-linear-to-br from-cyan-500/[0.05] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
 
         <div className="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-10">
@@ -147,7 +147,7 @@ export default function MetricsMonitor({ userId, initialLocale }: MetricsMonitor
               <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 animate-pulse"></span>
               {t('metrics.liveTelemetry')}
             </div>
-            <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-6 tracking-tight leading-tight">
+            <h1 className="text-4xl md:text-6xl font-extrabold text-fg mb-6 tracking-tight leading-tight">
               {t('metrics.title').includes("Dashboard") || t('metrics.title').includes("Tableau") || t('metrics.title').includes("Tablero") ? (
                 <>
                   {t('metrics.title').split(/ Dashboard| Tableau| Tablero/)[0]}{" "}
@@ -157,13 +157,13 @@ export default function MetricsMonitor({ userId, initialLocale }: MetricsMonitor
                 </>
               ) : t('metrics.title')}
             </h1>
-            <p className="text-slate-400 text-lg md:text-xl leading-relaxed font-medium">
+            <p className="text-fg-muted text-lg md:text-xl leading-relaxed font-medium">
               {t('metrics.description')}
             </p>
           </div>
 
           {/* Time Range Selector */}
-          <div className="flex p-1 bg-slate-950/40 border border-white/5 rounded-full shadow-inner lg:shrink-0 overflow-x-auto no-scrollbar">
+          <div className="flex p-1 bg-surface-2 border border-line rounded-full shadow-inner lg:shrink-0 overflow-x-auto no-scrollbar">
             {timeRangeOptions.map((option) => (
               <button
                 key={option.key}
@@ -171,7 +171,7 @@ export default function MetricsMonitor({ userId, initialLocale }: MetricsMonitor
                 className={`px-6 py-2.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all duration-500 ${
                   timeRange === option.key
                     ? "bg-cyan-500 text-white shadow-[0_10px_20px_rgba(6,182,212,0.3)]"
-                    : "text-slate-500 hover:text-white"
+                    : "text-fg-muted hover:text-fg"
                 }`}
               >
                 <span className="md:hidden">{option.short}</span>
@@ -222,15 +222,15 @@ export default function MetricsMonitor({ userId, initialLocale }: MetricsMonitor
           </div>
           <div>
             <p className="text-red-400 font-black text-[10px] uppercase tracking-widest mb-1">{t('metrics.dataFetchFailure')}</p>
-            <p className="text-white font-bold">{error}</p>
+            <p className="text-fg font-bold">{error}</p>
           </div>
         </div>
       )}
 
       {loading && (
-        <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-24 text-center">
+        <div className="bg-surface-1 backdrop-blur-xl border border-line rounded-xl p-24 text-center">
           <div className="w-16 h-16 border-4 border-cyan-500/10 border-t-cyan-500 border-l-cyan-500 rounded-full animate-spin mx-auto mb-8 shadow-inner"></div>
-          <p className="text-slate-500 font-black text-[10px] uppercase tracking-[0.3em]">{t('metrics.fetching')}</p>
+          <p className="text-fg-muted font-black text-[10px] uppercase tracking-[0.3em]">{t('metrics.fetching')}</p>
         </div>
       )}
 
@@ -238,8 +238,8 @@ export default function MetricsMonitor({ userId, initialLocale }: MetricsMonitor
       {!loading && metrics.length > 0 && (
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-500">
           <div className="flex items-center justify-between px-4">
-             <h2 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">{t('metrics.monitoredSpaces')}</h2>
-             <span className="text-xs font-black text-slate-400 uppercase tracking-widest bg-white/5 border border-white/10 px-4 py-1.5 rounded-full">{t('metrics.activeNodes', { count: metrics.length })}</span>
+             <h2 className="text-2xl md:text-3xl font-extrabold text-fg tracking-tight">{t('metrics.monitoredSpaces')}</h2>
+             <span className="text-xs font-black text-fg-muted uppercase tracking-widest bg-surface-2 border border-line px-4 py-1.5 rounded-full">{t('metrics.activeNodes', { count: metrics.length })}</span>
           </div>
           <div className="space-y-6">
             {metrics.map((space) => (
@@ -261,12 +261,12 @@ export default function MetricsMonitor({ userId, initialLocale }: MetricsMonitor
 
       {/* Empty State */}
       {!loading && metrics.length === 0 && !error && (
-        <div className="bg-white/[0.02] backdrop-blur-xl border border-dashed border-white/10 rounded-xl p-24 text-center group">
-          <div className="w-20 h-20 bg-slate-800/50 rounded-full flex items-center justify-center mx-auto mb-8 text-slate-600 group-hover:scale-110 transition-transform duration-500 shadow-inner">
+        <div className="bg-surface-1 backdrop-blur-xl border border-dashed border-line rounded-xl p-24 text-center group">
+          <div className="w-20 h-20 bg-surface-2 rounded-full flex items-center justify-center mx-auto mb-8 text-fg-muted group-hover:scale-110 transition-transform duration-500 shadow-inner">
              <Icon name="Activity" size={32} />
           </div>
-          <h3 className="text-2xl font-extrabold text-white mb-4 tracking-tight">{t('metrics.noData')}</h3>
-          <p className="text-slate-500 max-w-sm mx-auto mb-10 leading-relaxed font-medium">
+          <h3 className="text-2xl font-extrabold text-fg mb-4 tracking-tight">{t('metrics.noData')}</h3>
+          <p className="text-fg-muted max-w-sm mx-auto mb-10 leading-relaxed font-medium">
             {t('metrics.noDataDesc')}
           </p>
           <a href={l("/docs")} className="btn-primary inline-flex items-center gap-3 px-10! py-4!">{t('metrics.learnHowToIntegrate')} <Icon name="ArrowRight" size={16} /></a>
@@ -295,7 +295,7 @@ function SummaryCard({ title, value, icon, trend, color, subtext }: SummaryCardP
   };
 
   return (
-    <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-8 hover:bg-white/[0.05] hover:border-white/10 transition-all duration-500 group relative overflow-hidden shadow-2xl">
+    <div className="bg-surface-1 backdrop-blur-xl border border-line rounded-xl p-8 hover:bg-surface-2 hover:border-line transition-all duration-500 group relative overflow-hidden shadow-2xl">
       <div className="flex items-start justify-between mb-8 relative z-10">
         <div className={`w-14 h-14 rounded-2xl flex items-center justify-center border shadow-inner group-hover:scale-110 transition-transform duration-500 ${colorMap[color]}`}>
            <Icon name={icon as any} size={24} />
@@ -309,9 +309,9 @@ function SummaryCard({ title, value, icon, trend, color, subtext }: SummaryCardP
       </div>
       
       <div className="relative z-10">
-        <h3 className="text-slate-500 text-[9px] font-black mb-2 uppercase tracking-[0.25em]">{title}</h3>
-        <p className="text-4xl font-black text-white tracking-tighter mb-2 group-hover:text-cyan-400 transition-colors">{value}</p>
-        <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">{subtext}</p>
+        <h3 className="text-fg-muted text-[9px] font-black mb-2 uppercase tracking-[0.25em]">{title}</h3>
+        <p className="text-4xl font-black text-fg tracking-tighter mb-2 group-hover:text-cyan-400 transition-colors">{value}</p>
+        <p className="text-xs font-bold text-fg-muted uppercase tracking-widest">{subtext}</p>
       </div>
     </div>
   );
@@ -328,8 +328,8 @@ function SpaceMetricsCard({ space, isSelected, onSelect, initialLocale }: SpaceM
   const t = useTranslate(initialLocale);
   return (
     <div 
-      className={`bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl overflow-hidden transition-all duration-700 group ${
-        isSelected ? "bg-white/[0.05] border-cyan-500/30 shadow-2xl scale-[1.01]" : "hover:bg-white/[0.04] hover:border-white/10"
+      className={`bg-surface-1 backdrop-blur-xl border border-line rounded-xl overflow-hidden transition-all duration-700 group ${
+        isSelected ? "bg-surface-2 border-cyan-500/30 shadow-2xl scale-[1.01]" : "hover:bg-surface-2 hover:border-line"
       }`}
     >
       <div 
@@ -339,11 +339,11 @@ function SpaceMetricsCard({ space, isSelected, onSelect, initialLocale }: SpaceM
         <div>
           <div className="flex items-center gap-4 mb-3">
              <div className={`w-3 h-3 rounded-full animate-pulse shadow-2xl ${space.errorRate > 5 ? "bg-red-500 shadow-red-500/50" : "bg-emerald-500 shadow-emerald-500/50"}`}></div>
-            <h3 className="text-3xl font-extrabold text-white group-hover:text-cyan-400 transition-colors tracking-tight">
+            <h3 className="text-3xl font-extrabold text-fg group-hover:text-cyan-400 transition-colors tracking-tight">
               {space.spaceName}
             </h3>
           </div>
-          <p className="text-slate-400 font-bold text-sm tracking-tight px-1">
+          <p className="text-fg-muted font-bold text-sm tracking-tight px-1">
             {t('metrics.activeFeatureFlags', { count: space.flagCount })}
           </p>
         </div>
@@ -358,8 +358,8 @@ function SpaceMetricsCard({ space, isSelected, onSelect, initialLocale }: SpaceM
             highlight={space.errorRate > 0} 
           />
           
-          <div className={`hidden md:flex items-center justify-center w-12 h-12 rounded-2xl bg-white/5 border border-white/10 text-slate-500 transition-all duration-700 ${
-            isSelected ? "rotate-180 bg-cyan-500/10 border-cyan-500/20 text-cyan-400" : "group-hover:bg-white/10 group-hover:text-white"
+          <div className={`hidden md:flex items-center justify-center w-12 h-12 rounded-2xl bg-surface-2 border border-line text-fg-muted transition-all duration-700 ${
+            isSelected ? "rotate-180 bg-cyan-500/10 border-cyan-500/20 text-cyan-400" : "group-hover:bg-surface-2 group-hover:text-fg"
           }`}>
             <Icon name="ChevronDown" size={24} />
           </div>
@@ -367,25 +367,25 @@ function SpaceMetricsCard({ space, isSelected, onSelect, initialLocale }: SpaceM
       </div>
 
       {/* Expanded Content: Top Flags */}
-      <div className={`transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] border-t border-white/5 bg-slate-950/20 overflow-hidden ${
+      <div className={`transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] border-t border-line bg-surface-2 overflow-hidden ${
         isSelected ? "max-h-[1000px] opacity-100" : "max-h-0 opacity-0"
       }`}>
         <div className="p-10 md:p-14">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-12">
             <div>
-               <h4 className="text-xl font-extrabold text-white tracking-tight mb-2">{t('metrics.topPerformingFlags')}</h4>
-               <p className="text-slate-500 text-xs font-medium">{t('metrics.evaluationDistribution')}</p>
+               <h4 className="text-xl font-extrabold text-fg tracking-tight mb-2">{t('metrics.topPerformingFlags')}</h4>
+               <p className="text-fg-muted text-xs font-medium">{t('metrics.evaluationDistribution')}</p>
             </div>
-            <div className="px-5 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-black text-slate-400 uppercase tracking-widest">{t('metrics.usageDistribution')}</div>
+            <div className="px-5 py-2 rounded-full bg-surface-2 border border-line text-xs font-black text-fg-muted uppercase tracking-widest">{t('metrics.usageDistribution')}</div>
           </div>
 
           {space.topFlags.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {space.topFlags.map((flag) => (
-                <div key={flag.key} className="bg-white/[0.03] border border-white/5 rounded-xl p-8 hover:bg-white/[0.06] hover:border-cyan-500/20 transition-all duration-500 shadow-inner group/flag">
+                <div key={flag.key} className="bg-surface-1 border border-line rounded-xl p-8 hover:bg-surface-2 hover:border-cyan-500/20 transition-all duration-500 shadow-inner group/flag">
                   <div className="flex items-center justify-between mb-8">
                     <p className="text-xs font-mono font-black text-cyan-400 bg-cyan-500/5 px-4 py-2 rounded-xl border border-cyan-500/10 group-hover/flag:shadow-[0_0_20px_rgba(6,182,212,0.1)] transition-all uppercase tracking-tighter">{flag.key}</p>
-                    <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">
+                    <p className="text-[10px] font-black text-fg-muted uppercase tracking-widest">
                        {flag.evaluations.toLocaleString(initialLocale || "en-US")} <span className="text-[9px] opacity-60">REQS</span>
                     </p>
                   </div>
@@ -403,16 +403,16 @@ function SpaceMetricsCard({ space, isSelected, onSelect, initialLocale }: SpaceM
                       value={flag.disabled}
                       total={flag.evaluations}
                       percentage={(flag.disabled / flag.evaluations) * 100} 
-                      color="bg-slate-600" 
+                      color="bg-surface-2" 
                     />
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="py-20 text-center border-2 border-dashed border-white/5 rounded-xl bg-white/[0.01]">
-              <Icon name="Search" size={32} className="text-slate-700 mx-auto mb-6" />
-              <p className="text-slate-600 font-bold tracking-tight">{t('metrics.detailsNotAvailable')}</p>
+            <div className="py-20 text-center border-2 border-dashed border-line rounded-xl bg-surface-1">
+              <Icon name="Search" size={32} className="text-fg-muted mx-auto mb-6" />
+              <p className="text-fg-muted font-bold tracking-tight">{t('metrics.detailsNotAvailable')}</p>
             </div>
           )}
         </div>
@@ -424,8 +424,8 @@ function SpaceMetricsCard({ space, isSelected, onSelect, initialLocale }: SpaceM
 function MetricItem({ label, value, highlight = false, color }: { label: string; value: string; highlight?: boolean; color?: string }) {
   return (
     <div>
-      <p className="text-slate-500 text-[10px] font-black uppercase tracking-[0.2em] mb-2 px-1">{label}</p>
-      <p className={`text-2xl font-black tracking-tighter ${highlight ? "text-red-500" : color === 'purple' ? "text-purple-400" : "text-white"}`}>
+      <p className="text-fg-muted text-[10px] font-black uppercase tracking-[0.2em] mb-2 px-1">{label}</p>
+      <p className={`text-2xl font-black tracking-tighter ${highlight ? "text-red-500" : color === 'purple' ? "text-purple-400" : "text-fg"}`}>
         {value}
       </p>
     </div>
@@ -436,14 +436,14 @@ function ProgressItem({ label, value, total, percentage, color }: { label: strin
   return (
     <div>
       <div className="flex justify-between items-end text-[10px] font-black mb-3 px-1">
-        <span className="text-slate-500 uppercase tracking-widest">{label}</span>
+        <span className="text-fg-muted uppercase tracking-widest">{label}</span>
         <div className="flex items-center gap-2">
-           <span className="text-white font-mono">{value.toLocaleString()}</span>
-           <span className="text-slate-700 opacity-60">/</span>
-           <span className="text-slate-600">{percentage.toFixed(1)}%</span>
+           <span className="text-fg font-mono">{value.toLocaleString()}</span>
+           <span className="text-fg-muted opacity-60">/</span>
+           <span className="text-fg-muted">{percentage.toFixed(1)}%</span>
         </div>
       </div>
-      <div className="w-full bg-slate-950/50 rounded-full h-2 overflow-hidden shadow-inner">
+      <div className="w-full bg-surface-2 rounded-full h-2 overflow-hidden shadow-inner">
         <div
           className={`h-full rounded-full transition-all duration-1000 cubic-bezier(0.34, 1.56, 0.64, 1) ${color} shadow-[0_0_15px_rgba(255,255,255,0.05)]`}
           style={{ width: `${percentage}%` }}

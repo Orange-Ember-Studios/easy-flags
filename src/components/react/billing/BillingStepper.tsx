@@ -12,7 +12,7 @@ export const BillingStepper: React.FC<BillingStepperProps> = ({ currentStep, tot
         <div
           key={i}
           className={`h-1 flex-1 rounded-full transition-all duration-300 ${
-            currentStep >= i + 1 ? "bg-cyan-500" : "bg-white/5"
+            currentStep >= i + 1 ? "bg-cyan-500" : "bg-surface-2"
           }`}
         />
       ))}

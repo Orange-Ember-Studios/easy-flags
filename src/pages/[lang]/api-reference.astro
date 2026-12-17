@@ -9,9 +9,9 @@ const { t } = getTranslator(Astro.request);
 ---
 
 <BaseLayout seoKey="apiReference" includeHeader={true} fullWidth={true}>
-  <div class="min-h-screen bg-[#06080f] overflow-x-hidden">
+  <div class="min-h-screen bg-bg-base overflow-x-hidden">
     <!-- Hero Section -->
-    <div class="relative py-24 px-8 md:px-16 overflow-hidden border-b border-white/5">
+    <div class="relative py-24 px-8 md:px-16 overflow-hidden border-b border-line">
       <div class="absolute top-0 left-0 w-full h-full bg-linear-to-br from-cyan-500/5 via-transparent to-purple-500/5 pointer-events-none"></div>
       <div class="absolute -top-40 -right-40 w-80 h-80 bg-cyan-500/10 blur-[120px] rounded-full"></div>
       <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-600/10 blur-[120px] rounded-full"></div>
@@ -21,7 +21,7 @@ const { t } = getTranslator(Astro.request);
           <span class="w-1 h-1 rounded-full bg-cyan-400 animate-pulse"></span>
           {t('apiReference.developerInterface')}
         </div>
-        <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight leading-[1.1] anim-fade-in">
+        <h1 class="text-5xl md:text-7xl font-bold text-fg mb-6 tracking-tight leading-[1.1] anim-fade-in">
           {t('apiReference.title').split(' ').map((word, i, arr) => (
             <>
               {word.toUpperCase() === 'API' ? <span class="text-gradient">API</span> : word}
@@ -29,7 +29,7 @@ const { t } = getTranslator(Astro.request);
             </>
           ))}
         </h1>
-        <p class="text-slate-400 text-xl leading-relaxed max-w-2xl anim-fade-in delay-100">
+        <p class="text-fg-muted text-xl leading-relaxed max-w-2xl anim-fade-in delay-100">
           {t('apiReference.heroDesc')}
         </p>
       </div>
@@ -47,47 +47,47 @@ const { t } = getTranslator(Astro.request);
             <div class="w-12 h-12 rounded-2xl bg-linear-to-br from-purple-400 to-pink-600 flex items-center justify-center text-white shadow-lg shadow-purple-500/20 text-xl">
               <Icon name="Box" size={24} />
             </div>
-            <h2 class="text-3xl font-bold text-white tracking-tight">{t('apiReference.sdk.title')}</h2>
+            <h2 class="text-3xl font-bold text-fg tracking-tight">{t('apiReference.sdk.title')}</h2>
           </div>
           
           <div class="card p-8 space-y-12">
             <!-- Introduction -->
             <div>
-              <p class="text-slate-400 text-lg leading-relaxed">
+              <p class="text-fg-muted text-lg leading-relaxed">
                 {t('apiReference.sdk.description')}
               </p>
             </div>
 
             <!-- Installation -->
             <div>
-              <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+              <h3 class="text-xl font-bold text-fg mb-4 flex items-center gap-2">
                 <span class="w-1.5 h-6 bg-purple-500 rounded-full"></span>
                 {t('apiReference.sdk.installation')}
               </h3>
-              <p class="text-slate-400 mb-6 text-sm">{t('apiReference.sdk.installDesc')}</p>
+              <p class="text-fg-muted mb-6 text-sm">{t('apiReference.sdk.installDesc')}</p>
               
               <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                 <!-- NPM -->
-                <div class="bg-white/5 border border-white/10 rounded-xl p-4 hover:border-purple-500/50 transition-colors cursor-pointer group" onclick="navigator.clipboard.writeText('npm install @orange-ember/easy-flags-sdk')">
+                <div class="bg-surface-2 border border-line rounded-xl p-4 hover:border-purple-500/50 transition-colors cursor-pointer group" onclick="navigator.clipboard.writeText('npm install @orange-ember/easy-flags-sdk')">
                   <div class="flex items-center justify-between mb-2">
-                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">npm</span>
-                    <Icon name="Copy" size={14} className="text-slate-500 group-hover:text-white" />
+                    <span class="text-[10px] font-bold text-fg-muted uppercase tracking-wider">npm</span>
+                    <Icon name="Copy" size={14} className="text-fg-muted group-hover:text-fg" />
                   </div>
                   <code class="text-xs text-purple-300">npm install @orange-ember/easy-flags-sdk</code>
                 </div>
                 <!-- Yarn -->
-                <div class="bg-white/5 border border-white/10 rounded-xl p-4 hover:border-purple-500/50 transition-colors cursor-pointer group" onclick="navigator.clipboard.writeText('yarn add @orange-ember/easy-flags-sdk')">
+                <div class="bg-surface-2 border border-line rounded-xl p-4 hover:border-purple-500/50 transition-colors cursor-pointer group" onclick="navigator.clipboard.writeText('yarn add @orange-ember/easy-flags-sdk')">
                   <div class="flex items-center justify-between mb-2">
-                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">yarn</span>
-                    <Icon name="Copy" size={14} className="text-slate-500 group-hover:text-white" />
+                    <span class="text-[10px] font-bold text-fg-muted uppercase tracking-wider">yarn</span>
+                    <Icon name="Copy" size={14} className="text-fg-muted group-hover:text-fg" />
                   </div>
                   <code class="text-xs text-purple-300">yarn add @orange-ember/easy-flags-sdk</code>
                 </div>
                 <!-- PNPM -->
-                <div class="bg-white/5 border border-white/10 rounded-xl p-4 hover:border-purple-500/50 transition-colors cursor-pointer group" onclick="navigator.clipboard.writeText('pnpm add @orange-ember/easy-flags-sdk')">
+                <div class="bg-surface-2 border border-line rounded-xl p-4 hover:border-purple-500/50 transition-colors cursor-pointer group" onclick="navigator.clipboard.writeText('pnpm add @orange-ember/easy-flags-sdk')">
                   <div class="flex items-center justify-between mb-2">
-                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">pnpm</span>
-                    <Icon name="Copy" size={14} className="text-slate-500 group-hover:text-white" />
+                    <span class="text-[10px] font-bold text-fg-muted uppercase tracking-wider">pnpm</span>
+                    <Icon name="Copy" size={14} className="text-fg-muted group-hover:text-fg" />
                   </div>
                   <code class="text-xs text-purple-300">pnpm add @orange-ember/easy-flags-sdk</code>
                 </div>
@@ -96,20 +96,20 @@ const { t } = getTranslator(Astro.request);
 
             <!-- Usage Steps -->
             <div class="space-y-10">
-              <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2">
+              <h3 class="text-xl font-bold text-fg mb-2 flex items-center gap-2">
                 <span class="w-1.5 h-6 bg-pink-500 rounded-full"></span>
                 {t('apiReference.sdk.usage')}
               </h3>
-              <p class="text-slate-400 text-sm -mt-2">{t('apiReference.sdk.usageDesc')}</p>
+              <p class="text-fg-muted text-sm -mt-2">{t('apiReference.sdk.usageDesc')}</p>
               
               <!-- Step 1: Init -->
               <div class="space-y-4">
-                <h4 class="text-white font-bold text-sm tracking-wide">{t('apiReference.sdk.initTitle')}</h4>
-                <p class="text-slate-400 text-sm">{t('apiReference.sdk.initDesc')}</p>
-                <div class="relative overflow-hidden rounded-xl bg-[#0d1117] border border-white/10">
-                  <div class="flex items-center justify-between px-4 py-2 border-b border-white/5 bg-white/2">
-                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">JavaScript / TypeScript</span>
-                    <button class="text-slate-500 hover:text-white transition-colors" onclick="navigator.clipboard.writeText(document.getElementById('init-code').innerText)">
+                <h4 class="text-fg font-bold text-sm tracking-wide">{t('apiReference.sdk.initTitle')}</h4>
+                <p class="text-fg-muted text-sm">{t('apiReference.sdk.initDesc')}</p>
+                <div class="relative overflow-hidden rounded-xl bg-surface-2 border border-line">
+                  <div class="flex items-center justify-between px-4 py-2 border-b border-line bg-surface-2">
+                    <span class="text-[10px] font-bold text-fg-muted uppercase tracking-widest">JavaScript / TypeScript</span>
+                    <button class="text-fg-muted hover:text-fg transition-colors" onclick="navigator.clipboard.writeText(document.getElementById('init-code').innerText)">
                       <Icon name="Copy" size={14} />
                     </button>
                   </div>
@@ -125,12 +125,12 @@ const client = new EasyFlagsClient({'{'}
 
               <!-- Step 2: Evaluate -->
               <div class="space-y-4">
-                <h4 class="text-white font-bold text-sm tracking-wide">{t('apiReference.sdk.evalTitle')}</h4>
-                <p class="text-slate-400 text-sm">{t('apiReference.sdk.evalDesc')}</p>
-                <div class="relative overflow-hidden rounded-xl bg-[#0d1117] border border-white/10">
-                  <div class="flex items-center justify-between px-4 py-2 border-b border-white/5 bg-white/2">
-                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">JavaScript</span>
-                    <button class="text-slate-500 hover:text-white transition-colors" onclick="navigator.clipboard.writeText(document.getElementById('eval-code').innerText)">
+                <h4 class="text-fg font-bold text-sm tracking-wide">{t('apiReference.sdk.evalTitle')}</h4>
+                <p class="text-fg-muted text-sm">{t('apiReference.sdk.evalDesc')}</p>
+                <div class="relative overflow-hidden rounded-xl bg-surface-2 border border-line">
+                  <div class="flex items-center justify-between px-4 py-2 border-b border-line bg-surface-2">
+                    <span class="text-[10px] font-bold text-fg-muted uppercase tracking-widest">JavaScript</span>
+                    <button class="text-fg-muted hover:text-fg transition-colors" onclick="navigator.clipboard.writeText(document.getElementById('eval-code').innerText)">
                       <Icon name="Copy" size={14} />
                     </button>
                   </div>
@@ -146,12 +146,12 @@ if (isFeatureEnabled) {'{'}
 
               <!-- Step 3: Advanced -->
               <div class="space-y-4">
-                <h4 class="text-white font-bold text-sm tracking-wide">{t('apiReference.sdk.advancedTitle')}</h4>
-                <p class="text-slate-400 text-sm">{t('apiReference.sdk.advancedDesc')}</p>
-                <div class="relative overflow-hidden rounded-xl bg-[#0d1117] border border-white/10">
-                  <div class="flex items-center justify-between px-4 py-2 border-b border-white/5 bg-white/2">
-                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">TypeScript</span>
-                    <button class="text-slate-500 hover:text-white transition-colors" onclick="navigator.clipboard.writeText(document.getElementById('advanced-code').innerText)">
+                <h4 class="text-fg font-bold text-sm tracking-wide">{t('apiReference.sdk.advancedTitle')}</h4>
+                <p class="text-fg-muted text-sm">{t('apiReference.sdk.advancedDesc')}</p>
+                <div class="relative overflow-hidden rounded-xl bg-surface-2 border border-line">
+                  <div class="flex items-center justify-between px-4 py-2 border-b border-line bg-surface-2">
+                    <span class="text-[10px] font-bold text-fg-muted uppercase tracking-widest">TypeScript</span>
+                    <button class="text-fg-muted hover:text-fg transition-colors" onclick="navigator.clipboard.writeText(document.getElementById('advanced-code').innerText)">
                       <Icon name="Copy" size={14} />
                     </button>
                   </div>
@@ -169,43 +169,43 @@ if (isFeatureEnabled) {'{'}
 
             <!-- Configuration Table -->
             <div>
-              <h3 class="text-xl font-bold text-white mb-6 uppercase tracking-widest text-[10px] text-slate-500">
+              <h3 class="text-xl font-bold text-fg mb-6 uppercase tracking-widest text-[10px] text-fg-muted">
                 {t('apiReference.sdk.configTitle')}
               </h3>
-              <div class="overflow-hidden rounded-xl border border-white/10 bg-white/1">
+              <div class="overflow-hidden rounded-xl border border-line bg-surface-2">
                 <table class="w-full text-left text-sm">
-                  <thead class="bg-white/2 border-b border-white/10">
+                  <thead class="bg-surface-2 border-b border-line">
                     <tr>
-                      <th class="px-6 py-4 font-bold text-white uppercase tracking-wider text-[10px]">Property</th>
-                      <th class="px-6 py-4 font-bold text-white uppercase tracking-wider text-[10px]">Type</th>
-                      <th class="px-6 py-4 font-bold text-white uppercase tracking-wider text-[10px]">Description</th>
+                      <th class="px-6 py-4 font-bold text-fg uppercase tracking-wider text-[10px]">Property</th>
+                      <th class="px-6 py-4 font-bold text-fg uppercase tracking-wider text-[10px]">Type</th>
+                      <th class="px-6 py-4 font-bold text-fg uppercase tracking-wider text-[10px]">Description</th>
                     </tr>
                   </thead>
-                  <tbody class="divide-y divide-white/5">
+                  <tbody class="divide-y divide-line">
                     <tr>
                       <td class="px-6 py-4 font-mono text-cyan-400 text-xs">apiKey</td>
-                      <td class="px-6 py-4 text-slate-500 text-xs">string</td>
-                      <td class="px-6 py-4 text-slate-300">{t('apiReference.sdk.configApiKey')}</td>
+                      <td class="px-6 py-4 text-fg-muted text-xs">string</td>
+                      <td class="px-6 py-4 text-fg-secondary">{t('apiReference.sdk.configApiKey')}</td>
                     </tr>
                     <tr>
                       <td class="px-6 py-4 font-mono text-cyan-400 text-xs">spaceId</td>
-                      <td class="px-6 py-4 text-slate-500 text-xs">string</td>
-                      <td class="px-6 py-4 text-slate-300">{t('apiReference.sdk.configSpaceId')}</td>
+                      <td class="px-6 py-4 text-fg-muted text-xs">string</td>
+                      <td class="px-6 py-4 text-fg-secondary">{t('apiReference.sdk.configSpaceId')}</td>
                     </tr>
                     <tr>
                       <td class="px-6 py-4 font-mono text-cyan-400 text-xs">environmentId</td>
-                      <td class="px-6 py-4 text-slate-500 text-xs">string</td>
-                      <td class="px-6 py-4 text-slate-300">{t('apiReference.sdk.configEnvId')}</td>
+                      <td class="px-6 py-4 text-fg-muted text-xs">string</td>
+                      <td class="px-6 py-4 text-fg-secondary">{t('apiReference.sdk.configEnvId')}</td>
                     </tr>
                     <tr>
                       <td class="px-6 py-4 font-mono text-cyan-400 text-xs">cacheTTL</td>
-                      <td class="px-6 py-4 text-slate-500 text-xs">number</td>
-                      <td class="px-6 py-4 text-slate-300">{t('apiReference.sdk.configCache')}</td>
+                      <td class="px-6 py-4 text-fg-muted text-xs">number</td>
+                      <td class="px-6 py-4 text-fg-secondary">{t('apiReference.sdk.configCache')}</td>
                     </tr>
                     <tr>
                       <td class="px-6 py-4 font-mono text-cyan-400 text-xs">timeout</td>
-                      <td class="px-6 py-4 text-slate-500 text-xs">number</td>
-                      <td class="px-6 py-4 text-slate-300">{t('apiReference.sdk.configTimeout')}</td>
+                      <td class="px-6 py-4 text-fg-muted text-xs">number</td>
+                      <td class="px-6 py-4 text-fg-secondary">{t('apiReference.sdk.configTimeout')}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -217,24 +217,24 @@ if (isFeatureEnabled) {'{'}
         <!-- Endpoints -->
         <section class="space-y-10">
           <div class="flex items-center gap-3 mb-2">
-            <span class="h-px flex-1 bg-white/5"></span>
-            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-[0.3em]">{t('apiReference.availableEndpoints')}</span>
-            <span class="h-px flex-1 bg-white/5"></span>
+            <span class="h-px flex-1 bg-surface-2"></span>
+            <span class="text-[10px] font-bold text-fg-muted uppercase tracking-[0.3em]">{t('apiReference.availableEndpoints')}</span>
+            <span class="h-px flex-1 bg-surface-2"></span>
           </div>
 
           <!-- Login -->
           <div class="card p-0 overflow-hidden group hover:border-blue-500/30 transition-all anim-fade-in delay-200">
-            <div class="flex items-center justify-between px-8 py-5 border-b border-white/5 bg-white/2">
+            <div class="flex items-center justify-between px-8 py-5 border-b border-line bg-surface-2">
               <div class="flex items-center gap-3">
                 <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400 text-[10px] font-black tracking-widest uppercase">POST</span>
-                <code class="text-white font-bold text-sm tracking-tight">/api/auth/login</code>
+                <code class="text-fg font-bold text-sm tracking-tight">/api/auth/login</code>
               </div>
               <span class="opacity-50 group-hover:opacity-100 transition-opacity">
                 <Icon name="Key" size={20} />
               </span>
             </div>
             <div class="p-8">
-              <p class="text-slate-400 mb-0 leading-relaxed text-lg">
+              <p class="text-fg-muted mb-0 leading-relaxed text-lg">
                 {t('apiReference.loginDesc')}
               </p>
             </div>
@@ -242,17 +242,17 @@ if (isFeatureEnabled) {'{'}
 
           <!-- Spaces -->
           <div class="card p-0 overflow-hidden group hover:border-purple-500/30 transition-all anim-fade-in delay-300">
-            <div class="flex items-center justify-between px-8 py-5 border-b border-white/5 bg-white/2">
+            <div class="flex items-center justify-between px-8 py-5 border-b border-line bg-surface-2">
               <div class="flex items-center gap-3">
                 <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-[10px] font-black tracking-widest uppercase">GET</span>
-                <code class="text-white font-bold text-sm tracking-tight">/api/spaces</code>
+                <code class="text-fg font-bold text-sm tracking-tight">/api/spaces</code>
               </div>
               <span class="opacity-50 group-hover:opacity-100 transition-opacity">
                 <Icon name="Box" size={20} />
               </span>
             </div>
             <div class="p-8">
-              <p class="text-slate-400 mb-4 leading-relaxed text-lg">
+              <p class="text-fg-muted mb-4 leading-relaxed text-lg">
                 {t('apiReference.spacesDesc')}
               </p>
               <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-orange-500/10 border border-orange-500/20 text-orange-400 text-[10px] font-bold uppercase tracking-wider">
@@ -264,18 +264,18 @@ if (isFeatureEnabled) {'{'}
 
           <!-- Space Settings -->
           <div class="card p-0 overflow-hidden group hover:border-cyan-500/30 transition-all anim-fade-in delay-300">
-            <div class="flex items-center justify-between px-8 py-5 border-b border-white/5 bg-white/2">
+            <div class="flex items-center justify-between px-8 py-5 border-b border-line bg-surface-2">
               <div class="flex items-center gap-3">
                 <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-[10px] font-black tracking-widest uppercase">GET</span>
                 <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400 text-[10px] font-black tracking-widest uppercase">PUT</span>
-                <code class="text-white font-bold text-sm tracking-tight">/api/spaces/:spaceId/settings</code>
+                <code class="text-fg font-bold text-sm tracking-tight">/api/spaces/:spaceId/settings</code>
               </div>
               <span class="opacity-50 group-hover:opacity-100 transition-opacity">
                 <Icon name="Shield" size={20} />
               </span>
             </div>
             <div class="p-8">
-              <p class="text-slate-400 mb-4 leading-relaxed text-lg">
+              <p class="text-fg-muted mb-4 leading-relaxed text-lg">
                 {t('apiReference.settingsDesc')}
               </p>
               <div class="flex flex-wrap gap-3 mb-6">
@@ -284,30 +284,30 @@ if (isFeatureEnabled) {'{'}
                   {t('apiReference.jwtAuth')}
                 </div>
               </div>
-              <div class="rounded-xl border border-white/10 bg-white/1 overflow-hidden mb-6">
+              <div class="rounded-xl border border-line bg-surface-2 overflow-hidden mb-6">
                 <table class="w-full text-left text-sm">
-                  <thead class="bg-white/2 border-b border-white/10">
+                  <thead class="bg-surface-2 border-b border-line">
                     <tr>
-                      <th class="px-6 py-3 font-bold text-white uppercase tracking-wider text-[10px]">{t('apiReference.settingsParam')}</th>
-                      <th class="px-6 py-3 font-bold text-white uppercase tracking-wider text-[10px]">{t('apiReference.settingsType')}</th>
-                      <th class="px-6 py-3 font-bold text-white uppercase tracking-wider text-[10px]">{t('apiReference.settingsDescription')}</th>
+                      <th class="px-6 py-3 font-bold text-fg uppercase tracking-wider text-[10px]">{t('apiReference.settingsParam')}</th>
+                      <th class="px-6 py-3 font-bold text-fg uppercase tracking-wider text-[10px]">{t('apiReference.settingsType')}</th>
+                      <th class="px-6 py-3 font-bold text-fg uppercase tracking-wider text-[10px]">{t('apiReference.settingsDescription')}</th>
                     </tr>
                   </thead>
-                  <tbody class="divide-y divide-white/5">
+                  <tbody class="divide-y divide-line">
                     <tr>
                       <td class="px-6 py-4 font-mono text-cyan-400 text-xs">{t('apiReference.settingsParamPath')}</td>
-                      <td class="px-6 py-4 text-slate-500 text-xs">path</td>
-                      <td class="px-6 py-4 text-slate-300 text-xs">{t('apiReference.settingsParamPathDesc')}</td>
+                      <td class="px-6 py-4 text-fg-muted text-xs">path</td>
+                      <td class="px-6 py-4 text-fg-secondary text-xs">{t('apiReference.settingsParamPathDesc')}</td>
                     </tr>
                     <tr>
                       <td class="px-6 py-4 font-mono text-cyan-400 text-xs">{t('apiReference.settingsParamField')}</td>
-                      <td class="px-6 py-4 text-slate-500 text-xs">string | string[] | null</td>
-                      <td class="px-6 py-4 text-slate-300 text-xs">{t('apiReference.settingsParamFieldDesc')}</td>
+                      <td class="px-6 py-4 text-fg-muted text-xs">string | string[] | null</td>
+                      <td class="px-6 py-4 text-fg-secondary text-xs">{t('apiReference.settingsParamFieldDesc')}</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <ul class="space-y-2 text-xs text-slate-400">
+              <ul class="space-y-2 text-xs text-fg-muted">
                 <li class="flex items-start gap-2">
                   <span class="text-emerald-500">✓</span>
                   {t('apiReference.settingsAuthRead')}
@@ -334,17 +334,17 @@ if (isFeatureEnabled) {'{'}
 
           <!-- Create Feature -->
           <div class="card p-0 overflow-hidden group hover:border-amber-500/30 transition-all anim-fade-in delay-400">
-            <div class="flex items-center justify-between px-8 py-5 border-b border-white/5 bg-white/2">
+            <div class="flex items-center justify-between px-8 py-5 border-b border-line bg-surface-2">
               <div class="flex items-center gap-3">
                 <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400 text-[10px] font-black tracking-widest uppercase">POST</span>
-                <code class="text-white font-bold text-sm tracking-tight">/api/spaces/:spaceId/features</code>
+                <code class="text-fg font-bold text-sm tracking-tight">/api/spaces/:spaceId/features</code>
               </div>
               <span class="opacity-50 group-hover:opacity-100 transition-opacity">
                 <Icon name="Settings" size={20} />
               </span>
             </div>
             <div class="p-8">
-              <p class="text-slate-400 mb-4 leading-relaxed text-lg">
+              <p class="text-fg-muted mb-4 leading-relaxed text-lg">
                 {t('apiReference.createFeatureDesc')}
               </p>
               <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-orange-500/10 border border-orange-500/20 text-orange-400 text-[10px] font-bold uppercase tracking-wider">
@@ -356,17 +356,17 @@ if (isFeatureEnabled) {'{'}
 
           <!-- Get Environments -->
           <div class="card p-0 overflow-hidden group hover:border-cyan-500/30 transition-all anim-fade-in delay-500">
-            <div class="flex items-center justify-between px-8 py-5 border-b border-white/5 bg-white/2">
+            <div class="flex items-center justify-between px-8 py-5 border-b border-line bg-surface-2">
               <div class="flex items-center gap-3">
                 <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-[10px] font-black tracking-widest uppercase">GET</span>
-                <code class="text-white font-bold text-sm tracking-tight">/api/spaces/:spaceId/environments</code>
+                <code class="text-fg font-bold text-sm tracking-tight">/api/spaces/:spaceId/environments</code>
               </div>
               <span class="opacity-50 group-hover:opacity-100 transition-opacity">
                 <Icon name="Globe" size={20} />
               </span>
             </div>
             <div class="p-8">
-              <p class="text-slate-400 mb-4 leading-relaxed text-lg">
+              <p class="text-fg-muted mb-4 leading-relaxed text-lg">
                 {t('apiReference.getEnvsDesc')}
               </p>
               <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-orange-500/10 border border-orange-500/20 text-orange-400 text-[10px] font-bold uppercase tracking-wider">
@@ -378,17 +378,17 @@ if (isFeatureEnabled) {'{'}
 
           <!-- Evaluate -->
           <div class="card p-0 overflow-hidden group hover:border-pink-500/30 transition-all anim-fade-in delay-600">
-            <div class="flex items-center justify-between px-8 py-5 border-b border-white/5 bg-white/2">
+            <div class="flex items-center justify-between px-8 py-5 border-b border-line bg-surface-2">
               <div class="flex items-center gap-3">
                 <span class="px-2.5 py-1 rounded-md bg-pink-500/10 text-pink-400 text-[10px] font-black tracking-widest uppercase">GET/POST</span>
-                <code class="text-white font-bold text-sm tracking-tight">/api/features/:featureKey/evaluate</code>
+                <code class="text-fg font-bold text-sm tracking-tight">/api/features/:featureKey/evaluate</code>
               </div>
               <span class="opacity-50 group-hover:opacity-100 transition-opacity">
                 <Icon name="Zap" size={20} />
               </span>
             </div>
             <div class="p-8">
-              <p class="text-slate-400 mb-4 leading-relaxed text-lg">
+              <p class="text-fg-muted mb-4 leading-relaxed text-lg">
                 {t('apiReference.evaluateDesc')}
               </p>
               <div class="flex flex-wrap gap-3">
@@ -402,13 +402,13 @@ if (isFeatureEnabled) {'{'}
                 </div>
               </div>
 
-              <div class="mt-8 pt-8 border-t border-white/5">
-                <h4 class="text-white font-bold text-sm mb-2 flex items-center gap-2">
+              <div class="mt-8 pt-8 border-t border-line">
+                <h4 class="text-fg font-bold text-sm mb-2 flex items-center gap-2">
                   <Icon name="Shield" size={16} />
                   {t('apiReference.corsTitle')}
                 </h4>
-                <p class="text-slate-400 text-sm mb-4">{t('apiReference.corsDesc')}</p>
-                <ul class="space-y-2 text-xs text-slate-400">
+                <p class="text-fg-muted text-sm mb-4">{t('apiReference.corsDesc')}</p>
+                <ul class="space-y-2 text-xs text-fg-muted">
                   <li class="flex items-start gap-2">
                     <span class="text-emerald-500">✓</span>
                     {t('apiReference.corsWithList')}

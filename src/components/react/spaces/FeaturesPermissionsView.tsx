@@ -248,7 +248,7 @@ export default function FeaturesPermissionsView({
     return (
       <div className="py-20 flex flex-col items-center justify-center gap-4">
         <div className="w-10 h-10 border-2 border-cyan-500/30 border-t-cyan-500 rounded-full animate-spin"></div>
-        <p className="text-sm font-bold uppercase tracking-[0.2em] text-slate-600">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-fg-muted">
           {t('globalPermissions.loadingPermissions')}
         </p>
       </div>
@@ -258,10 +258,10 @@ export default function FeaturesPermissionsView({
   return (
     <div className="space-y-8 animate-in fade-in duration-700">
       <header>
-        <h1 className="text-4xl font-bold text-white mb-3 tracking-tight">
+        <h1 className="text-4xl font-bold text-fg mb-3 tracking-tight">
           Role <span className="text-gradient">Permissions</span>
         </h1>
-        <p className="text-slate-400 max-w-2xl text-lg leading-relaxed">
+        <p className="text-fg-muted max-w-2xl text-lg leading-relaxed">
           {t('globalPermissions.roleDesc')}
         </p>
       </header>
@@ -284,7 +284,7 @@ export default function FeaturesPermissionsView({
         {/* Roles List - Left Sidebar */}
         <div className="lg:col-span-3">
           <div className="card p-4! space-y-2 sticky top-8">
-            <h2 className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] mb-4 px-3">
+            <h2 className="text-[10px] font-black text-fg-muted uppercase tracking-[0.2em] mb-4 px-3">
               {t('globalPermissions.systemRoles')}
             </h2>
             <div className="space-y-1.5">
@@ -295,7 +295,7 @@ export default function FeaturesPermissionsView({
                   className={`w-full text-left px-4 py-3 rounded-2xl transition-all duration-300 border ${
                     selectedRole === perm.roleId
                       ? "bg-cyan-500/10 border-cyan-500/30 text-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.1)]"
-                      : "bg-transparent border-transparent text-slate-400 hover:bg-white/5 hover:text-slate-200"
+                      : "bg-transparent border-transparent text-fg-muted hover:bg-surface-2 hover:text-fg"
                   }`}
                 >
                   <div className="font-bold text-sm">{perm.roleName}</div>
@@ -316,15 +316,15 @@ export default function FeaturesPermissionsView({
               <div className="card">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                   <div>
-                    <h2 className="text-2xl font-bold text-white tracking-tight mb-2">
+                    <h2 className="text-2xl font-bold text-fg tracking-tight mb-2">
                       {selectedRoleData.roleName}
                     </h2>
-                    <p className="text-slate-400 text-sm leading-relaxed max-w-xl">
+                    <p className="text-fg-muted text-sm leading-relaxed max-w-xl">
                       {selectedRoleData.roleDescription}
                     </p>
                   </div>
-                  <div className="px-4 py-2 bg-white/1! border border-white/5 rounded-2xl min-w-fit">
-                    <p className="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-1">
+                  <div className="px-4 py-2 bg-surface-2! border border-line rounded-2xl min-w-fit">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-fg-muted mb-1">
                       {t('globalPermissions.statusLabel')}
                     </p>
                     <p className="text-sm font-bold text-cyan-400">
@@ -336,7 +336,7 @@ export default function FeaturesPermissionsView({
 
               {/* Features Grid */}
               <div className="card">
-                <h3 className="text-lg font-bold text-white tracking-tight mb-6 flex items-center gap-2">
+                <h3 className="text-lg font-bold text-fg tracking-tight mb-6 flex items-center gap-2">
                   <Icon name="Plus" size={18} className="text-cyan-400" /> {t('globalPermissions.availableFeatures')}
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -346,7 +346,7 @@ export default function FeaturesPermissionsView({
                       className={`group flex items-start gap-4 p-4 rounded-2xl border transition-all cursor-pointer ${
                         selectedFeatures.has(feature)
                           ? "bg-cyan-500/5 border-cyan-500/20 shadow-[0_4px_20px_rgba(6,182,212,0.05)]"
-                          : "bg-white/1! border-white/5 hover:bg-white/4 hover:border-white/10"
+                          : "bg-surface-2! border-line hover:bg-surface-2 hover:border-line"
                       }`}
                     >
                       <div className="relative flex items-center mt-1">
@@ -354,12 +354,12 @@ export default function FeaturesPermissionsView({
                           type="checkbox"
                           checked={selectedFeatures.has(feature)}
                           onChange={() => handleFeatureToggle(feature)}
-                          className="peer w-5 h-5 appearance-none rounded-lg border border-white/10 bg-slate-900 checked:bg-cyan-500 checked:border-cyan-500 transition-all cursor-pointer"
+                          className="peer w-5 h-5 appearance-none rounded-lg border border-line bg-surface-1 checked:bg-cyan-500 checked:border-cyan-500 transition-all cursor-pointer"
                         />
                         <Icon 
                           name="Check" 
                           size={12} 
-                          className="absolute text-white opacity-0 peer-checked:opacity-100 pointer-events-none left-1 top-1 transition-opacity" 
+                          className="absolute text-fg opacity-0 peer-checked:opacity-100 pointer-events-none left-1 top-1 transition-opacity" 
                           strokeWidth={4} 
                         />
                       </div>
@@ -368,9 +368,9 @@ export default function FeaturesPermissionsView({
                           <Icon 
                             name={featureIcons[feature] || "Target"} 
                             size={20} 
-                            className="group-hover:scale-110 transition-transform text-white" 
+                            className="group-hover:scale-110 transition-transform text-fg" 
                           />
-                          <span className="font-bold text-white text-sm tracking-tight">
+                          <span className="font-bold text-fg text-sm tracking-tight">
                             {feature
                               .replace(/_/g, " ")
                               .split(" ")
@@ -380,7 +380,7 @@ export default function FeaturesPermissionsView({
                               .join(" ")}
                           </span>
                         </div>
-                        <p className="text-[11px] font-medium text-slate-500 leading-relaxed">
+                        <p className="text-[11px] font-medium text-fg-muted leading-relaxed">
                           {featureDescriptions[feature] ||
                             t('globalPermissions.defaultFeatureDesc')}
                         </p>
@@ -399,7 +399,7 @@ export default function FeaturesPermissionsView({
                 >
                   {isSaving ? (
                     <span className="flex items-center gap-2">
-                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                      <div className="w-4 h-4 border-2 border-line border-t-white rounded-full animate-spin"></div>
                       {t('globalPermissions.savingChanges')}
                     </span>
                   ) : (
@@ -432,7 +432,7 @@ export default function FeaturesPermissionsView({
             </div>
           ) : (
             <div className="card text-center py-20">
-              <p className="text-slate-500">
+              <p className="text-fg-muted">
                 {t('globalPermissions.selectRolePrompt')}
               </p>
             </div>
