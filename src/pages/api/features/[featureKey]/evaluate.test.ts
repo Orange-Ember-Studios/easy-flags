@@ -5,10 +5,17 @@ const mocks = vi.hoisted(() => ({
   checkApiRateLimit: vi.fn(),
   trackEvaluation: vi.fn(),
   getUserFromContext: vi.fn(),
+  findSpaceById: vi.fn(),
 }));
 
 vi.mock("@/utils/auth", () => ({
   getUserFromContext: mocks.getUserFromContext,
+}));
+
+vi.mock("@infrastructure/registry", () => ({
+  getRepositoryRegistry: () => ({
+    getSpaceRepository: () => ({ findById: mocks.findSpaceById }),
+  }),
 }));
 
 vi.mock("@/lib/analytics-middleware", () => ({
@@ -42,6 +49,7 @@ function postContext(body: any, origin?: string) {
     params: { featureKey: "feat" },
     url: new URL("http://localhost/api/features/feat/evaluate"),
     request: {
+      method: "POST",
       json: async () => body,
       headers: new Headers(origin ? { Origin: origin } : {}),
     },
@@ -55,6 +63,7 @@ describe("evaluate endpoint", () => {
     mocks.checkApiRateLimit.mockResolvedValue({ allowed: true, current: 1, limit: 1000, remaining: 999 });
     mocks.evaluateFlag.mockResolvedValue({ value: true, evaluationTimeMs: 1, featureId: 5, included: true });
     mocks.trackEvaluation.mockResolvedValue(undefined);
+    mocks.findSpaceById.mockResolvedValue(null);
   });
 
   it("EVAL-01 GET works without a user session when api_key is valid", async () => {
@@ -201,5 +210,59 @@ describe("evaluate endpoint", () => {
     const res = await POST(postContext({ space_id: 1, environment_id: 2, api_key: "sk_ok" }));
     expect(res.status).toBe(200);
     expect(tracked).toBe(true);
+  });
+
+  it("CORS-06 space allowlist blocks a foreign origin without CORS headers", async () => {
+    mocks.findSpaceById.mockResolvedValue({ id: 1, allowed_domains: "app.example.com" });
+    const get = await GET(getContext("http://localhost/api/features/feat/evaluate?space_id=1&environment_id=2&api_key=sk_ok", "https://evil.example.com"));
+    expect(get.status).toBe(200);
+    expect(get.headers.get("Access-Control-Allow-Origin")).toBeNull();
+
+    const post = await POST(postContext({ space_id: 1, environment_id: 2, api_key: "sk_ok" }, "https://evil.example.com"));
+    expect(post.status).toBe(200);
+    expect(post.headers.get("Access-Control-Allow-Origin")).toBeNull();
+
+    const preflight = await OPTIONS(getContext("http://localhost/api/features/feat/evaluate?space_id=1", "https://evil.example.com"));
+    expect(preflight.status).toBe(204);
+    expect(preflight.headers.get("Access-Control-Allow-Origin")).toBeNull();
+    expect(preflight.headers.get("Access-Control-Allow-Methods")).toBeNull();
+  });
+
+  it("CORS-07 space allowlist reflects an allowed origin", async () => {
+    mocks.findSpaceById.mockResolvedValue({ id: 1, allowed_domains: "app.example.com,admin.example.com" });
+    const get = await GET(getContext("http://localhost/api/features/feat/evaluate?space_id=1&environment_id=2&api_key=sk_ok", "https://admin.example.com"));
+    expect(get.status).toBe(200);
+    expect(get.headers.get("Access-Control-Allow-Origin")).toBe("https://admin.example.com");
+
+    const preflight = await OPTIONS(getContext("http://localhost/api/features/feat/evaluate?space_id=1", "https://admin.example.com"));
+    expect(preflight.headers.get("Access-Control-Allow-Origin")).toBe("https://admin.example.com");
+    expect(preflight.headers.get("Access-Control-Allow-Methods")).toBe("GET, POST, OPTIONS");
+  });
+
+  it("CORS-08 space allowlist does not include subdomains", async () => {
+    mocks.findSpaceById.mockResolvedValue({ id: 1, allowed_domains: "example.com" });
+    const res = await GET(getContext("http://localhost/api/features/feat/evaluate?space_id=1&environment_id=2&api_key=sk_ok", "https://sub.example.com"));
+    expect(res.headers.get("Access-Control-Allow-Origin")).toBeNull();
+  });
+
+  it("CORS-09 requests without Origin still succeed when the space has a list", async () => {
+    mocks.findSpaceById.mockResolvedValue({ id: 1, allowed_domains: "app.example.com" });
+    const res = await GET(getContext("http://localhost/api/features/feat/evaluate?space_id=1&environment_id=2&api_key=sk_ok"));
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Access-Control-Allow-Origin")).toBeNull();
+  });
+
+  it("CORS-10 space without a list falls back to the env allowlist", async () => {
+    mocks.findSpaceById.mockResolvedValue({ id: 1, allowed_domains: null });
+    process.env.CORS_ALLOWED_ORIGINS = "https://env.example.com";
+    try {
+      const blocked = await GET(getContext("http://localhost/api/features/feat/evaluate?space_id=1&environment_id=2&api_key=sk_ok", "https://app.example.com"));
+      expect(blocked.headers.get("Access-Control-Allow-Origin")).toBeNull();
+
+      const allowed = await GET(getContext("http://localhost/api/features/feat/evaluate?space_id=1&environment_id=2&api_key=sk_ok", "https://env.example.com"));
+      expect(allowed.headers.get("Access-Control-Allow-Origin")).toBe("https://env.example.com");
+    } finally {
+      delete process.env.CORS_ALLOWED_ORIGINS;
+    }
   });
 });

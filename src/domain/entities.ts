@@ -34,6 +34,7 @@ export interface Space {
   name: string;
   slug: string;
   description?: string;
+  allowed_domains?: string | null;
   owner_id: number;
   created_at: string;
   updated_at: string;
@@ -182,6 +183,7 @@ export interface CreateSpaceDTO {
 export interface UpdateSpaceDTO {
   name?: string;
   description?: string;
+  allowed_domains?: string | null;
 }
 
 export interface CreateEnvironmentDTO {

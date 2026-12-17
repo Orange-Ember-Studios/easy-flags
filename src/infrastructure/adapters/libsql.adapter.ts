@@ -306,6 +306,10 @@ export class LibSqlSpaceRepository implements SpaceRepository {
       updates.push("description = ?");
       args.push(dto.description || null);
     }
+    if (dto.allowed_domains !== undefined) {
+      updates.push("allowed_domains = ?");
+      args.push(dto.allowed_domains);
+    }
 
     updates.push("updated_at = CURRENT_TIMESTAMP");
     args.push(id);

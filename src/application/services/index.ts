@@ -79,6 +79,10 @@ export class SpaceService {
     return this.registry.getSpaceRepository().update(id, dto);
   }
 
+  async updateAllowedDomains(id: number, allowedDomains: string | null): Promise<Space> {
+    return this.registry.getSpaceRepository().update(id, { allowed_domains: allowedDomains });
+  }
+
   async deleteSpace(id: number): Promise<void> {
     return this.registry.getSpaceRepository().delete(id);
   }

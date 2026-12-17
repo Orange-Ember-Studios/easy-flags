@@ -10,7 +10,7 @@ import type { APIRoute } from "astro";
 import { badRequestResponse } from "@/utils/api";
 import { getAnalyticsMiddleware, type EvaluationContext } from "@/lib/analytics-middleware";
 import { FlagEvaluationService, LimitService } from "@application/services";
-import { preflightResponse, withCors } from "@infrastructure/cors";
+import { getAllowedDomains, preflightResponse, withCors } from "@infrastructure/cors";
 
 const analyticsMiddleware = getAnalyticsMiddleware();
 const evaluationService = new FlagEvaluationService();
@@ -329,8 +329,11 @@ const handlePost: APIRoute = async (context) => {
   }
 };
 
-export const OPTIONS: APIRoute = (context) =>
-  preflightResponse(context.request?.headers?.get?.("Origin") ?? null);
+export const OPTIONS: APIRoute = async (context) => {
+  const spaceId = parseIntParam(context.url.searchParams.get("space_id"));
+  const allowedDomains = await getAllowedDomains(spaceId);
+  return preflightResponse(context.request?.headers?.get?.("Origin") ?? null, allowedDomains);
+};
 
 export const GET: APIRoute = withCors(handleGet);
 

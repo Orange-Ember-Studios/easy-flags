@@ -888,6 +888,20 @@ export const es = {
     keepMember: "Mantener Miembro",
     confirmRemoval: "Confirmar Eliminación",
   },
+  domainSettings: {
+    tab: "Dominios Permitidos",
+    title: "Dominios CORS Permitidos",
+    subtitle: "Orígenes de navegador autorizados para llamar la API de evaluación",
+    description: "Restringe qué orígenes de navegador pueden llamar al endpoint de evaluación de este espacio. Si la lista está vacía, aplica la configuración CORS global.",
+    label: "Dominios permitidos",
+    placeholder: "app.example.com\nadmin.example.com",
+    hint: "Un dominio por línea. Solo dominios exactos, los subdominios no están incluidos.",
+    save: "Guardar Dominios",
+    saving: "Guardando...",
+    saved: "Dominios permitidos actualizados",
+    saveError: "Error al guardar los dominios permitidos",
+    readOnly: "Solo los administradores del espacio pueden editar los dominios permitidos.",
+  },
   globalPermissions: {
     roleTitle: "Permisos de Rol",
     roleDesc:

@@ -3,10 +3,11 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import { requireAuth, getLoginUrl } from "@/utils/auth-redirect";
 import { checkResourceExists } from "@/utils/resource-validation";
 import { getUserFromContext } from "@/utils/auth";
-import { isSuperUser } from "@/utils/permissions";
+import { isSpaceAdmin, isSuperUser } from "@/utils/permissions";
 import PermissionsManagementView from "@/components/react/spaces/PermissionsManagementView";
 import { SpaceService } from "@application/services";
 import { getTranslator, getLocale } from "@/infrastructure/i18n/astro";
+import { splitAllowedDomains } from "@/domain/validators/domain.validator";
 
 const { t, lang } = getTranslator(Astro.request);
 const initialLocale = getLocale(Astro.request);
@@ -31,6 +32,9 @@ if (!checkResourceExists(space, Astro, "Space")) {
 // Check if user is super user
 const user = await getUserFromContext(Astro);
 const canManageFeaturePermissions = isSuperUser(user);
+const canManageDomains =
+  !!space && !!user && (isSuperUser(user) || (await isSpaceAdmin(user.id, space.id)));
+const initialDomains = splitAllowedDomains(space?.allowed_domains);
 ---
 
 <BaseLayout title={`${t('spaces.accessControl')} - Easy Flags`} includeHeader={true}>
@@ -39,6 +43,8 @@ const canManageFeaturePermissions = isSuperUser(user);
     spaceId={spaceId}
     spaceName={space?.name}
     canManageFeaturePermissions={canManageFeaturePermissions}
+    canManageDomains={canManageDomains}
+    initialDomains={initialDomains}
     initialLocale={initialLocale}
   />
 </BaseLayout>

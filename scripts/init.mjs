@@ -120,6 +120,7 @@ async function initializeSchema(client) {
       name TEXT NOT NULL,
       slug TEXT NOT NULL,
       description TEXT,
+      allowed_domains TEXT,
       owner_id INTEGER NOT NULL,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
       updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,

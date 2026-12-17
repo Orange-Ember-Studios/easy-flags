@@ -6,9 +6,10 @@ interface SpaceNavigationWithTabsProps {
   spaceId: string | undefined;
   spaceName?: string;
   currentTab?: "overview" | "environments" | "features" | "permissions";
-  permissionSubTab?: "space" | "features";
-  onPermissionSubTabChange?: (tab: "space" | "features") => void;
+  permissionSubTab?: "space" | "features" | "domains";
+  onPermissionSubTabChange?: (tab: "space" | "features" | "domains") => void;
   canManageFeaturePermissions?: boolean;
+  canManageDomains?: boolean;
   children?: React.ReactNode;
   initialLocale?: AvailableLanguages;
 }
@@ -20,6 +21,7 @@ export default function SpaceNavigationWithTabs({
   permissionSubTab = "space",
   onPermissionSubTabChange,
   canManageFeaturePermissions = false,
+  canManageDomains = false,
   children,
   initialLocale,
 }: SpaceNavigationWithTabsProps) {
@@ -82,7 +84,7 @@ export default function SpaceNavigationWithTabs({
         </nav>
       </div>
 
-      {currentTab === "permissions" && canManageFeaturePermissions && (
+      {currentTab === "permissions" && (canManageFeaturePermissions || canManageDomains) && (
         <div className="inline-flex gap-1 p-1 mt-4 bg-surface-2 border border-line rounded-lg">
           <button
             onClick={() => onPermissionSubTabChange?.("space")}
@@ -91,13 +93,24 @@ export default function SpaceNavigationWithTabs({
           >
             {t("spaces.teamMembership")}
           </button>
-          <button
-            onClick={() => onPermissionSubTabChange?.("features")}
-            aria-pressed={permissionSubTab === "features"}
-            className={subTabClass(permissionSubTab === "features")}
-          >
-            <Icon name="Shield" size={16} /> {t("spaces.rolePermissions")}
-          </button>
+          {canManageFeaturePermissions && (
+            <button
+              onClick={() => onPermissionSubTabChange?.("features")}
+              aria-pressed={permissionSubTab === "features"}
+              className={subTabClass(permissionSubTab === "features")}
+            >
+              <Icon name="Shield" size={16} /> {t("spaces.rolePermissions")}
+            </button>
+          )}
+          {canManageDomains && (
+            <button
+              onClick={() => onPermissionSubTabChange?.("domains")}
+              aria-pressed={permissionSubTab === "domains"}
+              className={subTabClass(permissionSubTab === "domains")}
+            >
+              <Icon name="Globe" size={16} /> {t("domainSettings.tab")}
+            </button>
+          )}
         </div>
       )}
 

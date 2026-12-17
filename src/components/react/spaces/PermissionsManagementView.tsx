@@ -2,12 +2,15 @@ import { useState } from "react";
 import SpaceNavigationWithTabs from "@/components/react/shared/SpaceNavigationWithTabs";
 import PermissionsView from "./PermissionsView";
 import FeaturesPermissionsView from "./FeaturesPermissionsView";
+import DomainSettingsView from "./DomainSettingsView";
 import type { AvailableLanguages } from "@/infrastructure/i18n/locales";
 
 interface PermissionsManagementViewProps {
   spaceId: string | undefined;
   spaceName?: string;
   canManageFeaturePermissions: boolean;
+  canManageDomains?: boolean;
+  initialDomains?: string[];
   initialLocale?: AvailableLanguages;
 }
 
@@ -15,9 +18,11 @@ export default function PermissionsManagementView({
   spaceId,
   spaceName,
   canManageFeaturePermissions,
+  canManageDomains = false,
+  initialDomains = [],
   initialLocale,
 }: PermissionsManagementViewProps) {
-  const [activeTab, setActiveTab] = useState<"space" | "features">("space");
+  const [activeTab, setActiveTab] = useState<"space" | "features" | "domains">("space");
 
   return (
     <div className="min-h-screen">
@@ -29,6 +34,7 @@ export default function PermissionsManagementView({
           permissionSubTab={activeTab}
           onPermissionSubTabChange={setActiveTab}
           canManageFeaturePermissions={canManageFeaturePermissions}
+          canManageDomains={canManageDomains}
           initialLocale={initialLocale}
         />
 
@@ -43,6 +49,14 @@ export default function PermissionsManagementView({
           )}
           {activeTab === "features" && canManageFeaturePermissions && (
             <FeaturesPermissionsView spaceId={spaceId} initialLocale={initialLocale} />
+          )}
+          {activeTab === "domains" && canManageDomains && (
+            <DomainSettingsView
+              spaceId={spaceId}
+              initialDomains={initialDomains}
+              canManage={canManageDomains}
+              initialLocale={initialLocale}
+            />
           )}
         </div>
       </div>
