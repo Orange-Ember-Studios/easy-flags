@@ -37,6 +37,8 @@ export default function DocsTableOfContents({ initialLocale }: DocsTableOfConten
     { id: "environments", title: t('docs.envsTitle'), icon: "Globe" },
     { id: "targeting-rollout", title: t('docs.targetingTitle'), icon: "Target" },
     { id: "api-integration", title: t('docs.apiTitle'), icon: "Zap" },
+    { id: "cors-allowed-domains", title: t('docs.corsTitle'), icon: "Shield" },
+    { id: "emails-password-reset", title: t('docs.emailTitle'), icon: "Mail" },
     { id: "team-management", title: t('docs.teamTitle'), icon: "Users" },
     { id: "troubleshooting", title: t('docs.faqTitle'), icon: "HelpCircle" },
   ], [t]);

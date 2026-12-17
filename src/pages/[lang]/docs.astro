@@ -475,6 +475,188 @@ const locale = getLocale(Astro.request);
             </div>
           </div>
 
+          <div id="cors-allowed-domains" class="docs-section scroll-mt-28">
+            <div class="flex items-center gap-4 mb-8">
+              <div
+                class="w-12 h-12 rounded-2xl bg-linear-to-br from-cyan-400 to-emerald-600 flex items-center justify-center text-white shadow-lg shadow-cyan-500/20"
+              >
+                <Icon name="Shield" size={24} />
+              </div>
+              <h2
+                class="text-3xl md:text-4xl font-bold text-white tracking-tight"
+              >
+                {t('docs.corsTitle')}
+              </h2>
+            </div>
+
+            <p class="text-slate-400 text-lg mb-8 leading-relaxed">
+              {t('docs.corsDesc')}
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+              <div class="card p-5 bg-cyan-500/5 border-cyan-500/10">
+                <h4 class="text-white font-bold mb-2 flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                  {t('docs.corsWhereTitle')}
+                </h4>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  {t('docs.corsWhereDesc')}
+                </p>
+              </div>
+              <div class="card p-5 bg-emerald-500/5 border-emerald-500/10">
+                <h4 class="text-white font-bold mb-2 flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  {t('docs.corsEnforcementTitle')}
+                </h4>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  {t('docs.corsEnforcementDesc')}
+                </p>
+              </div>
+              <div class="card p-5">
+                <h4 class="text-white font-bold mb-2">{t('docs.corsEmptyTitle')}</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  {t('docs.corsEmptyDesc')}
+                </p>
+              </div>
+              <div class="card p-5">
+                <h4 class="text-white font-bold mb-2">{t('docs.corsServerTitle')}</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  {t('docs.corsServerDesc')}
+                </p>
+              </div>
+              <div class="card p-5 bg-amber-500/5 border-amber-500/10">
+                <h4 class="text-white font-bold mb-2">{t('docs.corsBlockedTitle')}</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  {t('docs.corsBlockedDesc')}
+                </p>
+              </div>
+              <div class="card p-5 bg-rose-500/5 border-rose-500/10">
+                <h4 class="text-white font-bold mb-2">{t('docs.corsWildcardTitle')}</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  {t('docs.corsWildcardDesc')}
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="bg-[#0d1117] border border-white/10 rounded-lg group overflow-hidden"
+            >
+              <div
+                class="flex items-center justify-between px-6 py-4 border-b border-white/5"
+              >
+                <div class="flex items-center gap-2">
+                  <span
+                    class="px-2 py-1 rounded bg-cyan-500/10 text-cyan-400 text-[10px] font-bold uppercase tracking-widest"
+                    >PUT</span
+                  >
+                  <span class="text-xs font-mono text-slate-400"
+                    >/api/spaces/:spaceId/settings</span
+                  >
+                </div>
+                <button
+                  class="text-slate-500 hover:text-white transition-colors cursor-pointer"
+                  onclick="navigator.clipboard.writeText('PUT /api/spaces/:spaceId/settings')"
+                >
+                  <Icon name="Copy" size={14} />
+                </button>
+              </div>
+              <div class="p-6">
+                <pre
+                  class="text-xs sm:text-sm font-mono leading-relaxed text-cyan-300">fetch('/api/spaces/main/settings', &#123;
+  method: 'PUT',
+  headers: &#123;
+    'Content-Type': 'application/json',
+    'Authorization': `Bearer $&#123;jwt&#125;`,
+  &#125;,
+  body: JSON.stringify(&#123;
+    allowed_domains: 'app.example.com\nadmin.example.com',
+  &#125;),
+&#125;);</pre>
+              </div>
+            </div>
+          </div>
+
+          <div id="emails-password-reset" class="docs-section scroll-mt-28">
+            <div class="flex items-center gap-4 mb-8">
+              <div
+                class="w-12 h-12 rounded-2xl bg-linear-to-br from-purple-400 to-pink-600 flex items-center justify-center text-white shadow-lg shadow-purple-500/20"
+              >
+                <Icon name="Mail" size={24} />
+              </div>
+              <h2
+                class="text-3xl md:text-4xl font-bold text-white tracking-tight"
+              >
+                {t('docs.emailTitle')}
+              </h2>
+            </div>
+
+            <p class="text-slate-400 text-lg mb-8 leading-relaxed">
+              {t('docs.emailDesc')}
+            </p>
+
+            <div class="space-y-4 mb-8">
+              <div class="card p-6">
+                <h4 class="text-white font-bold mb-2 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+                  {t('docs.emailFromTitle')}
+                </h4>
+                <p class="text-sm text-slate-400">
+                  {t('docs.emailFromDesc')}
+                </p>
+                <code class="inline-block mt-3 text-xs text-purple-300 bg-white/5 border border-white/10 rounded-md px-2 py-1"
+                  >noreply@easyflags.orangeember.com</code
+                >
+              </div>
+
+              <div class="card p-6">
+                <h4 class="text-white font-bold mb-4 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                  {t('docs.emailFlowTitle')}
+                </h4>
+                <ol class="space-y-4">
+                  <li class="flex gap-4">
+                    <span
+                      class="shrink-0 w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xs font-bold"
+                      >1</span
+                    >
+                    <p class="text-slate-400 text-sm">{t('docs.emailFlow1')}</p>
+                  </li>
+                  <li class="flex gap-4">
+                    <span
+                      class="shrink-0 w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xs font-bold"
+                      >2</span
+                    >
+                    <p class="text-slate-400 text-sm">{t('docs.emailFlow2')}</p>
+                  </li>
+                  <li class="flex gap-4">
+                    <span
+                      class="shrink-0 w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xs font-bold"
+                      >3</span
+                    >
+                    <p class="text-slate-400 text-sm">{t('docs.emailFlow3')}</p>
+                  </li>
+                  <li class="flex gap-4">
+                    <span
+                      class="shrink-0 w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xs font-bold"
+                      >4</span
+                    >
+                    <p class="text-slate-400 text-sm">{t('docs.emailFlow4')}</p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="bg-purple-500/5 border border-purple-500/20 rounded-2xl p-6">
+              <h5 class="text-purple-400 font-bold mb-2 flex items-center gap-2">
+                <Icon name="Lock" size={16} />
+                {t('docs.emailSecurityTitle')}
+              </h5>
+              <p class="text-slate-400 text-sm">
+                {t('docs.emailSecurityDesc')}
+              </p>
+            </div>
+          </div>
+
           <!-- Team Management Section -->
           <div id="team-management" class="docs-section scroll-mt-28">
             <div class="flex items-center gap-4 mb-8">

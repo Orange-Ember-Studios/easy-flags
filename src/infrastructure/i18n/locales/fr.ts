@@ -391,6 +391,37 @@ featureFlags: 'Drapeaux de Fonctionnalité',
     authRequirement: "Condition d'Authentification",
     jwtAuth: "Nécessite un jeton JWT valide dans l'en-tête d'autorisation.",
     apiKeyAuth: "Nécessite une clé API d'environnement.",
+    settingsDesc:
+      "Lire ou mettre à jour les paramètres d'un espace. Cet endpoint stocke aujourd'hui la liste CORS utilisée par l'endpoint d'évaluation.",
+    settingsAuthRead:
+      "Lecture : tout membre de l'espace (propriétaire, admin ou lecteur).",
+    settingsAuthWrite: "Écriture : administrateurs de l'espace uniquement.",
+    settingsParam: "Paramètre",
+    settingsType: "Type",
+    settingsDescription: "Description",
+    settingsParamPath: "spaceId",
+    settingsParamPathDesc:
+      "Slug ou ID de l'espace, tel qu'affiché dans l'URL du tableau de bord.",
+    settingsParamField: "allowed_domains",
+    settingsParamFieldDesc:
+      "Champ du corps. Chaîne CSV, tableau de chaînes ou null. Un hostname par ligne. Une valeur vide efface la configuration.",
+    settingsResponseDesc:
+      "Les deux méthodes renvoient la liste normalisée dans data.allowed_domains.",
+    settingsValidationDesc:
+      "Les hostnames sont mis en minuscules et nettoyés ; schéma, chemin, port et point final sont supprimés. Les jokers (*) sont refusés.",
+    settingsErrorsDesc:
+      "400 corps JSON ou domaine invalide, 401 JWT manquant, 403 accès refusé, 404 espace inconnu.",
+    corsTitle: "CORS",
+    corsDesc:
+      "L'endpoint d'évaluation répond aux requêtes preflight (OPTIONS) et ajoute les en-têtes CORS selon la liste de l'espace.",
+    corsWithList:
+      "Avec une liste par espace, le hostname de l'Origin doit correspondre exactement à une entrée. Les sous-domaines ne sont pas inclus.",
+    corsWithoutList:
+      "Sans liste, CORS_ALLOWED_ORIGINS s'applique ; s'il n'est pas défini, l'Origin est renvoyé.",
+    corsNoOrigin:
+      "Sans en-tête Origin (serveur), la réponse est 200 sans en-têtes CORS.",
+    corsBlocked:
+      "Une origine bloquée conserve le corps et le statut ; seuls les en-têtes CORS sont omis.",
     sdk: {
       title: "Intégration du SDK",
       description: "Apprenez à utiliser notre SDK officiel pour évaluer les flags dans votre application.",
@@ -1066,6 +1097,45 @@ featureFlags: 'Drapeaux de Fonctionnalité',
     proSupport: "Support Pro",
     proSupportDesc:
       "Besoin d'aide pour une architecture personnalisée ? Contactez nos experts en flags.",
+    corsTitle: "CORS et domaines autorisés",
+    corsDesc:
+      "Contrôlez les origines navigateur autorisées à appeler l'API d'évaluation depuis votre espace.",
+    corsWhereTitle: "Où le configurer",
+    corsWhereDesc:
+      "Ouvrez l'espace, allez dans Permissions → Domaines autorisés et saisissez un hostname par ligne. Seuls les administrateurs de l'espace peuvent enregistrer.",
+    corsEnforcementTitle: "Application de la liste",
+    corsEnforcementDesc:
+      "L'en-tête Origin de chaque requête est comparé à la liste. Le hostname doit correspondre exactement : app.example.com ne couvre pas api.app.example.com.",
+    corsEmptyTitle: "Si la liste est vide",
+    corsEmptyDesc:
+      "Sans liste par espace, la configuration globale CORS_ALLOWED_ORIGINS s'applique. Si elle n'est pas définie non plus, l'Origin de la requête est renvoyé.",
+    corsServerTitle: "Appels côté serveur",
+    corsServerDesc:
+      "Les requêtes sans en-tête Origin (backend, cURL, SDK serveur) reçoivent toujours une réponse 200, sans en-têtes CORS.",
+    corsBlockedTitle: "Origine bloquée",
+    corsBlockedDesc:
+      "Une requête bloquée conserve le corps et le code de statut habituels ; seuls les en-têtes CORS sont omis, le navigateur masque donc la réponse à votre page.",
+    corsWildcardTitle: "Jokers",
+    corsWildcardDesc:
+      "Les jokers comme *.example.com ne sont pas pris en charge en v1. Ajoutez chaque hostname nécessaire, un par ligne.",
+    emailTitle: "Emails et réinitialisation du mot de passe",
+    emailDesc:
+      "Les emails transactionnels (vérification de compte, réinitialisation du mot de passe, reçus) sont envoyés via Resend depuis noreply@easyflags.orangeember.com.",
+    emailFromTitle: "Expéditeur",
+    emailFromDesc:
+      "Les emails proviennent de noreply@easyflags.orangeember.com. Le domaine easyflags.orangeember.com est vérifié dans Resend ; si vous ne voyez rien, vérifiez d'abord le dossier spam.",
+    emailFlowTitle: "Parcours de réinitialisation",
+    emailFlow1:
+      "Ouvrez Mot de passe oublié et saisissez l'email de votre compte.",
+    emailFlow2:
+      "Si le compte existe, vous recevez un email avec un lien à usage unique valable 1 heure.",
+    emailFlow3:
+      "Ouvrez le lien, choisissez un nouveau mot de passe (6 caractères minimum) et confirmez.",
+    emailFlow4:
+      "Connectez-vous avec le nouveau mot de passe. Chaque lien ne peut servir qu'une fois.",
+    emailSecurityTitle: "Notes de sécurité",
+    emailSecurityDesc:
+      "L'API renvoie toujours le même message, que l'email existe ou non, afin de ne pas révéler les comptes enregistrés.",
   },
   metrics: {
     title: "Tableau de bord des métriques",

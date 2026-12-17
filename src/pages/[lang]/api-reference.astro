@@ -262,6 +262,76 @@ if (isFeatureEnabled) {'{'}
             </div>
           </div>
 
+          <!-- Space Settings -->
+          <div class="card p-0 overflow-hidden group hover:border-cyan-500/30 transition-all anim-fade-in delay-300">
+            <div class="flex items-center justify-between px-8 py-5 border-b border-white/5 bg-white/2">
+              <div class="flex items-center gap-3">
+                <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-[10px] font-black tracking-widest uppercase">GET</span>
+                <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400 text-[10px] font-black tracking-widest uppercase">PUT</span>
+                <code class="text-white font-bold text-sm tracking-tight">/api/spaces/:spaceId/settings</code>
+              </div>
+              <span class="opacity-50 group-hover:opacity-100 transition-opacity">
+                <Icon name="Shield" size={20} />
+              </span>
+            </div>
+            <div class="p-8">
+              <p class="text-slate-400 mb-4 leading-relaxed text-lg">
+                {t('apiReference.settingsDesc')}
+              </p>
+              <div class="flex flex-wrap gap-3 mb-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-orange-500/10 border border-orange-500/20 text-orange-400 text-[10px] font-bold uppercase tracking-wider">
+                  <Icon name="Lock" size={12} />
+                  {t('apiReference.jwtAuth')}
+                </div>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-white/1 overflow-hidden mb-6">
+                <table class="w-full text-left text-sm">
+                  <thead class="bg-white/2 border-b border-white/10">
+                    <tr>
+                      <th class="px-6 py-3 font-bold text-white uppercase tracking-wider text-[10px]">{t('apiReference.settingsParam')}</th>
+                      <th class="px-6 py-3 font-bold text-white uppercase tracking-wider text-[10px]">{t('apiReference.settingsType')}</th>
+                      <th class="px-6 py-3 font-bold text-white uppercase tracking-wider text-[10px]">{t('apiReference.settingsDescription')}</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-white/5">
+                    <tr>
+                      <td class="px-6 py-4 font-mono text-cyan-400 text-xs">{t('apiReference.settingsParamPath')}</td>
+                      <td class="px-6 py-4 text-slate-500 text-xs">path</td>
+                      <td class="px-6 py-4 text-slate-300 text-xs">{t('apiReference.settingsParamPathDesc')}</td>
+                    </tr>
+                    <tr>
+                      <td class="px-6 py-4 font-mono text-cyan-400 text-xs">{t('apiReference.settingsParamField')}</td>
+                      <td class="px-6 py-4 text-slate-500 text-xs">string | string[] | null</td>
+                      <td class="px-6 py-4 text-slate-300 text-xs">{t('apiReference.settingsParamFieldDesc')}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <ul class="space-y-2 text-xs text-slate-400">
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-500">✓</span>
+                  {t('apiReference.settingsAuthRead')}
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-500">✓</span>
+                  {t('apiReference.settingsAuthWrite')}
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-cyan-400">→</span>
+                  {t('apiReference.settingsResponseDesc')}
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-cyan-400">→</span>
+                  {t('apiReference.settingsValidationDesc')}
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-rose-400">!</span>
+                  {t('apiReference.settingsErrorsDesc')}
+                </li>
+              </ul>
+            </div>
+          </div>
+
           <!-- Create Feature -->
           <div class="card p-0 overflow-hidden group hover:border-amber-500/30 transition-all anim-fade-in delay-400">
             <div class="flex items-center justify-between px-8 py-5 border-b border-white/5 bg-white/2">
@@ -330,6 +400,32 @@ if (isFeatureEnabled) {'{'}
                   <Icon name="Key" size={12} />
                   {t('apiReference.apiKeyAuth')}
                 </div>
+              </div>
+
+              <div class="mt-8 pt-8 border-t border-white/5">
+                <h4 class="text-white font-bold text-sm mb-2 flex items-center gap-2">
+                  <Icon name="Shield" size={16} />
+                  {t('apiReference.corsTitle')}
+                </h4>
+                <p class="text-slate-400 text-sm mb-4">{t('apiReference.corsDesc')}</p>
+                <ul class="space-y-2 text-xs text-slate-400">
+                  <li class="flex items-start gap-2">
+                    <span class="text-emerald-500">✓</span>
+                    {t('apiReference.corsWithList')}
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-emerald-500">✓</span>
+                    {t('apiReference.corsWithoutList')}
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-cyan-400">→</span>
+                    {t('apiReference.corsNoOrigin')}
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-rose-400">!</span>
+                    {t('apiReference.corsBlocked')}
+                  </li>
+                </ul>
               </div>
             </div>
           </div>

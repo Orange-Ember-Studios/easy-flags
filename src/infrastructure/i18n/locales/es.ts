@@ -411,6 +411,35 @@ export const es = {
     authRequirement: "Requisito de Autenticación",
     jwtAuth: "Requiere un token JWT válido en el encabezado de autorización.",
     apiKeyAuth: "Requiere una Clave de API de entorno.",
+    settingsDesc:
+      "Lee o actualiza la configuración de un espacio. Hoy este endpoint guarda la lista CORS que usa el endpoint de evaluación.",
+    settingsAuthRead: "Lectura: cualquier miembro del espacio (propietario, admin o visor).",
+    settingsAuthWrite: "Escritura: solo administradores del espacio.",
+    settingsParam: "Parámetro",
+    settingsType: "Tipo",
+    settingsDescription: "Descripción",
+    settingsParamPath: "spaceId",
+    settingsParamPathDesc: "Slug o ID del espacio, tal como aparece en la URL del panel.",
+    settingsParamField: "allowed_domains",
+    settingsParamFieldDesc:
+      "Campo del cuerpo. Cadena CSV, array de cadenas o null. Un hostname por línea. Un valor vacío borra la configuración.",
+    settingsResponseDesc:
+      "Ambos métodos devuelven la lista normalizada en data.allowed_domains.",
+    settingsValidationDesc:
+      "Los hostnames se pasan a minúsculas y se recortan; se eliminan esquema, ruta, puerto y punto final. Los comodines (*) se rechazan.",
+    settingsErrorsDesc:
+      "400 cuerpo JSON o dominio inválido, 401 falta el JWT, 403 sin permiso, 404 espacio desconocido.",
+    corsTitle: "CORS",
+    corsDesc:
+      "El endpoint de evaluación responde a las peticiones preflight (OPTIONS) y añade encabezados CORS según la lista del espacio.",
+    corsWithList:
+      "Con lista por espacio, el hostname del Origin debe coincidir exactamente con una entrada. Los subdominios no están incluidos.",
+    corsWithoutList:
+      "Sin lista se aplica CORS_ALLOWED_ORIGINS; si no está definida, se refleja el Origin.",
+    corsNoOrigin:
+      "Sin encabezado Origin (servidor), la respuesta es 200 sin encabezados CORS.",
+    corsBlocked:
+      "Un origen bloqueado conserva el cuerpo y el estado; solo se omiten los encabezados CORS.",
     sdk: {
       title: "Integración del SDK",
       description:
@@ -1115,6 +1144,45 @@ export const es = {
     proSupport: "Soporte Pro",
     proSupportDesc:
       "¿Necesitas ayuda con arquitectura personalizada? Contacta a nuestros expertos.",
+    corsTitle: "CORS y dominios permitidos",
+    corsDesc:
+      "Controla qué orígenes de navegador pueden llamar a la API de evaluación desde tu espacio.",
+    corsWhereTitle: "Dónde se configura",
+    corsWhereDesc:
+      "Abre el espacio, ve a Permisos → Dominios Permitidos y escribe un hostname por línea. Solo los administradores del espacio pueden guardar cambios.",
+    corsEnforcementTitle: "Cómo se aplica la lista",
+    corsEnforcementDesc:
+      "El encabezado Origin de cada petición se compara con la lista. El hostname debe coincidir exactamente: app.example.com no cubre api.app.example.com.",
+    corsEmptyTitle: "Si la lista está vacía",
+    corsEmptyDesc:
+      "Sin lista por espacio se aplica la configuración global CORS_ALLOWED_ORIGINS. Si tampoco está definida, se refleja el Origin de la petición.",
+    corsServerTitle: "Llamadas del servidor",
+    corsServerDesc:
+      "Las peticiones sin encabezado Origin (backend, cURL, SDK de servidor) siempre reciben una respuesta 200, sin encabezados CORS.",
+    corsBlockedTitle: "Origen bloqueado",
+    corsBlockedDesc:
+      "Una petición bloqueada conserva el cuerpo y el código de estado habituales; solo se omiten los encabezados CORS, así que el navegador oculta la respuesta a tu página.",
+    corsWildcardTitle: "Comodines",
+    corsWildcardDesc:
+      "Los comodines como *.example.com no están soportados en la v1. Añade cada hostname que necesites, uno por línea.",
+    emailTitle: "Correos y restablecimiento de contraseña",
+    emailDesc:
+      "Los correos transaccionales (verificación de cuenta, restablecimiento de contraseña, recibos) se envían con Resend desde noreply@easyflags.orangeember.com.",
+    emailFromTitle: "Remitente",
+    emailFromDesc:
+      "Los correos salen de noreply@easyflags.orangeember.com. El dominio easyflags.orangeember.com está verificado en Resend; si no ves un mensaje, revisa primero la carpeta de spam.",
+    emailFlowTitle: "Flujo de restablecimiento",
+    emailFlow1:
+      "Abre ¿Olvidaste tu contraseña? e introduce el correo de tu cuenta.",
+    emailFlow2:
+      "Si la cuenta existe, recibirás un correo con un enlace de un solo uso válido durante 1 hora.",
+    emailFlow3:
+      "Abre el enlace, elige una contraseña nueva (mínimo 6 caracteres) y confirma.",
+    emailFlow4:
+      "Inicia sesión con la contraseña nueva. Cada enlace solo se puede usar una vez.",
+    emailSecurityTitle: "Notas de seguridad",
+    emailSecurityDesc:
+      "La API devuelve siempre el mismo mensaje, exista o no el correo, para no revelar cuentas registradas.",
   },
   metrics: {
     title: "Tablero de Métricas",
