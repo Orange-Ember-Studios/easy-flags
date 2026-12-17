@@ -25,26 +25,26 @@ export default function Modals({ initialLocale }: ModalsProps) {
       >
         <form className="space-y-6">
           <div>
-            <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-2 px-1">
+            <label className="block text-xs font-medium text-fg-secondary mb-1.5">
               {t('environments.nameLabel')}
             </label>
             <input
               type="text"
-              className="w-full bg-slate-950/40 border border-white/5 rounded-2xl px-4 py-3.5 text-white placeholder-slate-600 focus:outline-none focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500/50 transition-all font-medium"
+              className="w-full h-[52px] bg-surface-2 border border-line rounded-md px-4 text-fg text-sm placeholder:text-fg-muted focus:border-accent transition-colors"
               placeholder={t('environments.namePlaceholder')}
             />
           </div>
-          <div className="flex gap-4 justify-end pt-2">
+          <div className="flex gap-3 justify-end pt-2">
             <button
               type="button"
               onClick={closeModal}
-              className="flex-1 py-3 text-slate-500 font-bold uppercase tracking-widest text-xs hover:text-white transition-colors"
+              className="btn-secondary flex-1"
             >
               {t('common.cancel')}
             </button>
             <button
               type="submit"
-              className="flex-1 btn-primary py-3! shadow-lg shadow-cyan-500/20"
+              className="btn-primary flex-1"
             >
               {t('common.create')}
             </button>
@@ -62,35 +62,35 @@ export default function Modals({ initialLocale }: ModalsProps) {
       >
         <form className="space-y-6">
           <div>
-            <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-2 px-1">
+            <label className="block text-xs font-medium text-fg-secondary mb-1.5">
               {t('features.keyLabel')}
             </label>
             <input
               type="text"
-              className="w-full bg-slate-950/40 border border-white/5 rounded-2xl px-4 py-3.5 text-white placeholder-slate-600 focus:outline-none focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500/50 transition-all font-mono text-sm"
+              className="w-full h-[52px] bg-surface-2 border border-line rounded-md px-4 text-fg text-sm font-mono placeholder:text-fg-muted focus:border-accent transition-colors"
               placeholder={t('features.keyPlaceholder')}
             />
           </div>
           <div>
-            <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-2 px-1">
+            <label className="block text-xs font-medium text-fg-secondary mb-1.5">
               {t('features.descLabel')}
             </label>
             <textarea
-              className="w-full bg-slate-950/40 border border-white/5 rounded-2xl px-4 py-3.5 text-white placeholder-slate-600 focus:outline-none focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500/50 transition-all h-32 resize-none text-sm leading-relaxed"
+              className="w-full bg-surface-2 border border-line rounded-md px-4 py-3 text-fg text-sm placeholder:text-fg-muted focus:border-accent transition-colors h-32 resize-none leading-relaxed"
               placeholder={t('features.descPlaceholder')}
             />
           </div>
-          <div className="flex gap-4 justify-end pt-2">
+          <div className="flex gap-3 justify-end pt-2">
             <button
               type="button"
               onClick={closeModal}
-              className="flex-1 py-3 text-slate-500 font-bold uppercase tracking-widest text-xs hover:text-white transition-colors"
+              className="btn-secondary flex-1"
             >
               {t('common.cancel')}
             </button>
             <button
               type="submit"
-              className="flex-1 btn-primary py-3! shadow-lg shadow-cyan-500/20"
+              className="btn-primary flex-1"
             >
               {t('common.create')}
             </button>
@@ -120,43 +120,38 @@ export function Modal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 overflow-x-hidden overflow-y-auto outline-none focus:outline-none scroll-smooth">
-      {/* Backdrop */}
-      <div 
-        className="fixed inset-0 bg-slate-950/80 backdrop-blur-xl animate-in fade-in duration-500"
+    <div
+      id={id}
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center sm:p-6 overflow-x-hidden overflow-y-auto"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") onClose();
+      }}
+    >
+      <div
+        className="fixed inset-0 bg-black/70"
         onClick={onClose}
+        aria-hidden="true"
       />
-      
-      {/* Modal Container */}
-      <div className="relative bg-[#0b0e14]/80 backdrop-blur-2xl border border-white/10 rounded-[40px] shadow-3xl max-w-lg w-full animate-in zoom-in-95 duration-500 overflow-hidden flex flex-col my-auto">
-        {/* Internal Aurora Effects */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/10 blur-[100px] -z-10" />
-        <div className="absolute bottom-0 left-0 w-64 h-64 bg-indigo-500/10 blur-[100px] -z-10" />
 
-        {/* Header Highlight */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[40%] h-[2px] bg-linear-to-r from-transparent via-cyan-500/50 to-transparent"></div>
-        
-        <div className="p-12 font-sans overflow-y-auto max-h-[85vh] custom-scrollbar flex flex-col">
-          <div className="flex justify-between items-start mb-10 shrink-0">
-            <h2 className="text-3xl font-black tracking-tight text-white leading-none">
-              {title.split(' ').map((word, i) => (
-                i === title.split(' ').length - 1 ? (
-                  <span key={i} className="bg-linear-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent ml-2">{word}</span>
-                ) : <span key={i}>{word} </span>
-              ))}
-            </h2>
-            <button
-              onClick={onClose}
-              className="w-11 h-11 flex items-center justify-center rounded-2xl bg-white/5 text-slate-400 hover:text-white hover:bg-white/10 transition-all active:scale-95 border border-white/5"
-              aria-label={t('common.close')}
-            >
-              <Icon name="X" size={20} />
-            </button>
-          </div>
-          
-          <div className="relative z-10">
-            {children}
-          </div>
+      <div className="relative bg-surface-1 border border-line rounded-t-xl sm:rounded-xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-hidden flex flex-col animate-in slide-in-from-bottom sm:zoom-in-95 duration-300">
+        <div className="px-5 sm:px-6 pt-5 pb-4 border-b border-line flex justify-between items-start gap-4 shrink-0">
+          <h2 className="text-lg sm:text-xl font-semibold text-fg tracking-tight">
+            {title}
+          </h2>
+          <button
+            onClick={onClose}
+            className="w-11 h-11 -mt-1 -mr-2 flex items-center justify-center rounded-md text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors"
+            aria-label={t('common.close')}
+          >
+            <Icon name="X" size={20} />
+          </button>
+        </div>
+
+        <div className="p-5 sm:p-6 overflow-y-auto">
+          {children}
         </div>
       </div>
     </div>

@@ -214,7 +214,7 @@ export default function PlanUsageDashboard({
   return (
     <div className="space-y-8 animate-in fade-in duration-1000">
       {/* Header */}
-      <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-[40px] p-8 md:p-12 shadow-2xl">
+      <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-8 md:p-12 shadow-2xl">
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-[10px] font-black uppercase tracking-widest mb-6">
@@ -347,7 +347,7 @@ export default function PlanUsageDashboard({
       </div>
 
       {/* Detailed Usage Table */}
-      <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-[40px] overflow-hidden shadow-2xl">
+      <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl overflow-hidden shadow-2xl">
         <div className="px-10 py-8 border-b border-white/5 bg-slate-950/20">
           <h2 className="text-xl font-extrabold text-white tracking-tight">
             {t("billing.detailedUsage")}
@@ -443,7 +443,7 @@ export default function PlanUsageDashboard({
       </div>
 
       {/* Upgrade CTA */}
-      <div className="bg-gradient-to-r from-purple-600 to-blue-600 rounded-[40px] p-8 md:p-12 text-center relative overflow-hidden shadow-2xl">
+      <div className="bg-gradient-to-r from-purple-600 to-blue-600 rounded-xl p-8 md:p-12 text-center relative overflow-hidden shadow-2xl">
         <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-32 translate-x-32"></div>
         <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/5 rounded-full translate-y-24 -translate-x-24"></div>
 
@@ -507,7 +507,7 @@ function UsageMetricCard({ title, current, limit, percentage, period, color, ico
   };
 
   return (
-    <div className={`bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-[32px] p-8 hover:bg-white/[0.06] hover:border-white/20 transition-all duration-500 group shadow-lg`}>
+    <div className={`bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-8 hover:bg-white/[0.06] hover:border-white/20 transition-all duration-500 group shadow-lg`}>
       <div className="flex items-start justify-between mb-8">
         <div>
           <h3 className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] mb-3">

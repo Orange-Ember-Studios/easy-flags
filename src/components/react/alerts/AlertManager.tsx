@@ -147,7 +147,7 @@ export default function AlertManager({ userId, initialLocale }: AlertManagerProp
 
   return (
     <div className="space-y-6">
-      <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-[40px] p-8 shadow-2xl">
+      <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-8 shadow-2xl">
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-[10px] font-black uppercase tracking-widest mb-4">
@@ -173,7 +173,7 @@ export default function AlertManager({ userId, initialLocale }: AlertManagerProp
       </div>
 
       {alerts.length > 0 ? (
-        <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-[40px] p-8 shadow-2xl">
+        <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-8 shadow-2xl">
           <h3 className="text-xl font-extrabold text-white mb-6">
             {t('billing.alerts.activeAlerts')}
           </h3>
@@ -225,7 +225,7 @@ export default function AlertManager({ userId, initialLocale }: AlertManagerProp
           </div>
         </div>
       ) : (
-        <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-[40px] p-12 text-center">
+        <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-12 text-center">
           <div className="w-16 h-16 bg-slate-800/50 rounded-full flex items-center justify-center mx-auto mb-6">
             <Icon name="Check" size={32} className="text-emerald-400" />
           </div>
@@ -239,7 +239,7 @@ export default function AlertManager({ userId, initialLocale }: AlertManagerProp
       )}
 
       {showSettings && (
-        <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-[40px] p-8 shadow-2xl">
+        <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-8 shadow-2xl">
           <h3 className="text-xl font-extrabold text-white mb-6">
             {t('billing.alerts.alertSettings')}
           </h3>

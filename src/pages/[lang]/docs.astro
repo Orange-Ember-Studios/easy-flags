@@ -12,48 +12,35 @@ const locale = getLocale(Astro.request);
 ---
 
 <BaseLayout seoKey="docs" includeHeader={true} fullWidth={true}>
-  <div class="flex h-[calc(100vh-5rem)] overflow-hidden">
+  <div class="lg:flex max-w-7xl mx-auto">
     <!-- Table of Contents Sidebar -->
     <DocsTableOfContents client:load initialLocale={locale} />
 
     <!-- Main Content -->
-    <article class="flex-1 overflow-y-auto scroll-smooth bg-[#06080f]">
+    <article class="flex-1 min-w-0 bg-bg-base">
       <!-- Hero Section -->
       <div
-        class="relative py-20 px-8 md:px-16 overflow-hidden border-b border-white/5"
+        class="relative py-12 md:py-16 px-4 sm:px-8 md:px-12 overflow-hidden border-b border-line"
       >
-        <div
-          class="absolute top-0 left-0 w-full h-full bg-linear-to-br from-cyan-500/5 via-transparent to-purple-500/5 pointer-events-none"
-        >
-        </div>
-        <div
-          class="absolute -top-40 -right-40 w-80 h-80 bg-cyan-500/10 blur-[120px] rounded-full"
-        >
-        </div>
-        <div
-          class="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-600/10 blur-[120px] rounded-full"
-        >
-        </div>
-
         <div class="max-w-4xl relative z-10">
           <div
-            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-[10px] font-bold uppercase tracking-widest mb-6"
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent text-[10px] font-bold uppercase tracking-widest mb-6"
           >
-            <span class="w-1 h-1 rounded-full bg-cyan-400 animate-pulse"></span>
+            <span class="w-1 h-1 rounded-full bg-accent"></span>
             {t('docs.knowledgeBase')}
           </div>
           <h1
-            class="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight leading-[1.1]"
+            class="text-3xl sm:text-4xl md:text-5xl font-bold text-fg mb-4 tracking-tight leading-[1.1]"
           >
-            {t('docs.heroTitle', { highlight: '' })}<span class="text-gradient">{t('navigation.flags')}</span>
+            {t('docs.heroTitle', { highlight: '' })}<span class="text-accent">{t('navigation.flags')}</span>
           </h1>
-          <p class="text-slate-400 text-xl leading-relaxed max-w-2xl">
+          <p class="text-fg-secondary text-base md:text-lg leading-relaxed max-w-2xl">
             {t('docs.heroDesc')}
           </p>
         </div>
       </div>
 
-      <div class="max-w-4xl mx-auto px-8 md:px-12 py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-8 md:px-12 py-10 md:py-16">
         <div class="space-y-24">
           <!-- Getting Started Section -->
           <div id="getting-started" class="docs-section scroll-mt-28">
@@ -507,8 +494,9 @@ const locale = getLocale(Astro.request);
             </p>
 
             <div class="card overflow-hidden">
-              <table class="w-full text-left text-sm">
-                <thead class="border-b border-white/5 text-slate-400">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm min-w-[480px]">
+                  <thead class="border-b border-line text-fg-muted">
                   <tr>
                     <th class="py-4 px-2">{t('docs.role')}</th>
                     <th class="py-4 px-2">{t('docs.permissions')}</th>
@@ -534,7 +522,8 @@ const locale = getLocale(Astro.request);
                     >
                   </tr>
                 </tbody>
-              </table>
+                </table>
+              </div>
             </div>
           </div>
 
@@ -608,7 +597,7 @@ const locale = getLocale(Astro.request);
           {/* Internal Aurora for the CTA */}
           <div class="absolute -inset-20 bg-blue-500/5 blur-[120px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
           
-          <div class="relative z-10 p-12 md:p-20 rounded-[48px] bg-white/[0.02] backdrop-blur-3xl border border-white/5 overflow-hidden shadow-2xl transition-all duration-700 hover:bg-white/[0.04] hover:border-white/10">
+          <div class="relative z-10 p-12 md:p-20 rounded-xl bg-white/[0.02] backdrop-blur-3xl border border-white/5 overflow-hidden shadow-2xl transition-all duration-700 hover:bg-white/[0.04] hover:border-white/10">
             <div class="absolute top-0 right-0 w-full h-full bg-linear-to-br from-blue-500/[0.03] to-transparent pointer-events-none"></div>
             
             <div class="relative z-10 text-center max-w-2xl mx-auto">

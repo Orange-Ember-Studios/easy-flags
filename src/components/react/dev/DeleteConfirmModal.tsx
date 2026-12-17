@@ -30,7 +30,7 @@ export function DeleteConfirmModal({
       />
       
       {/* Modal Container */}
-      <div className="relative bg-[#0b0e14]/80 backdrop-blur-2xl border border-rose-500/20 rounded-[40px] shadow-3xl max-w-lg w-full animate-in zoom-in-95 duration-500 overflow-hidden text-sans">
+      <div className="relative bg-[#0b0e14]/80 backdrop-blur-2xl border border-rose-500/20 rounded-xl shadow-3xl max-w-lg w-full animate-in zoom-in-95 duration-500 overflow-hidden text-sans">
         {/* Internal Aurora Effects */}
         <div className="absolute top-0 right-0 w-64 h-64 bg-rose-500/10 blur-[100px] -z-10" />
         <div className="absolute bottom-0 left-0 w-64 h-64 bg-red-500/10 blur-[100px] -z-10" />
@@ -51,7 +51,7 @@ export function DeleteConfirmModal({
           </p>
 
           {rowData && Object.keys(rowData).length > 0 && (
-            <div className="bg-slate-950/40 border border-white/5 rounded-[28px] p-8 mb-10 max-h-56 overflow-y-auto custom-scrollbar relative shadow-inner space-y-4">
+            <div className="bg-slate-950/40 border border-white/5 rounded-xl p-8 mb-10 max-h-56 overflow-y-auto custom-scrollbar relative shadow-inner space-y-4">
               <p className="text-[10px] font-black text-slate-500 uppercase tracking-[0.3em] mb-4">Object Identity Snapshot</p>
               {Object.entries(rowData).slice(0, 5).map(([key, value]) => (
                 <div key={key} className="flex items-center justify-between gap-6 border-b border-white/[0.03] pb-3 last:border-0 last:pb-0">

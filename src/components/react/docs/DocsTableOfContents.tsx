@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import { useState, useMemo, useRef } from "react";
 import { useTranslate, useLocalizedPath } from "@/infrastructure/i18n/context";
 import type { AvailableLanguages } from "@/infrastructure/i18n/locales";
 
@@ -20,6 +20,8 @@ export default function DocsTableOfContents({ initialLocale }: DocsTableOfConten
   const l = useLocalizedPath();
   const [isOpen, setIsOpen] = useState(false);
   const [activeId, setActiveId] = useState("");
+  const drawerRef = useRef<HTMLElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   const sections: Section[] = useMemo(() => [
     {
@@ -39,153 +41,165 @@ export default function DocsTableOfContents({ initialLocale }: DocsTableOfConten
     { id: "troubleshooting", title: t('docs.faqTitle'), icon: "HelpCircle" },
   ], [t]);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: "-100px 0% -80% 0%" }
+  const closeDrawer = () => {
+    setIsOpen(false);
+    triggerRef.current?.focus();
+  };
+
+  const handleDrawerKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
+    if (e.key === "Escape") {
+      e.stopPropagation();
+      closeDrawer();
+      return;
+    }
+    if (e.key !== "Tab" || !drawerRef.current) return;
+    const focusable = drawerRef.current.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
     );
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
 
-    sections.forEach((section) => {
-      const el = document.getElementById(section.id);
-      if (el) observer.observe(el);
-      section.subsections?.forEach((sub) => {
-        const subEl = document.getElementById(sub.id);
-        if (subEl) observer.observe(subEl);
-      });
-    });
-
-    return () => observer.disconnect();
-  }, [sections]);
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
+  const handleScroll = (sectionId: string) => {
+    setActiveId(sectionId);
+    const element = document.getElementById(sectionId);
     if (element) {
-      const article = document.querySelector("article");
-      if (article) {
-        const elementRect = element.getBoundingClientRect();
-        const articleRect = article.getBoundingClientRect();
-        const scrollOffset = elementRect.top - articleRect.top + article.scrollTop;
-        const marginOffset = 100;
-        
-        article.scrollTo({
-          top: scrollOffset - marginOffset,
-          behavior: "smooth",
-        });
-      }
+      element.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    if (isOpen) {
       setIsOpen(false);
+      triggerRef.current?.focus();
     }
   };
 
   return (
     <>
       <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-8 right-8 md:hidden z-100 w-14 h-14 bg-cyan-500 text-white rounded-full shadow-2xl flex items-center justify-center transition-all active:scale-95 shadow-cyan-500/20"
+        ref={triggerRef}
+        onClick={() => setIsOpen(true)}
+        aria-expanded={isOpen}
+        aria-controls="docs-toc-drawer"
+        className="fixed bottom-6 right-6 lg:hidden z-40 h-12 px-4 rounded-full bg-accent text-[#04121a] font-semibold text-sm inline-flex items-center gap-2 shadow-lg"
       >
-        {isOpen ? (
-          <Icon name="X" size={24} strokeWidth={2.5} />
-        ) : (
-          <Icon name="Menu" size={24} strokeWidth={2.5} />
-        )}
+        <Icon name="Menu" size={18} />
+        {t('docs.title')}
       </button>
 
+      {isOpen && (
+        <div
+          className="fixed inset-0 bg-black/60 lg:hidden z-40"
+          onClick={closeDrawer}
+          aria-hidden="true"
+        />
+      )}
+
       <nav
-        className={`fixed left-0 top-0 h-screen w-80 bg-[#06080f]/80 backdrop-blur-2xl border-r border-white/5 p-8 pt-24 pb-32 overflow-y-auto transition-all duration-500 ease-in-out z-90 md:relative md:pt-10 md:pb-32 lg:w-80 md:translate-x-0 ${
-          isOpen ? "translate-x-0 opacity-100" : "-translate-x-full md:opacity-100"
+        id="docs-toc-drawer"
+        ref={drawerRef}
+        aria-label={t('docs.title')}
+        aria-hidden={!isOpen ? undefined : false}
+        onKeyDown={handleDrawerKeyDown}
+        className={`fixed inset-y-0 left-0 w-72 max-w-[85vw] bg-surface-1 border-r border-line p-6 overflow-y-auto z-50 transition-transform duration-300 lg:sticky lg:top-16 lg:z-10 lg:h-[calc(100vh-4rem)] lg:w-[260px] lg:shrink-0 lg:translate-x-0 lg:border-r lg:bg-transparent lg:transition-none ${
+          isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="mb-8 px-2">
-          <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500 mb-6 px-1">
-            {t('docs.title')}
-          </h2>
-          
-          <ul className="space-y-1">
-            {sections.map((section) => {
-              const isActive = activeId === section.id || section.subsections?.some(s => s.id === activeId);
-              
-              return (
-                <li key={section.id} className="group">
-                  <button
-                    onClick={() => scrollToSection(section.id)}
-                    className={`w-full text-left px-4 py-3 rounded-xl transition-all duration-300 flex items-center gap-3 border ${
-                      isActive 
-                        ? "bg-cyan-500/10 border-cyan-500/20 text-white font-bold" 
-                        : "bg-transparent border-transparent text-slate-400 hover:text-white hover:bg-white/5"
-                    }`}
-                  >
-                    <span className={`transition-colors ${isActive ? "text-cyan-400" : "text-slate-500 group-hover:text-cyan-300"}`}>
-                      <Icon name={section.icon} size={18} />
-                    </span>
-                    <span className="text-sm">{section.title}</span>
-                  </button>
-                  
-                  {section.subsections && (
-                    <ul className="ml-10 mt-1 space-y-1 overflow-hidden transition-all">
-                      {section.subsections.map((sub) => (
-                        <li key={sub.id}>
-                          <button
-                            onClick={() => scrollToSection(sub.id)}
-                            className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition-all duration-200 border ${
-                              activeId === sub.id
-                                ? "text-cyan-400 border-transparent font-bold"
-                                : "text-slate-500 border-transparent hover:text-slate-300"
-                            }`}
-                          >
-                            {sub.title}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              );
-            })}
-            
-            {/* API Reference Link */}
-            <li className="group mt-4 pt-4 border-t border-white/5">
-              <a
-                href={l("/api-reference")}
-                className="w-full text-left px-4 py-3 rounded-xl transition-all duration-300 flex items-center gap-3 border bg-transparent border-transparent text-slate-400 hover:text-white hover:bg-white/5"
-              >
-                <span className="text-slate-500 group-hover:text-emerald-400 transition-colors">
-                  <Icon name="Zap" size={18} />
-                </span>
-                <span className="text-sm font-bold">{t('apiReference.title')}</span>
-                <Icon name="ArrowRight" size={14} className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
-              </a>
-            </li>
-          </ul>
+        <div className="flex items-center justify-between mb-6 lg:hidden">
+          <h2 className="text-sm font-semibold text-fg">{t('docs.title')}</h2>
+          <button
+            onClick={closeDrawer}
+            aria-label={t('common.close')}
+            className="w-11 h-11 flex items-center justify-center rounded-md text-fg-muted hover:text-fg hover:bg-surface-2"
+          >
+            <Icon name="X" size={20} />
+          </button>
         </div>
 
-        <div className="mt-auto px-4 py-6 rounded-2xl bg-linear-to-br from-cyan-500/10 to-blue-500/10 border border-white/5">
+        <h2 className="hidden lg:block text-xs font-bold uppercase tracking-[0.2em] text-fg-muted mb-4 px-2">
+          {t('docs.title')}
+        </h2>
+
+        <ul className="space-y-1">
+          {sections.map((section) => {
+            const isActive = activeId === section.id || section.subsections?.some(s => s.id === activeId);
+
+            return (
+              <li key={section.id}>
+                <button
+                  onClick={() => handleScroll(section.id)}
+                  aria-current={isActive ? "true" : undefined}
+                  className={`w-full min-h-11 text-left px-3 py-2 rounded-md transition-colors flex items-center gap-3 border ${
+                    isActive
+                      ? "bg-accent/10 border-accent/20 text-fg font-semibold"
+                      : "bg-transparent border-transparent text-fg-secondary hover:text-fg hover:bg-surface-2"
+                  }`}
+                >
+                  <span className={isActive ? "text-accent" : "text-fg-muted"}>
+                    <Icon name={section.icon} size={16} />
+                  </span>
+                  <span className="text-sm">{section.title}</span>
+                </button>
+
+                {section.subsections && (
+                  <ul className="ml-8 mt-1 space-y-1">
+                    {section.subsections.map((sub) => (
+                      <li key={sub.id}>
+                        <button
+                          onClick={() => handleScroll(sub.id)}
+                          aria-current={activeId === sub.id ? "true" : undefined}
+                          className={`w-full min-h-11 text-left px-3 py-2 rounded-md text-xs transition-colors ${
+                            activeId === sub.id
+                              ? "text-accent font-semibold"
+                              : "text-fg-muted hover:text-fg-secondary"
+                          }`}
+                        >
+                          {sub.title}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            );
+          })}
+
+          <li className="mt-4 pt-4 border-t border-line">
+            <a
+              href={l("/api-reference")}
+              className="w-full min-h-11 text-left px-3 py-2 rounded-md transition-colors flex items-center gap-3 text-fg-secondary hover:text-fg hover:bg-surface-2"
+            >
+              <span className="text-fg-muted">
+                <Icon name="Zap" size={16} />
+              </span>
+              <span className="text-sm font-semibold">{t('apiReference.title')}</span>
+              <Icon name="ArrowRight" size={14} className="ml-auto" />
+            </a>
+          </li>
+        </ul>
+
+        <div className="mt-8 px-3 py-4 rounded-lg bg-surface-2 border border-line">
           <div className="flex items-center gap-2 mb-2">
-            <div className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></div>
-            <p className="text-white text-xs font-bold">{t('docs.proSupport') || 'Pro Support'}</p>
+            <div className="w-1.5 h-1.5 rounded-full bg-accent"></div>
+            <p className="text-fg text-xs font-semibold">{t('docs.proSupport') || 'Pro Support'}</p>
           </div>
-          <p className="text-slate-400 text-[10px] leading-relaxed mb-4">
+          <p className="text-fg-muted text-[11px] leading-relaxed mb-3">
             {t('docs.proSupportDesc') || 'Need custom architecture help? Contact our flags experts.'}
           </p>
           <a
             href={l("/contact")}
-            className="block w-full text-center py-2 rounded-lg bg-cyan-500 text-white text-[10px] font-bold uppercase tracking-widest hover:bg-cyan-400 transition-colors shadow-lg shadow-cyan-500/20"
+            className="block min-h-11 leading-[2.75rem] text-center rounded-md bg-accent text-[#04121a] text-xs font-semibold hover:bg-accent-strong transition-colors"
           >
             {t('common.getHelp') || 'Get Help'}
           </a>
         </div>
       </nav>
-
-      {isOpen && (
-        <div
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm md:hidden z-80 animate-in fade-in duration-300"
-          onClick={() => setIsOpen(false)}
-        />
-      )}
     </>
   );
 }

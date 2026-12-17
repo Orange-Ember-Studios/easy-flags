@@ -254,7 +254,7 @@ function CustomerDataModal({
         className="absolute inset-0 bg-[#06080f]/80 backdrop-blur-xl animate-in fade-in duration-300"
         onClick={onClose}
       />
-      <div className="relative bg-[#0b0e14]/95 border border-white/10 rounded-[2.5rem] shadow-2xl max-w-md w-full flex flex-col animate-in zoom-in-95 duration-300">
+      <div className="relative bg-[#0b0e14]/95 border border-white/10 rounded-xl shadow-2xl max-w-md w-full flex flex-col animate-in zoom-in-95 duration-300">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[2px] bg-linear-to-r from-transparent via-cyan-500/50 to-transparent"></div>
 
         <div className="shrink-0 p-8 flex justify-between items-start">

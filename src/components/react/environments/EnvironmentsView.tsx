@@ -301,7 +301,7 @@ export default function EnvironmentsView({
           )}
 
           {/* Header Section */}
-          <div className="relative group overflow-hidden bg-white/[0.02] backdrop-blur-md border border-white/5 rounded-[40px] p-8 md:p-14 transition-all hover:bg-white/[0.04] hover:border-white/10">
+          <div className="relative group overflow-hidden bg-white/[0.02] backdrop-blur-md border border-white/5 rounded-xl p-8 md:p-14 transition-all hover:bg-white/[0.04] hover:border-white/10">
             <div className="absolute top-0 right-0 w-full h-full bg-linear-to-br from-cyan-500/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
 
             <div className="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-end gap-10">
@@ -394,7 +394,7 @@ export default function EnvironmentsView({
               return (
                 <div
                   key={env.id}
-                  className={`group relative bg-white/[0.02] backdrop-blur-md border border-white/5 rounded-[32px] p-8 transition-all duration-500 hover:bg-white/[0.04] hover:shadow-[0_20px_50px_rgba(255,255,255,0.02)] hover:-translate-y-2 flex flex-col h-full overflow-hidden`}
+                  className={`group relative bg-white/[0.02] backdrop-blur-md border border-white/5 rounded-xl p-8 transition-all duration-500 hover:bg-white/[0.04] hover:shadow-[0_20px_50px_rgba(255,255,255,0.02)] hover:-translate-y-2 flex flex-col h-full overflow-hidden`}
                 >
                   {/* Status Glow */}
                   <div
@@ -605,7 +605,7 @@ export default function EnvironmentsView({
         title={t("environments.confirmDeleteTitle")}
       >
         <div className="space-y-8">
-          <div className="bg-rose-500/5 border border-rose-500/20 rounded-4xl p-6 text-center space-y-4">
+          <div className="bg-rose-500/5 border border-rose-500/20 rounded-xl p-6 text-center space-y-4">
             <div className="w-16 h-16 rounded-full bg-rose-500/10 flex items-center justify-center text-rose-500 mx-auto border border-rose-500/20">
               <Icon name="Trash" size={24} strokeWidth={2.5} />
             </div>

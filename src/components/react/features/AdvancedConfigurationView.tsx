@@ -155,14 +155,14 @@ export default function AdvancedConfigurationView({
     >
       <div className="animate-in fade-in duration-1000 space-y-12">
         {/* Header Hero */}
-        <div className="relative group overflow-hidden bg-white/[0.02] backdrop-blur-2xl border border-white/10 rounded-[48px] p-8 md:p-14 transition-all hover:bg-white/[0.04] hover:border-white/20 shadow-3xl">
+        <div className="relative group overflow-hidden bg-white/[0.02] backdrop-blur-2xl border border-white/10 rounded-xl p-8 md:p-14 transition-all hover:bg-white/[0.04] hover:border-white/20 shadow-3xl">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[40%] h-[2px] bg-linear-to-r from-transparent via-cyan-500/50 to-transparent"></div>
           <div className="absolute top-0 right-0 w-full h-full bg-linear-to-br from-cyan-500/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
           
           <div className="relative z-10">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-10">
               <div className="flex items-center gap-8">
-                <div className="w-16 h-16 md:w-20 md:h-20 rounded-[28px] bg-linear-to-br from-cyan-400/20 to-blue-600/20 flex items-center justify-center text-cyan-400 border border-cyan-500/20 shadow-2xl group-hover:scale-110 transition-transform duration-700">
+                <div className="w-16 h-16 md:w-20 md:h-20 rounded-xl bg-linear-to-br from-cyan-400/20 to-blue-600/20 flex items-center justify-center text-cyan-400 border border-cyan-500/20 shadow-2xl group-hover:scale-110 transition-transform duration-700">
                   <Icon name="Settings" size={32} />
                 </div>
                 <div>
@@ -218,7 +218,7 @@ export default function AdvancedConfigurationView({
           {/* Main Controls */}
           <div className="lg:col-span-8 space-y-8">
             {/* Rollout Configuration */}
-            <section className="bg-white/[0.02] backdrop-blur-2xl border border-white/10 rounded-[48px] p-8 md:p-12 transition-all duration-500 hover:bg-white/[0.04] hover:border-cyan-500/20 shadow-3xl overflow-hidden group">
+            <section className="bg-white/[0.02] backdrop-blur-2xl border border-white/10 rounded-xl p-8 md:p-12 transition-all duration-500 hover:bg-white/[0.04] hover:border-cyan-500/20 shadow-3xl overflow-hidden group">
               <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/5 blur-[100px] rounded-full -mr-40 -mt-40 transition-opacity opacity-0 group-hover:opacity-100"></div>
 
               <div className="relative z-10">
@@ -334,7 +334,7 @@ export default function AdvancedConfigurationView({
             </section>
 
             {/* Targeting Rules */}
-            <section className="bg-white/[0.02] backdrop-blur-2xl border border-white/10 rounded-[48px] p-8 md:p-12 transition-all duration-500 hover:bg-white/[0.04] hover:border-purple-500/20 shadow-3xl overflow-hidden group">
+            <section className="bg-white/[0.02] backdrop-blur-2xl border border-white/10 rounded-xl p-8 md:p-12 transition-all duration-500 hover:bg-white/[0.04] hover:border-purple-500/20 shadow-3xl overflow-hidden group">
               <div className="absolute top-0 right-0 w-80 h-80 bg-purple-500/5 blur-[100px] rounded-full -mr-40 -mt-40 transition-opacity opacity-0 group-hover:opacity-100"></div>
 
               <div className="relative z-10">
@@ -362,7 +362,7 @@ export default function AdvancedConfigurationView({
                 </div>
 
                 {!features?.targeting ? (
-                  <div className="bg-purple-500/[0.03] border border-purple-500/10 rounded-[32px] p-12 text-center flex flex-col items-center gap-6 relative overflow-hidden group/lock">
+                  <div className="bg-purple-500/[0.03] border border-purple-500/10 rounded-xl p-12 text-center flex flex-col items-center gap-6 relative overflow-hidden group/lock">
                     <div className="absolute inset-0 bg-linear-to-b from-transparent to-purple-500/[0.02]"></div>
                     <div className="w-16 h-16 rounded-3xl bg-white/5 flex items-center justify-center text-purple-500/40 relative z-10 group-hover/lock:scale-110 transition-transform duration-500">
                       <Icon name="Lock" size={32} />
@@ -377,7 +377,7 @@ export default function AdvancedConfigurationView({
                   <>
                     <div className="space-y-4 mb-14">
                       {targetingRules.length === 0 ? (
-                        <div className="bg-white/[0.01] border border-dashed border-white/10 rounded-[32px] py-16 text-center group-hover:bg-white/[0.02] transition-colors">
+                        <div className="bg-white/[0.01] border border-dashed border-white/10 rounded-xl py-16 text-center group-hover:bg-white/[0.02] transition-colors">
                           <p className="text-slate-600 text-sm font-bold uppercase tracking-widest italic">
                             No active segment filters.
                           </p>
@@ -413,7 +413,7 @@ export default function AdvancedConfigurationView({
                       )}
                     </div>
 
-                    <div className="bg-white/[0.01] border border-white/10 rounded-[32px] p-8 md:p-10 space-y-10 shadow-inner relative overflow-hidden">
+                    <div className="bg-white/[0.01] border border-white/10 rounded-xl p-8 md:p-10 space-y-10 shadow-inner relative overflow-hidden">
                       <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/[0.02] blur-3xl"></div>
                       <p className="text-[10px] font-black text-slate-500 uppercase tracking-[0.25em] px-1">
                         APPEND LOGIC MODULE
@@ -471,7 +471,7 @@ export default function AdvancedConfigurationView({
                       </div>
                       <button
                         onClick={handleAddRule}
-                        className="w-full py-4.5 bg-purple-600/10 hover:bg-purple-600/20 border border-purple-500/20 text-purple-400 rounded-[20px] text-[10px] font-black uppercase tracking-[0.25em] transition-all hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-3 shadow-2xl relative z-10"
+                        className="w-full py-4.5 bg-purple-600/10 hover:bg-purple-600/20 border border-purple-500/20 text-purple-400 rounded-xl text-[10px] font-black uppercase tracking-[0.25em] transition-all hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-3 shadow-2xl relative z-10"
                       >
                         <Icon name="PlusCircle" size={18} />
                         Append Segment Rule
@@ -486,7 +486,7 @@ export default function AdvancedConfigurationView({
           {/* Sidebar Config */}
           <div className="lg:col-span-4 space-y-8 animate-in slide-in-from-right-10 duration-1000">
             {/* Default Value */}
-            <section className="bg-white/[0.02] backdrop-blur-2xl border border-white/10 rounded-[48px] p-8 shadow-3xl relative overflow-hidden group">
+            <section className="bg-white/[0.02] backdrop-blur-2xl border border-white/10 rounded-xl p-8 shadow-3xl relative overflow-hidden group">
                <div className="absolute -bottom-24 -right-24 w-48 h-48 bg-cyan-500/5 blur-[80px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
 
               <div className="flex items-center gap-4 mb-10 relative z-10">
@@ -500,10 +500,10 @@ export default function AdvancedConfigurationView({
 
               <div className="relative z-10">
                 {featureType === "boolean" ? (
-                  <div className="grid grid-cols-2 gap-3 p-1.5 bg-slate-950/60 rounded-[22px] border border-white/10 shadow-inner">
+                  <div className="grid grid-cols-2 gap-3 p-1.5 bg-slate-950/60 rounded-xl border border-white/10 shadow-inner">
                     <button
                       onClick={() => setDefaultValue("false")}
-                      className={`py-4 rounded-[18px] font-black text-xs uppercase tracking-[0.2em] transition-all duration-500 ${
+                      className={`py-4 rounded-xl font-black text-xs uppercase tracking-[0.2em] transition-all duration-500 ${
                         defaultValue === "false"
                           ? "bg-red-500/20 border border-red-500/20 text-red-500 shadow-[0_0_20px_rgba(239,68,68,0.2)]"
                           : "text-slate-400 hover:text-slate-400"
@@ -513,7 +513,7 @@ export default function AdvancedConfigurationView({
                     </button>
                     <button
                       onClick={() => setDefaultValue("true")}
-                      className={`py-4 rounded-[18px] font-black text-xs uppercase tracking-[0.2em] transition-all duration-500 ${
+                      className={`py-4 rounded-xl font-black text-xs uppercase tracking-[0.2em] transition-all duration-500 ${
                         defaultValue === "true"
                           ? "bg-emerald-500/20 border border-emerald-500/20 text-emerald-500 shadow-[0_0_20px_rgba(16,185,129,0.2)]"
                           : "text-slate-400 hover:text-slate-400"
@@ -538,7 +538,7 @@ export default function AdvancedConfigurationView({
                       <textarea
                         value={defaultValue}
                         onChange={(e) => setDefaultValue(e.target.value)}
-                        className="w-full bg-slate-950/60 border border-white/10 rounded-[24px] px-5 py-5 text-white text-xs font-mono h-48 resize-none outline-none focus:ring-4 focus:ring-cyan-500/10 transition-all shadow-inner leading-relaxed hover:bg-slate-950/80"
+                        className="w-full bg-slate-950/60 border border-white/10 rounded-xl px-5 py-5 text-white text-xs font-mono h-48 resize-none outline-none focus:ring-4 focus:ring-cyan-500/10 transition-all shadow-inner leading-relaxed hover:bg-slate-950/80"
                       />
                     )}
                   </div>
@@ -547,7 +547,7 @@ export default function AdvancedConfigurationView({
             </section>
 
             {/* Scheduling */}
-            <section className="bg-white/[0.02] backdrop-blur-2xl border border-white/10 rounded-[48px] p-8 shadow-3xl relative overflow-hidden group">
+            <section className="bg-white/[0.02] backdrop-blur-2xl border border-white/10 rounded-xl p-8 shadow-3xl relative overflow-hidden group">
               <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/5 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
               
               <div className="flex items-center justify-between mb-10 relative z-10">
@@ -574,7 +574,7 @@ export default function AdvancedConfigurationView({
               </div>
 
               {!features?.scheduling ? (
-                <div className="bg-amber-500/[0.03] border border-amber-500/10 rounded-[28px] p-6 text-center group/prem relative z-10">
+                <div className="bg-amber-500/[0.03] border border-amber-500/10 rounded-xl p-6 text-center group/prem relative z-10">
                    <p className="text-amber-500/80 font-black text-[9px] uppercase tracking-[0.25em] mb-2 leading-none">PREMIUM MODULE</p>
                    <p className="text-slate-500 text-[10px] mb-4 leading-relaxed font-bold">Automated deployment scheduling is currently locked.</p>
 <a href={l("/billing")} className="inline-flex items-center gap-2 text-[9px] font-black text-amber-500 uppercase tracking-widest hover:text-amber-400 transition-all group-hover/prem:gap-3">
@@ -625,7 +625,7 @@ export default function AdvancedConfigurationView({
                   </div>
                 </div>
               ) : (
-                <div className="bg-white/[0.01] rounded-[28px] border border-white/5 p-6 relative z-10">
+                <div className="bg-white/[0.01] rounded-xl border border-white/5 p-6 relative z-10">
                   <p className="text-xs text-slate-600 font-bold leading-relaxed uppercase tracking-tighter italic">
                     Manual sync mode active. Configuration will be deployed
                     immediately upon publication.
@@ -638,7 +638,7 @@ export default function AdvancedConfigurationView({
             <div className="space-y-5 pt-8">
               <button
                 onClick={handleSaveConfiguration}
-                className="w-full py-6 bg-linear-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white rounded-[32px] font-black text-xs uppercase tracking-[0.3em] shadow-[0_20px_60px_-10px_rgba(6,182,212,0.4)] transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-4 group/btn border border-white/20"
+                className="w-full py-6 bg-linear-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white rounded-xl font-black text-xs uppercase tracking-[0.3em] shadow-[0_20px_60px_-10px_rgba(6,182,212,0.4)] transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-4 group/btn border border-white/20"
               >
                 <Icon name="Save" size={20} className="group-hover/btn:rotate-12 transition-transform" />
                 Commit to Edge

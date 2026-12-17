@@ -1,5 +1,6 @@
 ---
 import CheckoutButton from "@/components/react/billing/CheckoutButton";
+import PricingComparison from "@/components/react/billing/PricingComparison";
 import { PricingService } from "@application/services/pricing.service";
 import type { PricingPlan, UserSubscription } from "@domain/entities";
 import { getTranslator, getLocale } from "@/infrastructure/i18n/astro";
@@ -107,49 +108,50 @@ const currentPlanPrice = userSubscription?.plan?.price_usd ?? -1;
 
         return (
           <div
-            class={`relative group flex flex-col p-10 rounded-[48px] transition-all duration-700 border backdrop-blur-2xl ${
+            class={`relative group flex flex-col p-6 sm:p-8 rounded-xl transition-colors border ${
               plan.is_recommended
-                ? "bg-white/[0.05] border-cyan-500/40 shadow-[0_40px_80px_-20px_rgba(6,182,212,0.3)] md:scale-105 md:-translate-y-4 z-10"
-                : "bg-white/[0.02] border-white/5 hover:border-white/20 hover:bg-white/[0.04] shadow-2xl"
-            }`}
+                ? "bg-surface-1 border-accent/40 shadow-xl z-10"
+                : "bg-surface-1/60 border-line hover:border-fg-muted/30"
+            } ${isCurrentPlan ? "ring-2 ring-accent/50" : ""}`}
           >
             {plan.is_recommended && (
-              <div class="absolute -top-5 left-1/2 -translate-x-1/2 px-6 py-2 bg-linear-to-r from-cyan-500 to-blue-600 rounded-full text-[10px] font-black text-[#04121a] tracking-[0.2em] uppercase whitespace-nowrap shadow-2xl shadow-cyan-500/40 border border-white/20">
+              <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-accent rounded-full text-[10px] font-bold text-[#04121a] tracking-wide uppercase whitespace-nowrap">
                 {t("billing.mostPopular")}
               </div>
             )}
-
-            <div class="mb-10 relative">
-              <div class={`w-14 h-14 rounded-2xl flex items-center justify-center mb-8 border transition-transform duration-700 group-hover:scale-110 shadow-inner ${
-                plan.is_recommended ? "bg-cyan-500/10 border-cyan-500/20 text-cyan-400" : "bg-white/5 border-white/5 text-slate-400"
-              }`}>
-                 <Icon name={plan.slug === 'lab' ? 'Box' : plan.slug === 'basic' ? 'Zap' : 'Shield'} size={28} />
+            {isCurrentPlan && (
+              <div class="absolute -top-3 right-4 px-3 py-1 bg-ok rounded-full text-[10px] font-bold text-white tracking-wide uppercase whitespace-nowrap">
+                {t("billing.currentPlan")}
               </div>
-              <h2
-                class={`text-2xl font-black mb-3 tracking-tight ${
-                  plan.is_recommended ? "text-cyan-400" : "text-white"
-                }`}
-              >
+            )}
+
+            <div class="mb-6">
+              <div class={`w-10 h-10 rounded-md flex items-center justify-center mb-4 border ${
+                plan.is_recommended ? "bg-accent/10 border-accent/20 text-accent" : "bg-surface-2 border-line text-fg-secondary"
+              }`}>
+                 <Icon name={plan.slug === 'lab' ? 'Box' : plan.slug === 'basic' ? 'Zap' : 'Shield'} size={20} />
+              </div>
+              <h2 class="text-lg font-semibold mb-1 text-fg">
                 {t(`billing.plans.${plan.slug}.name`) || plan.name}
               </h2>
-              <p class="text-slate-400 text-sm leading-relaxed font-medium">
+              <p class="text-fg-secondary text-sm leading-relaxed">
                 {t(`billing.plans.${plan.slug}.description`) ||
                   plan.description}
               </p>
             </div>
 
-            <div class="flex items-baseline gap-2 mb-10">
-              <span class="text-5xl font-black text-white tracking-tighter">
+            <div class="flex items-baseline gap-1.5 mb-6">
+              <span class="text-3xl font-bold text-fg font-display tracking-tight">
                 {plan.price_usd === 0
                   ? t("billing.free")
                   : formatPrice(plan)}
               </span>
-              <span class="text-slate-400 font-black text-xs uppercase tracking-widest">
+              <span class="text-fg-muted text-xs font-medium">
                 {t("billing.perMonth")}
               </span>
             </div>
 
-            <div class="mb-12 w-full">
+            <div class="mb-6 w-full">
               <CheckoutButton
                 client:load
                 plan={plan}
@@ -158,26 +160,24 @@ const currentPlanPrice = userSubscription?.plan?.price_usd ?? -1;
               />
             </div>
 
-            <div class="space-y-5 flex-1 p-6 bg-white/[0.02] border border-white/5 rounded-3xl shadow-inner">
-              <p class="text-xs font-black uppercase tracking-[0.25em] text-slate-400 mb-6">
+            <div class="space-y-2.5 flex-1">
+              <p class="text-xs font-semibold uppercase tracking-wide text-fg-muted mb-3">
                 {t("billing.whatsIncluded")}
               </p>
               {plan.features?.length ? (
                 plan.features.map((feature, index) => (
-                  <div class="flex gap-4 items-center group/feature">
-                    <div
-                      class="shrink-0 w-6 h-6 rounded-full flex items-center justify-center border transition-all duration-300 group-hover/feature:scale-110 bg-cyan-500/10 border-cyan-500/20 text-cyan-400 shadow-lg shadow-cyan-500/10"
-                    >
-                      <Icon name="Check" size={14} strokeWidth={4} />
+                  <div key={index} class="flex gap-2.5 items-start">
+                    <div class="shrink-0 w-4 h-4 mt-0.5 rounded-full flex items-center justify-center text-ok">
+                      <Icon name="Check" size={12} strokeWidth={4} />
                     </div>
-                    <span class="text-slate-300 text-sm font-bold tracking-tight">
+                    <span class="text-fg-secondary text-sm">
                       {t(`billing.plans.${plan.slug}.features.${index}`) ||
                         feature.feature_name}
                     </span>
                   </div>
                 ))
               ) : (
-                <p class="text-slate-500 text-sm italic font-medium">
+                <p class="text-fg-muted text-sm italic">
                   {t("billing.noFeatures")}
                 </p>
               )}
@@ -186,5 +186,11 @@ const currentPlanPrice = userSubscription?.plan?.price_usd ?? -1;
         );
       })}
     </div>
+  )
+}
+
+{
+  !loadingError && plans.length > 0 && (
+    <PricingComparison client:load plans={plans} initialLocale={locale} currentPlanId={currentPlanId} />
   )
 }

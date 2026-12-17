@@ -20,7 +20,7 @@ export function DataTable({
   onEditRow,
 }: DataTableProps) {
   return (
-    <div className="overflow-x-auto bg-white/[0.01] rounded-[24px] border border-white/[0.05] relative group/table">
+    <div className="overflow-x-auto bg-white/[0.01] rounded-xl border border-white/[0.05] relative group/table">
       <table className="w-full text-left border-collapse">
         <thead>
           <tr className="bg-white/[0.03] border-b border-white/[0.05]">

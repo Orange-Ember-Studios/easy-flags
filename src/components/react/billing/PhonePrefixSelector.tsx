@@ -93,7 +93,7 @@ export const PhonePrefixSelector: React.FC<PhonePrefixSelectorProps> = ({
         onKeyDown={handleKeyDown}
         className="flex items-center gap-2 px-3 py-1.5 hover:bg-white/5 transition-colors rounded-l-2xl border-r border-white/10"
       >
-        <span className="text-lg leading-none">{currentCountry?.flag || "🇨🇴"}</span>
+        <span className="text-lg leading-none">{currentCountry?.flag || "CO"}</span>
         <span className="text-xs font-bold text-slate-300">{phonePrefix}</span>
         <Icon name="ChevronDown" size={10} className={`text-slate-500 transition-transform ${isOpen ? "rotate-180" : ""}`} />
       </button>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { AvailableLanguages } from "@/infrastructure/i18n/locales";
 import { Icon } from "@/components/react/shared/Icon";
+import { FlagIcon } from "@/components/react/shared/FlagIcon";
 
 interface LanguageSelectorProps {
   currentLang: AvailableLanguages;
@@ -8,9 +9,9 @@ interface LanguageSelectorProps {
 }
 
 const languages = [
-  { code: "en", name: "English", flag: "🇺🇸" },
-  { code: "es", name: "Español", flag: "🇪🇸" },
-  { code: "fr", name: "Français", flag: "🇫🇷" },
+  { code: "en", name: "English" },
+  { code: "es", name: "Español" },
+  { code: "fr", name: "Français" },
 ];
 
 export default function LanguageSelector({ currentLang, currentPath }: LanguageSelectorProps) {
@@ -21,43 +22,46 @@ export default function LanguageSelector({ currentLang, currentPath }: LanguageS
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/5 bg-white/5 hover:bg-white/10 text-sm font-medium text-slate-300 hover:text-white transition-all duration-200"
+        aria-expanded={isOpen}
+        aria-haspopup="menu"
+        className="flex items-center gap-2 min-h-11 px-3 rounded-md border border-line bg-transparent hover:bg-surface-2 text-sm font-medium text-fg-secondary hover:text-fg transition-colors"
       >
-        <span className="text-base leading-none">{currentLanguage.flag}</span>
+        <FlagIcon code={currentLanguage.code} className="w-4 h-3 rounded-[2px]" />
         <span className="hidden sm:inline">{currentLanguage.name}</span>
-        <Icon 
-          name="ChevronDown" 
-          size={14} 
-          className={`transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} 
+        <Icon
+          name="ChevronDown"
+          size={14}
+          className={`transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
         />
       </button>
 
       {isOpen && (
         <>
-          <div 
-            className="fixed inset-0 z-40" 
+          <div
+            className="fixed inset-0 z-40"
             onClick={() => setIsOpen(false)}
+            aria-hidden="true"
           ></div>
-          <div className="absolute right-0 mt-2 w-48 bg-[#0b0e14] border border-white/10 rounded-2xl shadow-2xl z-50 overflow-hidden divide-y divide-white/5 backdrop-blur-xl animate-in fade-in zoom-in duration-200">
-            <div className="py-2">
-              {languages.map((lang) => (
-                <a
-                  key={lang.code}
-                  href={`/api/i18n/set-language?lang=${lang.code}&redirect=${encodeURIComponent(currentPath)}`}
-                  className={`flex items-center gap-3 px-4 py-3 text-sm transition-colors duration-200 ${
-                    currentLang === lang.code
-                      ? "text-cyan-400 bg-cyan-500/5 font-medium"
-                      : "text-slate-300 hover:bg-white/5 hover:text-white"
-                  }`}
-                >
-                  <span className="text-lg">{lang.flag}</span>
-                  <span>{lang.name}</span>
-                  {currentLang === lang.code && (
-                    <div className="ml-auto w-1.5 h-1.5 rounded-full bg-cyan-500 shadow-[0_0_8px_rgba(6,182,212,0.5)]"></div>
-                  )}
-                </a>
-              ))}
-            </div>
+          <div role="menu" className="absolute right-0 mt-2 w-48 bg-surface-1 border border-line rounded-lg shadow-2xl z-50 overflow-hidden">
+            {languages.map((lang) => (
+              <a
+                key={lang.code}
+                href={`/api/i18n/set-language?lang=${lang.code}&redirect=${encodeURIComponent(currentPath)}`}
+                role="menuitem"
+                aria-current={currentLang === lang.code ? "true" : undefined}
+                className={`flex items-center gap-3 min-h-11 px-4 text-sm transition-colors ${
+                  currentLang === lang.code
+                    ? "text-accent bg-accent/5 font-medium"
+                    : "text-fg-secondary hover:bg-surface-2 hover:text-fg"
+                }`}
+              >
+                <FlagIcon code={lang.code} className="w-4 h-3 rounded-[2px]" />
+                <span>{lang.name}</span>
+                {currentLang === lang.code && (
+                  <div className="ml-auto w-1.5 h-1.5 rounded-full bg-accent"></div>
+                )}
+              </a>
+            ))}
           </div>
         </>
       )}

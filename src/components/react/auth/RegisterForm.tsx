@@ -2,6 +2,9 @@ import { useState } from "react";
 import { Icon } from "@/components/react/shared/Icon";
 import { useTranslate, useLocalizedPath } from "@/infrastructure/i18n/context";
 import type { AvailableLanguages } from "@/infrastructure/i18n/locales";
+import { Button } from "@/components/react/ui/Button";
+import { Input } from "@/components/react/ui/Input";
+import { Card } from "@/components/react/ui/Card";
 
 interface RegisterFormProps {
   initialLocale?: AvailableLanguages;
@@ -19,6 +22,7 @@ export default function RegisterForm({ initialLocale }: RegisterFormProps) {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.currentTarget;
@@ -74,168 +78,121 @@ export default function RegisterForm({ initialLocale }: RegisterFormProps) {
 
   if (isSuccess) {
     return (
-      <div className="bg-white/[0.02] backdrop-blur-3xl border border-white/5 rounded-[40px] p-10 md:p-14 shadow-2xl relative overflow-hidden group text-center space-y-8 animate-in zoom-in duration-500">
-        <div className="w-24 h-24 bg-linear-to-r from-purple-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto shadow-2xl shadow-purple-500/20">
-          <Icon name="Mail" size={40} className="text-white" />
+      <Card className="w-full max-w-[400px] mx-auto p-6 sm:p-8 text-center space-y-6">
+        <div className="w-14 h-14 bg-accent/10 border border-accent/20 rounded-full flex items-center justify-center mx-auto text-accent">
+          <Icon name="Mail" size={28} />
         </div>
         <div>
-          <h2 className="text-3xl font-black text-white uppercase tracking-tighter mb-4">{t("auth.uplinkEstablished")}</h2>
-          <p className="text-slate-400 text-lg">{t("auth.verificationSent")} <span className="text-white font-bold">{formData.email}</span>. {t("auth.verificationSentSuffix")}</p>
+          <h2 className="text-xl font-semibold text-fg mb-2">{t("auth.uplinkEstablished")}</h2>
+          <p className="text-fg-secondary text-sm leading-relaxed">
+            {t("auth.verificationSent")} <span className="text-fg font-medium">{formData.email}</span>. {t("auth.verificationSentSuffix")}
+          </p>
         </div>
-        <div className="pt-8 border-t border-white/5">
+        <div className="pt-5 border-t border-line">
           <a
             href={l("/login")}
-            className="inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 px-8 py-4 rounded-2xl font-black text-xs uppercase tracking-widest text-white transition-all border border-white/5"
+            className="inline-flex w-full min-h-11 items-center justify-center gap-2 rounded-md border border-line text-fg text-sm font-medium hover:bg-surface-2 transition-colors"
           >
             {t("auth.returnToLogin")} <Icon name="ArrowRight" size={16} />
           </a>
         </div>
-      </div>
+      </Card>
     );
   }
 
   return (
-    <div className="bg-white/[0.02] backdrop-blur-3xl border border-white/5 rounded-[40px] p-10 md:p-14 shadow-2xl relative overflow-hidden group">
-      {/* Aurora glow effect inside card */}
-      <div className="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/5 blur-[80px] rounded-full translate-y-1/2 -translate-x-1/2 group-hover:bg-purple-500/10 transition-colors duration-1000"></div>
-
-      <form onSubmit={handleSubmit} className="relative z-10 space-y-8">
+    <Card className="w-full max-w-[400px] mx-auto p-6 sm:p-8">
+      <form onSubmit={handleSubmit} className="space-y-5" noValidate>
         {error && (
-          <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-2xl flex items-center gap-3 animate-in slide-in-from-top-2">
-            <div className="text-red-500 shrink-0">
-               <Icon name="AlertTriangle" size={18} />
+          <div className="p-3 bg-bad/10 border border-bad/20 rounded-md flex items-center gap-2" role="alert">
+            <div className="text-bad shrink-0">
+              <Icon name="AlertTriangle" size={16} />
             </div>
-            <p className="text-red-400 font-bold text-xs tracking-tight">
+            <p className="text-bad text-sm">
               {error}
             </p>
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="group/input col-span-1 md:col-span-2">
-            <label
-                htmlFor="email"
-                className="block text-xs font-black text-slate-400 uppercase tracking-[0.25em] mb-3 px-1 group-focus-within/input:text-purple-400 transition-colors"
-            >
-                {t("auth.digitalMailbox")}
-            </label>
-            <div className="relative">
-                <div className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within/input:text-purple-400 transition-colors">
-                    <Icon name="Mail" size={18} />
-                </div>
-                <input
-                type="email"
-                id="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-                className="w-full bg-slate-950/40 border border-white/5 border-b-white/10 rounded-2xl pl-14 pr-6 py-4 text-white font-medium placeholder-slate-700 focus:outline-none focus:ring-4 focus:ring-purple-500/10 focus:border-purple-500/50 transition-all shadow-inner"
-                placeholder="operative@domain.com"
-                />
-            </div>
-            </div>
+        <Input
+          id="email"
+          name="email"
+          type="email"
+          label={t("auth.digitalMailbox")}
+          autoComplete="email"
+          value={formData.email}
+          onChange={handleChange}
+          required
+          placeholder={t("auth.emailPlaceholder")}
+        />
 
-            <div className="group/input col-span-1 md:col-span-2">
-            <label
-                htmlFor="username"
-                className="block text-xs font-black text-slate-400 uppercase tracking-[0.25em] mb-3 px-1 group-focus-within/input:text-cyan-400 transition-colors"
-            >
-                {t("auth.uniqueCodename")}
-            </label>
-            <div className="relative">
-                <div className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within/input:text-cyan-400 transition-colors">
-                    <Icon name="User" size={18} />
-                </div>
-                <input
-                type="text"
-                id="username"
-                name="username"
-                value={formData.username}
-                onChange={handleChange}
-                required
-                className="w-full bg-slate-950/40 border border-white/5 border-b-white/10 rounded-2xl pl-14 pr-6 py-4 text-white font-medium placeholder-slate-700 focus:outline-none focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500/50 transition-all shadow-inner"
-                placeholder="ghost-protocol"
-                />
-            </div>
-            </div>
+        <Input
+          id="username"
+          name="username"
+          type="text"
+          label={t("auth.uniqueCodename")}
+          autoComplete="username"
+          value={formData.username}
+          onChange={handleChange}
+          required
+          placeholder={t("auth.usernamePlaceholder")}
+        />
 
-            <div className="group/input">
-            <label
-                htmlFor="password"
-                className="block text-xs font-black text-slate-400 uppercase tracking-[0.25em] mb-3 px-1 group-focus-within/input:text-white transition-colors"
+        <Input
+          id="password"
+          name="password"
+          type={showPassword ? "text" : "password"}
+          label={t("auth.securityKey")}
+          autoComplete="new-password"
+          value={formData.password}
+          onChange={handleChange}
+          required
+          placeholder="••••••••"
+          trailing={
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              aria-label={showPassword ? t("auth.hidePassword") : t("auth.showPassword")}
+              className="h-[52px] w-11 flex items-center justify-center text-fg-muted hover:text-fg"
             >
-                {t("auth.securityKey")}
-            </label>
-            <div className="relative">
-                <div className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within/input:text-white transition-colors">
-                    <Icon name="Lock" size={18} />
-                </div>
-                <input
-                type="password"
-                id="password"
-                name="password"
-                value={formData.password}
-                onChange={handleChange}
-                required
-                className="w-full bg-slate-950/40 border border-white/5 border-b-white/10 rounded-2xl pl-14 pr-6 py-4 text-white font-medium placeholder-slate-700 focus:outline-none focus:ring-4 focus:ring-white/10 focus:border-white/30 transition-all shadow-inner"
-                placeholder="••••••••"
-                />
-            </div>
-            </div>
+              <Icon name={showPassword ? "EyeOff" : "Eye"} size={18} />
+            </button>
+          }
+        />
 
-            <div className="group/input">
-            <label
-                htmlFor="confirmPassword"
-                className="block text-xs font-black text-slate-400 uppercase tracking-[0.25em] mb-3 px-1 group-focus-within/input:text-white transition-colors"
-            >
-                {t("auth.verifyKey")}
-            </label>
-            <div className="relative">
-                <div className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within/input:text-white transition-colors">
-                    <Icon name="Shield" size={18} />
-                </div>
-                <input
-                type="password"
-                id="confirmPassword"
-                name="confirmPassword"
-                value={formData.confirmPassword}
-                onChange={handleChange}
-                required
-                className="w-full bg-slate-950/40 border border-white/5 border-b-white/10 rounded-2xl pl-14 pr-6 py-4 text-white font-medium placeholder-slate-700 focus:outline-none focus:ring-4 focus:ring-white/10 focus:border-white/30 transition-all shadow-inner"
-                placeholder="••••••••"
-                />
-            </div>
-            </div>
-        </div>
+        <Input
+          id="confirmPassword"
+          name="confirmPassword"
+          type={showPassword ? "text" : "password"}
+          label={t("auth.verifyKey")}
+          autoComplete="new-password"
+          value={formData.confirmPassword}
+          onChange={handleChange}
+          required
+          placeholder="••••••••"
+        />
 
-        <button
+        <Button
           type="submit"
-          disabled={isLoading}
-          className="w-full bg-linear-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 py-5 rounded-2xl flex items-center justify-center gap-3 shadow-2xl shadow-purple-500/25 transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:grayscale"
+          loading={isLoading}
+          className="w-full"
         >
-          {isLoading ? (
-            <div className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
-          ) : (
-            <>
-              <span className="font-black text-xs uppercase tracking-widest text-white">{t("auth.initializeAccount")}</span>
-              <Icon name="Rocket" size={16} className="text-white" />
-            </>
-          )}
-        </button>
+          <span>{t("auth.initializeAccount")}</span>
+          <Icon name="ArrowRight" size={16} />
+        </Button>
 
-        <div className="pt-8 border-t border-white/5 text-center">
-          <p className="text-slate-500 text-xs font-medium">
+        <div className="pt-5 border-t border-line text-center">
+          <p className="text-fg-muted text-sm">
             {t("auth.existingOperator")}{" "}
             <a
               href={l("/login")}
-              className="text-white font-bold hover:text-cyan-400 transition-colors underline underline-offset-4 decoration-white/20"
+              className="text-accent font-medium hover:underline"
             >
               {t("auth.signInAction")}
             </a>
           </p>
         </div>
       </form>
-    </div>
+    </Card>
   );
 }

@@ -5,24 +5,22 @@ import HeaderDropdown from "@/components/react/shared/HeaderDropdown";
 import LanguageSelector from "@/components/react/shared/LanguageSelector";
 import HeaderMegaMenu from "@/components/react/shared/HeaderMegaMenu";
 import MobileMenu from "@/components/react/shared/MobileMenu";
+import ThemeToggle from "@/components/react/shared/ThemeToggle";
 import { getTranslator, getLocale, getLocalizedPath } from "@/infrastructure/i18n/astro";
 
 const lang = getLocale(Astro.request);
 const { t } = getTranslator(Astro.request);
 const user = await getUserFromContext(Astro);
-// Get current path safely - for prerendered pages, this will be undefined
 let currentPath = "";
 try {
   const url = new URL(Astro.request.url);
   currentPath = url.pathname + url.search;
 } catch (e) {
-  // In prerendered context, Astro.request.url won't be available
   currentPath = "";
 }
 
 const isActive = (path: string) => {
-  if (!currentPath) return false; // Don't highlight links in prerendered pages
-  // We need to compare against the localized path
+  if (!currentPath) return false;
   const localizedPath = getLocalizedPath(path, lang);
   return currentPath.startsWith(localizedPath);
 };
@@ -72,22 +70,12 @@ const navItems = {
 
 const getNavLinkClass = (href: string) => {
   const isCurrentPath = isActive(href);
-  if (user) {
-    return `transition ${
-      isCurrentPath
-        ? "text-cyan-300 font-semibold"
-        : "text-slate-300 hover:text-cyan-400"
-    }`;
-  } else {
-    return `transition ${
-      isCurrentPath
-        ? "text-cyan-300 font-semibold"
-        : "text-cyan-100 hover:text-cyan-300"
-    }`;
-  }
+  return `text-sm transition-colors ${
+    isCurrentPath ? "text-accent font-semibold" : "text-fg-secondary hover:text-fg"
+  }`;
 };
 
-const megaMenuGroups = user 
+const megaMenuGroups = user
   ? [
       {
         title: t('navigation.product') || "Product",
@@ -117,53 +105,48 @@ const megaMenuGroups = user
     ];
 ---
 
-<header id="main-header" class="sticky top-0 z-50 w-full border-b border-white/5 bg-[#06080f]/70 backdrop-blur-2xl transition-all duration-500">
-  <nav class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 h-20 flex items-center justify-between">
+<header id="main-header" class="sticky top-0 z-50 w-full border-b border-line bg-bg-base/80 backdrop-blur-xl">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
     <div class="flex items-center gap-4">
-      <a href={getLocalizedPath("/", lang)} class="flex items-center gap-4 group mr-8">
-        <div class="relative">
-          <div class="absolute inset-0 bg-cyan-500/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-          <img src="/logo.svg" alt="Easy Flags" class="w-12 h-12 relative z-10 transition-all duration-500 group-hover:scale-110 group-hover:rotate-3 shadow-2xl shadow-cyan-500/20 rounded-xl border border-white/10" />
-        </div>
-        <span class="text-2xl font-black tracking-tight bg-linear-to-r from-white via-white to-slate-400 bg-clip-text text-transparent font-display drop-shadow-sm">
+      <a href={getLocalizedPath("/", lang)} class="flex items-center gap-3">
+        <img src="/logo.svg" alt="Easy Flags" class="w-10 h-10 rounded-lg border border-line" />
+        <span class="text-lg font-bold tracking-tight text-fg font-display">
           Easy Flags
         </span>
       </a>
     </div>
 
-    <div class="hidden lg:flex gap-8 items-center">
-      <div class="flex items-center gap-6">
+    <div class="hidden lg:flex gap-6 items-center">
+      <div class="flex items-center gap-5">
         {
           navItems.pricing.showFor && (
-            <a
-              href={navItems.pricing.href}
-              class={`text-xs font-black uppercase tracking-[0.25em] transition-all duration-300 hover:text-cyan-400 ${isActive(navItems.pricing.href) ? 'text-cyan-400 drop-shadow-[0_0_8px_rgba(6,182,212,0.4)]' : 'text-slate-400'}`}
-            >
+            <a href={navItems.pricing.href} class={getNavLinkClass(navItems.pricing.href)}>
               {navItems.pricing.label}
             </a>
           )
         }
 
-        <HeaderMegaMenu 
-          client:load 
-          groups={megaMenuGroups} 
+        <HeaderMegaMenu
+          client:load
+          groups={megaMenuGroups}
           currentPath={currentPath}
           user={user}
         />
       </div>
 
-      <div class="h-8 w-px bg-white/5 mx-2"></div>
+      <div class="h-6 w-px bg-line"></div>
 
-      <div class="flex items-center gap-6">
+      <div class="flex items-center gap-4">
+        <ThemeToggle client:only="react" />
         {
           user ? (
-            <div class="flex items-center gap-8">
-              <LanguageSelector 
-                client:load 
-                currentLang={lang} 
+            <div class="flex items-center gap-4">
+              <LanguageSelector
+                client:load
+                currentLang={lang}
                 currentPath={currentPath}
               />
-              <div class="h-8 w-px bg-white/5"></div>
+              <div class="h-6 w-px bg-line"></div>
               <HeaderDropdown
                 client:load
                 username={user.username}
@@ -172,20 +155,20 @@ const megaMenuGroups = user
               />
             </div>
           ) : (
-            <div class="flex items-center gap-8">
-              <LanguageSelector 
-                client:load 
-                currentLang={lang} 
+            <div class="flex items-center gap-4">
+              <LanguageSelector
+                client:load
+                currentLang={lang}
                 currentPath={currentPath}
               />
-              <div class="h-8 w-px bg-white/5"></div>
+              <div class="h-6 w-px bg-line"></div>
               <a
                 href={navItems.login.href}
-                class="text-xs font-black uppercase tracking-[0.25em] text-white hover:text-cyan-400 transition-all px-2"
+                class="text-sm text-fg-secondary hover:text-fg transition-colors px-2"
               >
                 {navItems.login.label}
               </a>
-              <a href={getLocalizedPath("/create-account", lang)} class="btn-primary text-xs px-8! py-3.5! uppercase tracking-widest shadow-2xl shadow-cyan-500/20">
+              <a href={getLocalizedPath("/create-account", lang)} class="btn-primary text-sm px-5">
                 {t('auth.getStarted') || "Get Started"}
               </a>
             </div>
@@ -194,25 +177,23 @@ const megaMenuGroups = user
       </div>
     </div>
 
-    <!-- Mobile Menu Button -->
     <div class="flex items-center lg:hidden">
-      <button 
+      <button
         id="mobile-menu-button"
-        class="relative z-10000 flex h-9 w-11 items-center justify-center text-slate-400 hover:text-white transition-colors focus:outline-none"
+        class="relative z-10000 flex h-11 w-11 items-center justify-center text-fg-secondary hover:text-fg transition-colors"
         aria-label="Toggle Menu"
       >
-        <div class="w-7 h-5 flex flex-col justify-between items-end">
-          <span id="bar-1" class="w-7 h-0.5 bg-white transition-all duration-300"></span>
-          <span id="bar-2" class="w-5 h-0.5 bg-white transition-all duration-300"></span>
-          <span id="bar-3" class="w-6 h-0.5 bg-white transition-all duration-300"></span>
+        <div class="w-6 h-4 flex flex-col justify-between items-end">
+          <span id="bar-1" class="w-6 h-0.5 bg-fg transition-all duration-300"></span>
+          <span id="bar-2" class="w-4 h-0.5 bg-fg transition-all duration-300"></span>
+          <span id="bar-3" class="w-5 h-0.5 bg-fg transition-all duration-300"></span>
         </div>
       </button>
     </div>
   </nav>
 
-  <!-- Mobile Menu (via React Portal) -->
-  <MobileMenu 
-    client:load 
+  <MobileMenu
+    client:load
     navItems={navItems}
     user={user}
     t={{ navigation: { product: t('navigation.product') || "Product", resources: t('navigation.resources') || "Resources" } }}
@@ -226,25 +207,18 @@ const megaMenuGroups = user
     const bar2 = document.getElementById('bar-2');
     const bar3 = document.getElementById('bar-3');
 
-    const mainHeader = document.getElementById('main-header');
-
-    if (mobileMenuButton && bar1 && bar2 && bar3 && mainHeader) {
-      // Toggle hamburger animation only (menu is handled by React)
+    if (mobileMenuButton && bar1 && bar2 && bar3) {
       mobileMenuButton.addEventListener('click', () => {
         const isOpen = bar1.style.transform.includes('rotate');
-        
+
         if (!isOpen) {
-          bar1.style.transform = 'translateY(9px) rotate(45deg)';
+          bar1.style.transform = 'translateY(7px) rotate(45deg)';
           bar2.style.opacity = '0';
-          bar3.style.transform = 'translateY(-9px) rotate(-45deg)';
-          mainHeader.style.backgroundColor = 'transparent';
-          mainHeader.style.borderBottom = 'none';
+          bar3.style.transform = 'translateY(-7px) rotate(-45deg)';
         } else {
           bar1.style.transform = 'none';
           bar2.style.opacity = '1';
           bar3.style.transform = 'none';
-          mainHeader.style.backgroundColor = '';
-          mainHeader.style.borderBottom = '';
         }
       });
     }

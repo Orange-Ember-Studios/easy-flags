@@ -61,7 +61,7 @@ export default function HeaderDropdown({
             className="fixed inset-0 z-40" 
             onClick={() => setIsOpen(false)}
           ></div>
-          <div className="absolute right-0 mt-4 w-64 bg-[#0b0e14]/90 backdrop-blur-2xl border border-white/10 rounded-[24px] shadow-[0_20px_50px_rgba(0,0,0,0.5)] z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-200 origin-top-right">
+          <div className="absolute right-0 mt-4 w-64 bg-[#0b0e14]/90 backdrop-blur-2xl border border-white/10 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-200 origin-top-right">
             <div className="p-4 border-b border-white/5 bg-white/[0.02]">
                <p className="text-[9px] font-black text-slate-500 uppercase tracking-[0.25em] mb-1">Account</p>
                <p className="text-sm font-bold text-white truncate">{username}</p>

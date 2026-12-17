@@ -408,7 +408,7 @@ const handleRemoveInvitation = async (invitationId: number) => {
                   <p className="text-sm font-bold uppercase tracking-[0.2em] text-slate-600">{t('permissions.loadingTeam')}</p>
                 </div>
               ) : members.length === 0 ? (
-                <div className="text-center py-20 bg-white/1! border border-dashed border-white/10 rounded-4xl">
+                <div className="text-center py-20 bg-white/1! border border-dashed border-white/10 rounded-xl">
                   <Icon name="Search" size={48} className="mx-auto mb-4 opacity-20" />
                   <p className="text-slate-400 font-medium">{t('permissions.noMembers')}</p>
                   <p className="text-slate-600 text-sm mt-1">{t('permissions.inviteColleagues')}</p>

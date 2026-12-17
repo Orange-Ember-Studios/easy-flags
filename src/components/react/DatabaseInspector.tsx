@@ -97,7 +97,7 @@ export default function DatabaseInspector() {
         <div className="grid grid-cols-1 lg:grid-cols-[320px_minmax(0,1fr)] gap-8 items-start">
           {/* Sidebar - Table List */}
           <aside className="lg:sticky lg:top-8 lg:max-h-[calc(100vh-100px)] flex flex-col gap-4 animate-in slide-in-from-left-4 duration-700">
-            <div className="bg-white/[0.02] backdrop-blur-3xl border border-white/[0.05] rounded-[32px] overflow-hidden flex flex-col h-full shadow-2xl">
+            <div className="bg-white/[0.02] backdrop-blur-3xl border border-white/[0.05] rounded-xl overflow-hidden flex flex-col h-full shadow-2xl">
               <div className="p-6 border-b border-white/5 space-y-4">
                 <div className="flex items-center justify-between">
                   <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-cyan-500/70">
@@ -218,7 +218,7 @@ export default function DatabaseInspector() {
                 {/* Sub-sections */}
                 <div className="animate-in fade-in zoom-in-95 duration-500">
                   {tableInspection.viewTab === "structure" && (
-                    <div className="bg-white/[0.02] backdrop-blur-3xl border border-white/[0.05] rounded-[32px] overflow-hidden shadow-2xl">
+                    <div className="bg-white/[0.02] backdrop-blur-3xl border border-white/[0.05] rounded-xl overflow-hidden shadow-2xl">
                       <SchemaTable
                         selectedTable={tableInspection.selectedTable}
                         schema={tableInspection.schema}
@@ -227,7 +227,7 @@ export default function DatabaseInspector() {
                   )}
 
                   {tableInspection.viewTab === "records" && (
-                    <div className="bg-white/[0.02] backdrop-blur-3xl border border-white/[0.05] rounded-[32px] p-8 md:p-12 shadow-2xl relative overflow-hidden">
+                    <div className="bg-white/[0.02] backdrop-blur-3xl border border-white/[0.05] rounded-xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
                       <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-500/5 blur-[120px] -z-10" />
 
                       <div className="flex items-center justify-between mb-12 flex-wrap gap-8">
@@ -261,7 +261,7 @@ export default function DatabaseInspector() {
                             <button
                               onClick={tableInspection.refetchData}
                               disabled={tableInspection.loading}
-                              className="px-4 py-2 bg-white/5 hover:bg-white/10 text-white rounded-[12px] text-xs font-bold transition-all disabled:opacity-50"
+                              className="px-4 py-2 bg-white/5 hover:bg-white/10 text-white rounded-xl text-xs font-bold transition-all disabled:opacity-50"
                             >
                               {tableInspection.loading ? (
                                 <div className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin mx-2" />
@@ -295,7 +295,7 @@ export default function DatabaseInspector() {
                       />
 
                       {tableInspection.loading ? (
-                        <div className="text-center py-32 bg-white/[0.01] rounded-[24px] border border-dashed border-white/5">
+                        <div className="text-center py-32 bg-white/[0.01] rounded-xl border border-dashed border-white/5">
                           <div className="w-12 h-12 border-4 border-cyan-500/10 border-t-cyan-500 rounded-full animate-spin mx-auto" />
                           <p className="text-slate-500 font-bold uppercase tracking-[0.3em] text-[10px] mt-6">
                             Indexing...
@@ -336,7 +336,7 @@ export default function DatabaseInspector() {
                           </div>
                         </div>
                       ) : (
-                        <div className="text-center py-32 bg-white/[0.01] rounded-[32px] border border-dashed border-white/10 group hover:border-cyan-500/20 transition-colors">
+                        <div className="text-center py-32 bg-white/[0.01] rounded-xl border border-dashed border-white/10 group hover:border-cyan-500/20 transition-colors">
                           <Icon
                             name="Search"
                             size={32}
@@ -361,9 +361,9 @@ export default function DatabaseInspector() {
                 </div>
               </div>
             ) : (
-              <div className="bg-white/[0.02] backdrop-blur-3xl border border-white/[0.05] rounded-[40px] p-32 text-center relative overflow-hidden group min-h-[600px] flex flex-col items-center justify-center">
+              <div className="bg-white/[0.02] backdrop-blur-3xl border border-white/[0.05] rounded-xl p-32 text-center relative overflow-hidden group min-h-[600px] flex flex-col items-center justify-center">
                 <div className="absolute inset-0 bg-linear-to-b from-transparent via-cyan-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
-                <div className="w-20 h-20 rounded-[28px] bg-linear-to-br from-white/10 to-transparent flex items-center justify-center text-4xl mb-8 border border-white/10 group-hover:scale-110 transition-all duration-700 shadow-2xl shadow-cyan-500/5">
+                <div className="w-20 h-20 rounded-xl bg-linear-to-br from-white/10 to-transparent flex items-center justify-center text-4xl mb-8 border border-white/10 group-hover:scale-110 transition-all duration-700 shadow-2xl shadow-cyan-500/5">
                   <Icon
                     name="Database"
                     size={40}

@@ -6,12 +6,16 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import HeroSection from "@/components/react/HeroSection";
 import QuickStartSection from "@/components/react/QuickStartSection";
 import WhyLoveSection from "@/components/react/WhyLoveSection";
+import PricingSummary from "@/components/react/landing/PricingSummary";
+import LandingFaq from "@/components/react/landing/LandingFaq";
 
 const locale = getLocale(Astro.request);
 ---
 
 <BaseLayout seoKey="home" includeHeader={true} fullWidth={true}>
   <HeroSection client:load initialLocale={locale} />
-  <QuickStartSection client:load initialLocale={locale} />
   <WhyLoveSection client:load initialLocale={locale} />
+  <QuickStartSection client:load initialLocale={locale} />
+  <PricingSummary client:load initialLocale={locale} />
+  <LandingFaq client:load initialLocale={locale} />
 </BaseLayout>

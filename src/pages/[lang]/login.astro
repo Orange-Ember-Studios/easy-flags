@@ -1,64 +1,24 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import AuthShell from "@/components/astro/AuthShell.astro";
 import { redirectIfAuthenticated } from "@/utils/auth-redirect";
 import LoginForm from "@/components/react/auth/LoginForm";
 import { getTranslator } from "@/infrastructure/i18n/astro";
 
-// getTranslator returns a helper `getLocalizedPath` tailored to the current
-// request locale. Destructure it as `l` so templates can call `l(path)`.
-const { t, lang, getLocalizedPath: l } = getTranslator(Astro.request);
+const { t, getLocalizedPath: l } = getTranslator(Astro.request);
 
 export const prerender = false;
 
-// Redirect authenticated users to spaces (or where they were going)
 if (await redirectIfAuthenticated(Astro)) {
   const redirectUrl = Astro.url.searchParams.get("redirect") || l("/spaces");
   return Astro.redirect(redirectUrl);
 }
 
-// Get redirect URL from query params (where user was trying to go)
 const redirectUrl = Astro.url.searchParams.get("redirect") || l("/spaces");
 ---
 
-<BaseLayout seoKey="login" includeHeader={false}>
-  <div class="min-h-screen w-full relative overflow-x-hidden flex items-center justify-center py-20">
-    {/* Background Decorative Elements - Moved out of constrained containers */}
-    <div class="fixed top-1/4 -left-20 w-[500px] h-[500px] bg-cyan-500/10 blur-[120px] rounded-full animate-pulse pointer-events-none"></div>
-    <div class="fixed bottom-1/4 -right-20 w-[500px] h-[500px] bg-purple-500/10 blur-[120px] rounded-full animate-pulse delay-1000 pointer-events-none"></div>
-
-    <div class="w-full max-w-lg px-4 relative z-10 animate-in fade-in zoom-in duration-1000">
-      <div class="text-center mb-12">
-        <div class="inline-flex items-center justify-center mb-8 group">
-          <div class="relative">
-            <div class="absolute inset-0 bg-cyan-500/40 blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
-            <img src="/logo.svg" alt="Easy Flags" class="w-20 h-20 relative z-20 shadow-2xl rounded-[24px] transition-transform duration-700 group-hover:scale-110 group-hover:rotate-6" />
-          </div>
-        </div>
-        <h1 class="text-5xl font-black text-white mb-4 tracking-tighter">
-          EASY<span class="bg-linear-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">FLAGS</span>
-        </h1>
-        <div class="inline-block">
-            <p class="text-slate-400 text-lg font-medium tracking-tight bg-white/5 border border-white/10 px-6 py-2 rounded-full">
-            {t('auth.signInToAccount')}
-            </p>
-        </div>
-      </div>
-      
-      <LoginForm client:load redirectUrl={redirectUrl} />
-      
-        <div class="mt-6 text-center space-y-3">
-          <p class="text-slate-500 text-xs font-medium">
-            <a
-              href={l("/forgot-password")}
-              class="text-cyan-400 font-bold hover:text-white transition-colors underline underline-offset-4 decoration-cyan-500/30"
-            >
-              {t('auth.protocolReset')}
-            </a>
-          </p>
-          <p class="text-xs font-black text-slate-400 uppercase tracking-[0.4em]">
-            &copy; 2026 ORANGE EMBER STUDIOS
-          </p>
-        </div>
-    </div>
-  </div>
+<BaseLayout seoKey="login" includeHeader={false} includeFooter={false}>
+  <AuthShell title={t("auth.signInToAccount")}>
+    <LoginForm client:load redirectUrl={redirectUrl} />
+  </AuthShell>
 </BaseLayout>

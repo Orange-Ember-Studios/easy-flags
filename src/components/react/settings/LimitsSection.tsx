@@ -187,7 +187,7 @@ export const LimitsSection: React.FC<LimitsSectionProps> = ({ subscription, t })
       </div>
 
       <div className="grid grid-cols-1 gap-6">
-        <div className="bg-white/[0.03] border border-white/[0.08] rounded-[32px] p-8 relative overflow-hidden">
+        <div className="bg-white/[0.03] border border-white/[0.08] rounded-xl p-8 relative overflow-hidden">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8">
             <div>
               <div className="flex items-center gap-3 mb-2">

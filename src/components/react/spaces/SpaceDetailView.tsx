@@ -157,7 +157,7 @@ export default function SpaceDetailView({ spaceId, initialLocale }: SpaceDetailV
       <div className="space-y-12 animate-in fade-in duration-1000">
         
         {/* Hero Section */}
-        <div className="relative group overflow-hidden bg-white/[0.02] backdrop-blur-md border border-white/5 rounded-[40px] p-8 md:p-14 transition-all hover:bg-white/[0.04] hover:border-white/10">
+        <div className="relative group overflow-hidden bg-white/[0.02] backdrop-blur-md border border-white/5 rounded-xl p-8 md:p-14 transition-all hover:bg-white/[0.04] hover:border-white/10">
           <div className="absolute top-0 right-0 w-full h-full bg-linear-to-br from-cyan-500/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
           
           <div className="relative z-10">
@@ -306,7 +306,7 @@ export default function SpaceDetailView({ spaceId, initialLocale }: SpaceDetailV
                   ))}
                 </div>
               ) : (
-                <div className="bg-white/[0.01] backdrop-blur-sm border border-dashed border-white/10 rounded-[32px] py-20 text-center">
+                <div className="bg-white/[0.01] backdrop-blur-sm border border-dashed border-white/10 rounded-xl py-20 text-center">
                   <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mx-auto mb-6 text-slate-600">
                     <Icon name="Activity" size={32} />
                   </div>
@@ -365,7 +365,7 @@ function StatCard({ title, count, icon, color, link, label, t }: {
   };
 
   return (
-    <a href={link} className={`group block bg-white/[0.02] backdrop-blur-md border border-white/5 rounded-[40px] p-10 transition-all duration-500 hover:bg-white/[0.04] hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(6,182,212,0.1)] overflow-hidden relative`}>
+    <a href={link} className={`group block bg-white/[0.02] backdrop-blur-md border border-white/5 rounded-xl p-10 transition-all duration-500 hover:bg-white/[0.04] hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(6,182,212,0.1)] overflow-hidden relative`}>
        <div className="absolute -top-24 -right-24 w-48 h-48 bg-white/5 blur-[60px] rounded-full group-hover:bg-cyan-500/10 transition-all duration-700"></div>
        
        <div className="flex justify-between items-start mb-8 relative z-10">

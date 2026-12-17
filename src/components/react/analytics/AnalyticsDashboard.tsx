@@ -124,7 +124,7 @@ export default function AnalyticsDashboard({
   return (
     <div className="max-w-7xl mx-auto space-y-12 animate-in fade-in duration-1000 px-4">
       {/* Header Section */}
-      <div className="relative group overflow-hidden bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-[40px] p-8 md:p-12 transition-all hover:bg-white/[0.04] hover:border-white/10 shadow-2xl">
+      <div className="relative group overflow-hidden bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-8 md:p-12 transition-all hover:bg-white/[0.04] hover:border-white/10 shadow-2xl">
         <div className="absolute top-0 right-0 w-full h-full bg-linear-to-br from-purple-500/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
 
         <div className="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8">
@@ -142,7 +142,7 @@ export default function AnalyticsDashboard({
           </div>
 
           {/* Date Range Picker */}
-          <div className="flex flex-col sm:flex-row gap-4 p-2 bg-slate-950/40 border border-white/5 rounded-[32px] shadow-inner">
+          <div className="flex flex-col sm:flex-row gap-4 p-2 bg-slate-950/40 border border-white/5 rounded-xl shadow-inner">
             <div className="relative group/date">
               <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[9px] font-black text-slate-500 uppercase tracking-widest pointer-events-none group-hover/date:text-purple-400 transition-colors">
                 {t('analytics.from')}
@@ -176,7 +176,7 @@ export default function AnalyticsDashboard({
 
       {/* Error State */}
       {metricsData.error && (
-        <div className="bg-red-500/10 border border-red-500/20 rounded-[32px] p-6 flex items-center gap-4 animate-in slide-in-from-top-4">
+        <div className="bg-red-500/10 border border-red-500/20 rounded-xl p-6 flex items-center gap-4 animate-in slide-in-from-top-4">
           <div className="w-10 h-10 rounded-xl bg-red-500/20 flex items-center justify-center text-red-500">
             <Icon name="AlertTriangle" size={20} />
           </div>
@@ -226,7 +226,7 @@ export default function AnalyticsDashboard({
 
       {/* Loading State */}
       {metricsData.loading && (
-        <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-[40px] p-24 text-center group">
+        <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-24 text-center group">
           <div className="w-16 h-16 rounded-full border-4 border-purple-500/10 border-t-purple-500 border-l-purple-500 animate-spin mx-auto mb-6"></div>
           <p className="text-slate-500 font-black text-[10px] uppercase tracking-[0.3em]">
             {t('analytics.syncingTelemetry')}
@@ -236,7 +236,7 @@ export default function AnalyticsDashboard({
 
       {/* Metrics Table */}
       {!metricsData.loading && metricsData.usageMetrics.length > 0 && (
-        <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-[40px] overflow-hidden shadow-2xl transition-all hover:bg-white/[0.03] animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-500">
+        <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl overflow-hidden shadow-2xl transition-all hover:bg-white/[0.03] animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-500">
           <div className="px-10 py-8 border-b border-white/5 bg-slate-950/20 flex justify-between items-center">
             <h2 className="text-xl font-extrabold text-white tracking-tight">
               {t('analytics.usageTemporalWindow')}
@@ -326,7 +326,7 @@ export default function AnalyticsDashboard({
 
       {/* Empty State */}
       {!metricsData.loading && metricsData.usageMetrics.length === 0 && (
-        <div className="bg-white/[0.02] backdrop-blur-xl border border-dashed border-white/10 rounded-[40px] p-24 text-center group">
+        <div className="bg-white/[0.02] backdrop-blur-xl border border-dashed border-white/10 rounded-xl p-24 text-center group">
           <div className="w-20 h-20 bg-slate-800/50 rounded-full flex items-center justify-center mx-auto mb-8 shadow-inner group-hover:scale-110 transition-transform duration-500">
             <Icon name="Activity" size={32} className="text-slate-600" />
           </div>
@@ -362,7 +362,7 @@ function StatCard({ title, value, subtext, icon, color, t }: StatCardProps) {
   };
 
   return (
-    <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-[32px] p-8 hover:bg-white/[0.06] hover:border-white/20 transition-all duration-500 group shadow-lg">
+    <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-8 hover:bg-white/[0.06] hover:border-white/20 transition-all duration-500 group shadow-lg">
       <div className="flex items-start justify-between mb-8">
         <div>
           <h3 className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] mb-3">

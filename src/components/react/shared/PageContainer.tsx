@@ -23,7 +23,7 @@ export default function PageContainer({
 }: PageContainerProps) {
   return (
     <div className="min-h-screen w-full relative overflow-x-hidden">
-      <div className="max-w-7xl mx-auto pt-12 pb-24 px-6 animate-in fade-in duration-700">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10">
         {spaceId && (
           <SpaceNavigation
             spaceId={spaceId}

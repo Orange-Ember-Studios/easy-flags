@@ -90,7 +90,7 @@ export const BillingSection: React.FC<BillingSectionProps> = ({
 
       <div className="grid grid-cols-1 gap-6">
         {/* Current Plan Card */}
-        <div className="bg-white/[0.03] border border-white/[0.08] rounded-[32px] p-8 relative overflow-hidden group">
+        <div className="bg-white/[0.03] border border-white/[0.08] rounded-xl p-8 relative overflow-hidden group">
           <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/5 blur-[80px] -z-10 group-hover:bg-cyan-500/10 transition-all duration-700" />
           
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8">

@@ -342,7 +342,7 @@ export default function FeaturesView({
     >
       <div className="space-y-8 max-w-7xl mx-auto">
         {/* Header Section */}
-        <div className="relative group overflow-hidden bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-[40px] p-8 md:p-12 transition-all hover:bg-white/[0.04] hover:border-white/10 shadow-2xl">
+        <div className="relative group overflow-hidden bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-8 md:p-12 transition-all hover:bg-white/[0.04] hover:border-white/10 shadow-2xl">
           <div className="absolute top-0 right-0 w-full h-full bg-linear-to-br from-cyan-500/[0.05] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
 
           <div className="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8">
@@ -421,9 +421,9 @@ export default function FeaturesView({
         {/* Features Table View */}
         <div className="relative group">
           {/* Subtle background glow */}
-          <div className="absolute -inset-4 bg-cyan-500/5 blur-3xl rounded-[60px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
+          <div className="absolute -inset-4 bg-cyan-500/5 blur-3xl rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
 
-          <div className="relative bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-[32px] overflow-hidden shadow-2xl">
+          <div className="relative bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl overflow-hidden shadow-2xl">
             {isLoading ? (
               <div className="p-8 space-y-4">
                 {Array(5)

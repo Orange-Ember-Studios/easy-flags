@@ -45,7 +45,7 @@ export function AddRowModal({
       />
 
       {/* Modal Container */}
-      <div className="relative bg-[#0b0e14]/80 backdrop-blur-2xl border border-white/10 rounded-[40px] shadow-3xl max-w-2xl w-full max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-500 overflow-hidden">
+      <div className="relative bg-[#0b0e14]/80 backdrop-blur-2xl border border-white/10 rounded-xl shadow-3xl max-w-2xl w-full max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-500 overflow-hidden">
         {/* Internal Aurora Effects */}
         <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 blur-[100px] -z-10" />
         <div className="absolute bottom-0 left-0 w-64 h-64 bg-cyan-500/10 blur-[100px] -z-10" />
@@ -98,7 +98,7 @@ export function AddRowModal({
                   </div>
 
                   {isPasswordField ? (
-                    <div className="bg-emerald-500/5 border border-emerald-500/10 rounded-[28px] p-6 space-y-5 relative group ring-1 ring-emerald-500/5">
+                    <div className="bg-emerald-500/5 border border-emerald-500/10 rounded-xl p-6 space-y-5 relative group ring-1 ring-emerald-500/5">
                       <div className="flex items-center gap-3">
                         <div className="w-8 h-8 flex items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                           <Icon name="Lock" size={16} />
@@ -138,7 +138,7 @@ export function AddRowModal({
                       value={formData[col.name] || ""}
                       onChange={(e) => onFormChange(col.name, e.target.value)}
                       placeholder={`Enter ${col.name.toLowerCase()} value...`}
-                      className="w-full h-40 px-6 py-4.5 bg-slate-950/40 border border-white/5 rounded-[24px] text-white placeholder-slate-700 focus:outline-none focus:border-cyan-500/40 transition-all font-mono text-xs leading-relaxed resize-none shadow-inner"
+                      className="w-full h-40 px-6 py-4.5 bg-slate-950/40 border border-white/5 rounded-xl text-white placeholder-slate-700 focus:outline-none focus:border-cyan-500/40 transition-all font-mono text-xs leading-relaxed resize-none shadow-inner"
                     />
                   ) : (
                     <input

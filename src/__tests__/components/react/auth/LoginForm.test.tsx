@@ -12,8 +12,8 @@ describe("LoginForm", () => {
     render(<LoginForm />);
 
     // Use whitespace to pass native required validation while still failing trim() checks.
-    await user.type(screen.getByLabelText(/username/i), "   ");
-    await user.type(screen.getByLabelText(/password/i), "   ");
+    await user.type(screen.getByLabelText(/^username$/i), "   ");
+    await user.type(screen.getByLabelText(/^password$/i), "   ");
     await user.click(screen.getByRole("button", { name: /sign in/i }));
 
     expect(
@@ -33,8 +33,8 @@ describe("LoginForm", () => {
 
     render(<LoginForm redirectUrl="/spaces" />);
 
-    await user.type(screen.getByLabelText(/username/i), "jose");
-    await user.type(screen.getByLabelText(/password/i), "wrong-password");
+    await user.type(screen.getByLabelText(/^username$/i), "jose");
+    await user.type(screen.getByLabelText(/^password$/i), "wrong-password");
     await user.click(screen.getByRole("button", { name: /sign in/i }));
 
     expect(fetchMock).toHaveBeenCalledWith("/api/auth/login", {

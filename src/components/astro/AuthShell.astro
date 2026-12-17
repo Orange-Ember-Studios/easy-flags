@@ -1,0 +1,69 @@
+---
+import { getTranslator, getLocale, getLocalizedPath } from "@/infrastructure/i18n/astro";
+import { FlagIcon } from "@/components/react/shared/FlagIcon";
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  wide?: boolean;
+}
+
+const { title, subtitle, wide = false } = Astro.props;
+const lang = getLocale(Astro.request);
+const { t } = getTranslator(Astro.request);
+const currentPath = Astro.url.pathname;
+
+const languages = [
+  { code: "en" as const, label: "EN" },
+  { code: "es" as const, label: "ES" },
+  { code: "fr" as const, label: "FR" },
+];
+---
+
+<div class="min-h-screen w-full flex items-center justify-center py-12 px-4">
+  <div class={`w-full ${wide ? "max-w-md" : "max-w-[400px]"} flex flex-col items-center`}>
+    <div class="text-center mb-8">
+      <a href={getLocalizedPath("/", lang)} class="inline-flex items-center gap-2 mb-6 min-h-11">
+        <img src="/logo.svg" alt="Easy Flags" class="w-10 h-10 rounded-lg border border-line" />
+        <span class="text-lg font-bold text-fg font-display">Easy Flags</span>
+      </a>
+      <h1 class="text-2xl font-semibold text-fg tracking-tight">{title}</h1>
+      {subtitle && <p class="text-sm text-fg-secondary mt-2">{subtitle}</p>}
+    </div>
+
+    <div class="w-full">
+      <slot />
+    </div>
+
+    <div class="mt-8 flex flex-col items-center gap-3">
+      <div class="flex items-center gap-1" aria-label="Language">
+        {languages.map((language) => (
+          <a
+            href={`/api/i18n/set-language?lang=${language.code}&redirect=${encodeURIComponent(currentPath)}`}
+            aria-current={lang === language.code ? "true" : undefined}
+            class={`min-h-11 min-w-11 inline-flex items-center justify-center gap-2 rounded-md border px-3 text-xs font-semibold transition-colors ${
+              lang === language.code
+                ? "border-accent/40 bg-accent/10 text-accent"
+                : "border-line text-fg-muted hover:text-fg hover:bg-surface-2"
+            }`}
+          >
+            <FlagIcon code={language.code} className="w-4 h-3 rounded-[2px]" />
+            {language.label}
+          </a>
+        ))}
+      </div>
+      <div class="flex items-center gap-4 text-xs text-fg-muted">
+        <a href={getLocalizedPath("/privacy", lang)} class="min-h-11 inline-flex items-center hover:text-fg">
+          {t("privacy.title")}
+        </a>
+        <a href={getLocalizedPath("/terms", lang)} class="min-h-11 inline-flex items-center hover:text-fg">
+          {t("terms.title")}
+        </a>
+        <a href={getLocalizedPath("/contact", lang)} class="min-h-11 inline-flex items-center hover:text-fg">
+          {t("contact.title")}
+        </a>
+      </div>
+      <p class="text-xs text-fg-muted">&copy; 2026 Orange Ember Studios</p>
+    </div>
+  </div>
+</div>

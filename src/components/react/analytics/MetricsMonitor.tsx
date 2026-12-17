@@ -138,7 +138,7 @@ export default function MetricsMonitor({ userId, initialLocale }: MetricsMonitor
   return (
     <div className="max-w-7xl mx-auto space-y-10 py-10 animate-in fade-in duration-1000 px-6">
       {/* Header Section */}
-      <div className="relative group overflow-hidden bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-[32px] p-8 md:p-12 transition-all hover:bg-white/[0.04] hover:border-white/10 shadow-2xl">
+      <div className="relative group overflow-hidden bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-8 md:p-12 transition-all hover:bg-white/[0.04] hover:border-white/10 shadow-2xl">
         <div className="absolute top-0 right-0 w-full h-full bg-linear-to-br from-cyan-500/[0.05] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
 
         <div className="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-10">
@@ -216,7 +216,7 @@ export default function MetricsMonitor({ userId, initialLocale }: MetricsMonitor
 
       {/* Error & Loading States */}
       {error && (
-        <div className="bg-red-500/10 border border-red-500/20 rounded-[32px] p-8 flex items-center gap-6 animate-in fade-in duration-500">
+        <div className="bg-red-500/10 border border-red-500/20 rounded-xl p-8 flex items-center gap-6 animate-in fade-in duration-500">
           <div className="w-14 h-14 rounded-2xl bg-red-500/20 flex items-center justify-center text-red-500 shadow-inner">
             <Icon name="AlertTriangle" size={24} />
           </div>
@@ -228,7 +228,7 @@ export default function MetricsMonitor({ userId, initialLocale }: MetricsMonitor
       )}
 
       {loading && (
-        <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-[40px] p-24 text-center">
+        <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-24 text-center">
           <div className="w-16 h-16 border-4 border-cyan-500/10 border-t-cyan-500 border-l-cyan-500 rounded-full animate-spin mx-auto mb-8 shadow-inner"></div>
           <p className="text-slate-500 font-black text-[10px] uppercase tracking-[0.3em]">{t('metrics.fetching')}</p>
         </div>
@@ -261,7 +261,7 @@ export default function MetricsMonitor({ userId, initialLocale }: MetricsMonitor
 
       {/* Empty State */}
       {!loading && metrics.length === 0 && !error && (
-        <div className="bg-white/[0.02] backdrop-blur-xl border border-dashed border-white/10 rounded-[32px] p-24 text-center group">
+        <div className="bg-white/[0.02] backdrop-blur-xl border border-dashed border-white/10 rounded-xl p-24 text-center group">
           <div className="w-20 h-20 bg-slate-800/50 rounded-full flex items-center justify-center mx-auto mb-8 text-slate-600 group-hover:scale-110 transition-transform duration-500 shadow-inner">
              <Icon name="Activity" size={32} />
           </div>
@@ -295,7 +295,7 @@ function SummaryCard({ title, value, icon, trend, color, subtext }: SummaryCardP
   };
 
   return (
-    <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-[32px] p-8 hover:bg-white/[0.05] hover:border-white/10 transition-all duration-500 group relative overflow-hidden shadow-2xl">
+    <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-8 hover:bg-white/[0.05] hover:border-white/10 transition-all duration-500 group relative overflow-hidden shadow-2xl">
       <div className="flex items-start justify-between mb-8 relative z-10">
         <div className={`w-14 h-14 rounded-2xl flex items-center justify-center border shadow-inner group-hover:scale-110 transition-transform duration-500 ${colorMap[color]}`}>
            <Icon name={icon as any} size={24} />
@@ -328,7 +328,7 @@ function SpaceMetricsCard({ space, isSelected, onSelect, initialLocale }: SpaceM
   const t = useTranslate(initialLocale);
   return (
     <div 
-      className={`bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-[40px] overflow-hidden transition-all duration-700 group ${
+      className={`bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl overflow-hidden transition-all duration-700 group ${
         isSelected ? "bg-white/[0.05] border-cyan-500/30 shadow-2xl scale-[1.01]" : "hover:bg-white/[0.04] hover:border-white/10"
       }`}
     >
@@ -382,7 +382,7 @@ function SpaceMetricsCard({ space, isSelected, onSelect, initialLocale }: SpaceM
           {space.topFlags.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {space.topFlags.map((flag) => (
-                <div key={flag.key} className="bg-white/[0.03] border border-white/5 rounded-[32px] p-8 hover:bg-white/[0.06] hover:border-cyan-500/20 transition-all duration-500 shadow-inner group/flag">
+                <div key={flag.key} className="bg-white/[0.03] border border-white/5 rounded-xl p-8 hover:bg-white/[0.06] hover:border-cyan-500/20 transition-all duration-500 shadow-inner group/flag">
                   <div className="flex items-center justify-between mb-8">
                     <p className="text-xs font-mono font-black text-cyan-400 bg-cyan-500/5 px-4 py-2 rounded-xl border border-cyan-500/10 group-hover/flag:shadow-[0_0_20px_rgba(6,182,212,0.1)] transition-all uppercase tracking-tighter">{flag.key}</p>
                     <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">
@@ -410,7 +410,7 @@ function SpaceMetricsCard({ space, isSelected, onSelect, initialLocale }: SpaceM
               ))}
             </div>
           ) : (
-            <div className="py-20 text-center border-2 border-dashed border-white/5 rounded-[40px] bg-white/[0.01]">
+            <div className="py-20 text-center border-2 border-dashed border-white/5 rounded-xl bg-white/[0.01]">
               <Icon name="Search" size={32} className="text-slate-700 mx-auto mb-6" />
               <p className="text-slate-600 font-bold tracking-tight">{t('metrics.detailsNotAvailable')}</p>
             </div>

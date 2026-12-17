@@ -110,7 +110,7 @@ export default function EnvironmentDetailView({
         subPage={{ name: envName, path: `/spaces/${spaceId}/environments` }}
       >
         {/* Header Section */}
-        <div className="mt-16 relative group overflow-hidden bg-white/[0.02] backdrop-blur-md border border-white/5 rounded-[40px] p-8 md:p-14 animate-in slide-in-from-top-4 duration-1000">
+        <div className="mt-16 relative group overflow-hidden bg-white/[0.02] backdrop-blur-md border border-white/5 rounded-xl p-8 md:p-14 animate-in slide-in-from-top-4 duration-1000">
           <div className="absolute top-0 right-0 w-full h-full bg-linear-to-br from-cyan-500/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
           
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
@@ -134,7 +134,7 @@ export default function EnvironmentDetailView({
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-10">
             {/* API Configuration */}
-            <div className="group relative bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-[40px] p-8 md:p-12 transition-all duration-500 hover:bg-white/[0.04] hover:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden">
+            <div className="group relative bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-8 md:p-12 transition-all duration-500 hover:bg-white/[0.04] hover:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden">
                <div className="absolute -top-24 -right-24 w-48 h-48 bg-cyan-500/5 blur-[80px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
               
               <div className="flex items-center gap-5 mb-12">
@@ -241,7 +241,7 @@ export default function EnvironmentDetailView({
             </div>
 
             {/* Deployed Features */}
-            <div className="group relative bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-[40px] p-8 md:p-12 transition-all duration-500 hover:bg-white/[0.04] hover:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden">
+            <div className="group relative bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-8 md:p-12 transition-all duration-500 hover:bg-white/[0.04] hover:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden">
                <div className="absolute -top-24 -right-24 w-48 h-48 bg-purple-500/5 blur-[80px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
                
                <div className="flex items-center gap-5 mb-12">
@@ -258,7 +258,7 @@ export default function EnvironmentDetailView({
                 </div>
               </div>
 
-              <div className="text-center py-20 bg-white/[0.01] border border-dashed border-white/10 rounded-[32px] relative z-10">
+              <div className="text-center py-20 bg-white/[0.01] border border-dashed border-white/10 rounded-xl relative z-10">
                 <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mx-auto mb-6 text-slate-600 group-hover:scale-110 transition-transform duration-500">
                   <Icon name="Box" size={32} />
                 </div>
@@ -281,7 +281,7 @@ export default function EnvironmentDetailView({
           {/* Sidebar */}
           <div className="space-y-8 lg:sticky lg:top-8 animate-in slide-in-from-right-4 duration-700 delay-300">
             {/* Environment Info */}
-            <div className="group relative bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-[40px] p-8 transition-all duration-500 hover:bg-white/[0.04] hover:border-white/10 shadow-2xl overflow-hidden">
+            <div className="group relative bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-8 transition-all duration-500 hover:bg-white/[0.04] hover:border-white/10 shadow-2xl overflow-hidden">
               <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-slate-500/5 blur-[80px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
 
               <div className="flex items-center gap-4 mb-8 relative z-10">
@@ -327,7 +327,7 @@ export default function EnvironmentDetailView({
             </div>
 
             {/* Quick Actions / Integration */}
-            <div className="relative group overflow-hidden bg-linear-to-br from-cyan-500/10 to-blue-600/10 border border-cyan-500/20 rounded-[40px] p-8 shadow-2xl">
+            <div className="relative group overflow-hidden bg-linear-to-br from-cyan-500/10 to-blue-600/10 border border-cyan-500/20 rounded-xl p-8 shadow-2xl">
               <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 blur-3xl rounded-full -mr-16 -mt-16"></div>
               <h4 className="text-sm font-black text-white mb-4 uppercase tracking-[0.25em] relative z-10">{t('environmentDetail.connectSdk')}</h4>
               <p className="text-xs text-cyan-100/60 leading-relaxed mb-8 font-medium relative z-10">

@@ -23,83 +23,62 @@ export default function SpaceNavigation({
   const t = useTranslate(initialLocale);
   const l = useLocalizedPath();
 
-  const isActive = (tab: string) =>
-    currentTab === tab
-      ? "text-cyan-400 after:w-full after:bg-linear-to-r after:from-cyan-500 after:to-blue-500 after:shadow-[0_0_15px_rgba(6,182,212,0.4)]"
-      : "text-slate-500 hover:text-slate-200 after:w-0";
+  const tabs = [
+    { id: "overview", label: t("common.overview"), path: `/spaces/${spaceId}` },
+    { id: "environments", label: t("navigation.environments"), path: `/spaces/${spaceId}/environments` },
+    { id: "features", label: t("navigation.flags"), path: `/spaces/${spaceId}/features` },
+    { id: "permissions", label: t("spaces.accessControl"), path: `/spaces/${spaceId}/permissions` },
+  ];
 
   return (
-    <div className="space-y-12 mb-16 animate-in slide-in-from-left-4 duration-700">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div>
+    <div className="mb-8">
+      <div className="mb-4">
+        <a
+          href={l("/spaces")}
+          className="inline-flex items-center gap-1.5 min-h-11 text-fg-muted hover:text-fg text-xs font-medium transition-colors"
+        >
+          <Icon name="ArrowRight" size={12} className="rotate-180" />
+          {t("spaces.backToSpace")}
+        </a>
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <a
-            href={l("/spaces")}
-            className="group flex items-center gap-2 text-slate-500 hover:text-cyan-400 text-[10px] font-bold uppercase tracking-[0.3em] mb-6 transition-all"
+            href={l(`/spaces/${spaceId}`)}
+            className="text-xl sm:text-2xl font-bold text-fg hover:text-accent transition-colors tracking-tight"
+            title={t("spaces.goOverview")}
           >
-            <Icon
-              name="ArrowRight"
-              size={12}
-              className="transition-transform group-hover:-translate-x-1 rotate-180"
-            />
-            {t("spaces.backToSpace")}
+            {spaceName || t("spaces.spaceLabel", { id: spaceId || "" })}
           </a>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <a
-              href={l(`/spaces/${spaceId}`)}
-              className="text-4xl md:text-5xl font-extrabold font-display text-white hover:text-cyan-400 transition-all duration-300 tracking-tight leading-tight"
-              title={t("spaces.goOverview")}
-            >
-              {spaceName || t("spaces.spaceLabel", { id: spaceId || "" })}
-            </a>
-            {subPage && (
-              <>
-                <div className="w-1.5 h-1.5 rounded-full bg-slate-800 hidden md:block" />
-                <h1 className="text-4xl md:text-5xl font-extrabold font-display text-gradient tracking-tight drop-shadow-[0_0_15px_rgba(34,211,238,0.2)]">
-                  {subPage.name}
-                </h1>
-              </>
-            )}
-          </div>
+          {subPage && (
+            <>
+              <span className="text-fg-muted hidden sm:inline" aria-hidden="true">/</span>
+              <h1 className="text-xl sm:text-2xl font-bold text-fg-secondary tracking-tight">
+                {subPage.name}
+              </h1>
+            </>
+          )}
         </div>
       </div>
 
-      {/* Navigation Tabs */}
-      <div className="relative group/nav overflow-x-auto no-scrollbar">
-        <div className="absolute bottom-0 left-0 w-full h-px bg-white/5"></div>
-        <nav className="flex gap-4 md:gap-12 relative">
-          {[
-            {
-              id: "overview",
-              label: t("common.overview"),
-              path: `/spaces/${spaceId}`,
-            },
-            {
-              id: "environments",
-              label: t("navigation.environments"),
-              path: `/spaces/${spaceId}/environments`,
-            },
-            {
-              id: "features",
-              label: t("navigation.flags"),
-              path: `/spaces/${spaceId}/features`,
-            },
-            {
-              id: "permissions",
-              label: t("spaces.accessControl"),
-              path: `/spaces/${spaceId}/permissions`,
-            },
-          ].map((tab) => (
-            <a
-              key={tab.id}
-              href={tab.path}
-              className={`relative pb-6 text-[10px] font-black uppercase tracking-[0.25em] transition-all duration-300 whitespace-nowrap after:absolute after:bottom-0 after:left-0 after:h-[3px] after:rounded-full after:transition-all after:duration-500 ${isActive(tab.id)} active:scale-95`}
-            >
-              <span className="relative z-10">{tab.label}</span>
-              {currentTab === tab.id && (
-                <div className="absolute inset-0 bg-cyan-500/5 blur-xl -z-10 rounded-full"></div>
-              )}
-            </a>
-          ))}
+      <div className="sticky top-16 z-30 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 bg-bg-base/90 backdrop-blur-md border-b border-line">
+        <nav className="grid grid-flow-col auto-cols-fr sm:flex sm:gap-1 max-w-xl sm:max-w-none" role="tablist">
+          {tabs.map((tab) => {
+            const isActive = currentTab === tab.id;
+            return (
+              <a
+                key={tab.id}
+                href={tab.path}
+                role="tab"
+                aria-selected={isActive}
+                className={`h-11 inline-flex items-center justify-center px-3 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 transition-colors ${
+                  isActive
+                    ? "text-fg border-accent"
+                    : "text-fg-muted border-transparent hover:text-fg"
+                }`}
+              >
+                {tab.label}
+              </a>
+            );
+          })}
         </nav>
       </div>
     </div>

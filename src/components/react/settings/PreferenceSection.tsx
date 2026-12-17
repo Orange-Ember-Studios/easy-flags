@@ -110,7 +110,7 @@ export const PreferenceSection: React.FC<PreferenceSectionProps> = ({
           </h3>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-white/[0.02] border border-white/[0.05] rounded-[24px] p-6 flex items-center justify-between group hover:bg-white/[0.04] hover:border-white/[0.1] transition-all duration-300">
+            <div className="bg-white/[0.02] border border-white/[0.05] rounded-xl p-6 flex items-center justify-between group hover:bg-white/[0.04] hover:border-white/[0.1] transition-all duration-300">
               <div className="flex items-center gap-4">
                 <div className="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform duration-300">
                   <Icon name="Mail" size={20} />
@@ -127,7 +127,7 @@ export const PreferenceSection: React.FC<PreferenceSectionProps> = ({
               />
             </div>
 
-            <div className="bg-white/[0.02] border border-white/[0.05] rounded-[24px] p-6 flex items-center justify-between group hover:bg-white/[0.04] hover:border-white/[0.1] transition-all duration-300">
+            <div className="bg-white/[0.02] border border-white/[0.05] rounded-xl p-6 flex items-center justify-between group hover:bg-white/[0.04] hover:border-white/[0.1] transition-all duration-300">
               <div className="flex items-center gap-4">
                 <div className="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 group-hover:scale-110 transition-transform duration-300">
                   <Icon name="Lock" size={20} />
