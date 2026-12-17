@@ -26,6 +26,29 @@ interface InspectorRequest {
 
 import { EnvManager } from "@/lib/env";
 
+// Tables owned by Easy Flags (source of truth: SCHEMA_STATEMENTS in src/lib/db.ts)
+export const EASY_FLAGS_TABLES = [
+  "advanced_configurations", "api_keys", "audit_logs", "compliance_reports",
+  "environment_configs", "environments", "feature_flags", "feature_permissions",
+  "features", "flag_evaluations", "flag_usage_metrics", "migrations",
+  "password_reset_tokens", "payments", "pending_invitations", "performance_metrics",
+  "permission_denial_logs", "pricing_plan_features", "pricing_plan_limits",
+  "pricing_plans", "refresh_tokens", "roles", "space_members", "space_subscriptions",
+  "spaces", "targeting_rules", "user_api_keys", "user_preferences",
+  "user_subscriptions", "users",
+];
+
+function isExposedTable(table: string | undefined): table is string {
+  return !!table && EASY_FLAGS_TABLES.includes(table);
+}
+
+function tableNotExposedResponse(): Response {
+  return new Response(JSON.stringify({ error: "Table not exposed by inspector" }), {
+    status: 400,
+    headers: { "Content-Type": "application/json" },
+  });
+}
+
 export const POST: APIRoute = async (context) => {
   // Check authentication
   const user = await getUserFromContext(context);
@@ -60,16 +83,9 @@ export const POST: APIRoute = async (context) => {
     const body = (await context.request.json()) as InspectorRequest;
 
     if (body.action === "getTables") {
-      // Get all tables (excluding SQLite internals and D1 internals like _cf_KV)
-      const result = await db.execute(
-        "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '\\_cf%' ESCAPE '\\' ORDER BY name",
-      );
-
-      const tables = result.rows.map((row) => row.name as string);
-
-      // Get row count for each table
+      // Only expose tables owned by Easy Flags (never sqlite_% / _cf_KV internals)
       const tablesWithCounts = await Promise.all(
-        tables.map(async (table) => {
+        EASY_FLAGS_TABLES.map(async (table) => {
           try {
             const countResult = await db.execute(
               `SELECT COUNT(*) as count FROM ${table}`,
@@ -93,11 +109,8 @@ export const POST: APIRoute = async (context) => {
     }
 
     if (body.action === "getTableSchema") {
-      if (!body.table) {
-        return new Response(JSON.stringify({ error: "Table name required" }), {
-          status: 400,
-          headers: { "Content-Type": "application/json" },
-        });
+      if (!isExposedTable(body.table)) {
+        return tableNotExposedResponse();
       }
 
       // Get table schema
@@ -112,11 +125,8 @@ export const POST: APIRoute = async (context) => {
     }
 
     if (body.action === "getTableData") {
-      if (!body.table) {
-        return new Response(JSON.stringify({ error: "Table name required" }), {
-          status: 400,
-          headers: { "Content-Type": "application/json" },
-        });
+      if (!isExposedTable(body.table)) {
+        return tableNotExposedResponse();
       }
 
       const limit = Math.min(body.limit || 100, 1000); // Max 1000 rows
@@ -136,7 +146,10 @@ export const POST: APIRoute = async (context) => {
     }
 
     if (body.action === "addRow") {
-      if (!body.table || !body.rowData) {
+      if (!isExposedTable(body.table)) {
+        return tableNotExposedResponse();
+      }
+      if (!body.rowData) {
         return new Response(
           JSON.stringify({ error: "Table name and row data required" }),
           {
@@ -186,7 +199,10 @@ export const POST: APIRoute = async (context) => {
     }
 
     if (body.action === "deleteRow") {
-      if (!body.table || body.rowId === undefined || !body.primaryKey) {
+      if (!isExposedTable(body.table)) {
+        return tableNotExposedResponse();
+      }
+      if (body.rowId === undefined || !body.primaryKey) {
         return new Response(
           JSON.stringify({
             error: "Table name, row ID, and primary key name required",
@@ -214,7 +230,10 @@ export const POST: APIRoute = async (context) => {
     }
 
     if (body.action === "updateRow") {
-      if (!body.table || body.rowId === undefined || !body.rowData) {
+      if (!isExposedTable(body.table)) {
+        return tableNotExposedResponse();
+      }
+      if (body.rowId === undefined || !body.rowData) {
         return new Response(
           JSON.stringify({
             error: "Table name, row ID, and row data required",
