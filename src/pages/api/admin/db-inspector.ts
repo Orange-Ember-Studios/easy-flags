@@ -60,9 +60,9 @@ export const POST: APIRoute = async (context) => {
     const body = (await context.request.json()) as InspectorRequest;
 
     if (body.action === "getTables") {
-      // Get all tables
+      // Get all tables (excluding SQLite internals and D1 internals like _cf_KV)
       const result = await db.execute(
-        "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name",
+        "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '\\_cf%' ESCAPE '\\' ORDER BY name",
       );
 
       const tables = result.rows.map((row) => row.name as string);
