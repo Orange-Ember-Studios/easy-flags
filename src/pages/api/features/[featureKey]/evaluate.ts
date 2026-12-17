@@ -10,6 +10,7 @@ import type { APIRoute } from "astro";
 import { badRequestResponse } from "@/utils/api";
 import { getAnalyticsMiddleware, type EvaluationContext } from "@/lib/analytics-middleware";
 import { FlagEvaluationService, LimitService } from "@application/services";
+import { preflightResponse, withCors } from "@infrastructure/cors";
 
 const analyticsMiddleware = getAnalyticsMiddleware();
 const evaluationService = new FlagEvaluationService();
@@ -87,7 +88,7 @@ function mapEvaluationError(error: string | undefined, featureKey: string): Resp
  *   "tracked": boolean
  * }
  */
-export const GET: APIRoute = async (context) => {
+const handleGet: APIRoute = async (context) => {
   try {
 
     const { params } = context;
@@ -225,7 +226,7 @@ export const GET: APIRoute = async (context) => {
  *   "context"?: object
  * }
  */
-export const POST: APIRoute = async (context) => {
+const handlePost: APIRoute = async (context) => {
   try {
 
     const { params } = context;
@@ -327,3 +328,10 @@ export const POST: APIRoute = async (context) => {
     );
   }
 };
+
+export const OPTIONS: APIRoute = (context) =>
+  preflightResponse(context.request?.headers?.get?.("Origin") ?? null);
+
+export const GET: APIRoute = withCors(handleGet);
+
+export const POST: APIRoute = withCors(handlePost);

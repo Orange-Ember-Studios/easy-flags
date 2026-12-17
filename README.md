@@ -64,6 +64,8 @@ Secrets are configured with `wrangler secret put` (names only):
 
 Non-secret vars (`SITE_URL`, `PUBLIC_WOMPI_PUBLIC_KEY`, `WOMPI_PUBLIC_KEY`, `EMAIL_FROM`) live in `wrangler.jsonc` under `vars`.
 
+`CORS_ALLOWED_ORIGINS` (optional, comma-separated) allowlists browser origins for the public feature-evaluation API (`/api/features/[featureKey]/evaluate`); when it is not set, the request's `Origin` is reflected back.
+
 > Domain flip (`easy-flags.orangeember.com`) is a separate, owner-approved step: add the custom domain/route in Cloudflare, set production secrets, and remove the Vercel project settings.
 
 ## 🌟 Key Features

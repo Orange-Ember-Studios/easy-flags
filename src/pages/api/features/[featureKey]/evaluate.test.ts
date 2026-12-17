@@ -24,21 +24,27 @@ vi.mock("@application/services", () => ({
   },
 }));
 
-import { GET, POST } from "./evaluate";
+import { GET, OPTIONS, POST } from "./evaluate";
 
-function getContext(url: string) {
+function getContext(url: string, origin?: string) {
   return {
     params: { featureKey: "feat" },
     url: new URL(url),
-    request: { json: async () => ({}) },
+    request: {
+      json: async () => ({}),
+      headers: new Headers(origin ? { Origin: origin } : {}),
+    },
   } as any;
 }
 
-function postContext(body: any) {
+function postContext(body: any, origin?: string) {
   return {
     params: { featureKey: "feat" },
     url: new URL("http://localhost/api/features/feat/evaluate"),
-    request: { json: async () => body },
+    request: {
+      json: async () => body,
+      headers: new Headers(origin ? { Origin: origin } : {}),
+    },
   } as any;
 }
 
@@ -133,6 +139,57 @@ describe("evaluate endpoint", () => {
     const res = await GET(getContext("http://localhost/api/features/feat/evaluate?space_id=1&environment_id=2&api_key=sk_ok"));
     expect(res.status).toBe(200);
     expect(tracked).toBe(true);
+  });
+
+  it("CORS-01 OPTIONS preflight returns 204 with allow headers", async () => {
+    const res = await OPTIONS(getContext("http://localhost/api/features/feat/evaluate", "https://app.example.com"));
+    expect(res.status).toBe(204);
+    expect(res.headers.get("Access-Control-Allow-Origin")).toBe("https://app.example.com");
+    expect(res.headers.get("Access-Control-Allow-Methods")).toBe("GET, POST, OPTIONS");
+    expect(res.headers.get("Access-Control-Allow-Headers")).toBe("Content-Type, Authorization");
+    expect(res.headers.get("Access-Control-Max-Age")).toBe("86400");
+    expect(res.headers.get("Vary")).toBe("Origin");
+  });
+
+  it("CORS-02 allowlist blocks origins that are not permitted", async () => {
+    process.env.CORS_ALLOWED_ORIGINS = "https://app.example.com";
+    try {
+      const preflight = await OPTIONS(getContext("http://localhost/api/features/feat/evaluate", "https://evil.example.com"));
+      expect(preflight.status).toBe(204);
+      expect(preflight.headers.get("Access-Control-Allow-Origin")).toBeNull();
+
+      const get = await GET(getContext("http://localhost/api/features/feat/evaluate?space_id=1&environment_id=2&api_key=sk_ok", "https://evil.example.com"));
+      expect(get.headers.get("Access-Control-Allow-Origin")).toBeNull();
+
+      const post = await POST(postContext({ space_id: 1, environment_id: 2, api_key: "sk_ok" }, "https://evil.example.com"));
+      expect(post.headers.get("Access-Control-Allow-Origin")).toBeNull();
+    } finally {
+      delete process.env.CORS_ALLOWED_ORIGINS;
+    }
+  });
+
+  it("CORS-03 allowlist permits configured origin", async () => {
+    process.env.CORS_ALLOWED_ORIGINS = "https://app.example.com, https://other.example.com";
+    try {
+      const res = await OPTIONS(getContext("http://localhost/api/features/feat/evaluate", "https://other.example.com"));
+      expect(res.headers.get("Access-Control-Allow-Origin")).toBe("https://other.example.com");
+    } finally {
+      delete process.env.CORS_ALLOWED_ORIGINS;
+    }
+  });
+
+  it("CORS-04 GET response includes CORS headers", async () => {
+    const res = await GET(getContext("http://localhost/api/features/feat/evaluate?space_id=1&environment_id=2&api_key=sk_ok", "https://app.example.com"));
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Access-Control-Allow-Origin")).toBe("https://app.example.com");
+    expect(res.headers.get("Vary")).toBe("Origin");
+  });
+
+  it("CORS-05 POST response includes CORS headers", async () => {
+    const res = await POST(postContext({ space_id: 1, environment_id: 2, api_key: "sk_ok" }, "https://app.example.com"));
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Access-Control-Allow-Origin")).toBe("https://app.example.com");
+    expect(res.headers.get("Vary")).toBe("Origin");
   });
 
   it("EVAL-14 POST awaits tracking before responding", async () => {
