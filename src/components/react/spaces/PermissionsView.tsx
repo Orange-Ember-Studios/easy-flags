@@ -359,10 +359,10 @@ const handleRemoveInvitation = async (invitationId: number) => {
     <>
       <div className="space-y-8 animate-in fade-in duration-700">
         <header>
-          <h1 className="text-4xl font-bold text-white mb-3 tracking-tight">
+          <h1 className="text-4xl font-bold text-fg mb-3 tracking-tight">
             Team & <span className="text-gradient">Permissions</span>
           </h1>
-          <p className="text-slate-400 max-w-2xl text-lg leading-relaxed">
+          <p className="text-fg-muted max-w-2xl text-lg leading-relaxed">
             {t('permissions.description')}
           </p>
         </header>
@@ -385,10 +385,10 @@ const handleRemoveInvitation = async (invitationId: number) => {
                     <Icon name="Users" size={24} className="text-cyan-400" />
                   </div>
                   <div>
-                    <h2 className="text-xl font-bold text-white tracking-tight">
+                    <h2 className="text-xl font-bold text-fg tracking-tight">
                       {t('permissions.teamMembers')}
                     </h2>
-                    <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mt-0.5">
+                    <p className="text-xs font-bold uppercase tracking-widest text-fg-muted mt-0.5">
                       {isLoading ? t('permissions.fetching') : t('permissions.membersJoined', { count: members.length })}
                     </p>
                   </div>
@@ -405,27 +405,27 @@ const handleRemoveInvitation = async (invitationId: number) => {
               {isLoading ? (
                 <div className="py-20 flex flex-col items-center justify-center gap-4">
                   <div className="w-10 h-10 border-2 border-cyan-500/30 border-t-cyan-500 rounded-full animate-spin"></div>
-                  <p className="text-sm font-bold uppercase tracking-[0.2em] text-slate-600">{t('permissions.loadingTeam')}</p>
+                  <p className="text-sm font-bold uppercase tracking-[0.2em] text-fg-muted">{t('permissions.loadingTeam')}</p>
                 </div>
               ) : members.length === 0 ? (
-                <div className="text-center py-20 bg-white/1! border border-dashed border-white/10 rounded-xl">
+                <div className="text-center py-20 bg-surface-2! border border-dashed border-line rounded-xl">
                   <Icon name="Search" size={48} className="mx-auto mb-4 opacity-20" />
-                  <p className="text-slate-400 font-medium">{t('permissions.noMembers')}</p>
-                  <p className="text-slate-600 text-sm mt-1">{t('permissions.inviteColleagues')}</p>
+                  <p className="text-fg-muted font-medium">{t('permissions.noMembers')}</p>
+                  <p className="text-fg-muted text-sm mt-1">{t('permissions.inviteColleagues')}</p>
                 </div>
               ) : (
                 <div className="space-y-4">
                   {members.map((member) => (
                     <div
                       key={member.id}
-                      className="group flex flex-col sm:flex-row sm:items-center justify-between p-5 bg-white/1! border border-white/5 rounded-3xl hover:bg-white/4 hover:border-white/10 transition-all duration-300"
+                      className="group flex flex-col sm:flex-row sm:items-center justify-between p-5 bg-surface-2! border border-line rounded-3xl hover:bg-surface-2 hover:border-line transition-all duration-300"
                     >
                       <div className="flex items-center gap-4">
-                        <div className="w-10 h-10 rounded-full bg-linear-to-br from-slate-700 to-slate-800 flex items-center justify-center text-white font-bold border border-white/10 group-hover:scale-110 transition-transform">
+                        <div className="w-10 h-10 rounded-full bg-linear-to-br from-slate-700 to-slate-800 flex items-center justify-center text-fg font-bold border border-line group-hover:scale-110 transition-transform">
                           {member.name.charAt(0).toUpperCase()}
                         </div>
                         <div>
-                          <p className="font-bold text-white tracking-tight">
+                          <p className="font-bold text-fg tracking-tight">
                             {member.name}
                             {space && member.user_id === space.owner_id && (
                               <span className="ml-2 text-[10px] font-black uppercase tracking-widest bg-cyan-500/20 text-cyan-400 px-2 py-0.5 rounded-full border border-cyan-500/30">
@@ -433,7 +433,7 @@ const handleRemoveInvitation = async (invitationId: number) => {
                               </span>
                             )}
                           </p>
-                          <p className="text-xs font-medium text-slate-500">{member.email}</p>
+                          <p className="text-xs font-medium text-fg-muted">{member.email}</p>
                         </div>
                       </div>
                       
@@ -450,7 +450,7 @@ const handleRemoveInvitation = async (invitationId: number) => {
                             <button
                               onClick={() => handleEditMember(member)}
                               disabled={isSaving}
-                              className="w-9 h-9 flex items-center justify-center rounded-xl bg-white/5 text-slate-400 hover:text-white hover:bg-white/10 transition-all active:scale-95 disabled:opacity-50"
+                              className="w-9 h-9 flex items-center justify-center rounded-xl bg-surface-2 text-fg-muted hover:text-fg hover:bg-surface-2 transition-all active:scale-95 disabled:opacity-50"
                               title={t('permissions.editPermissions')}
                             >
                               <Icon name="Edit" size={16} />
@@ -458,7 +458,7 @@ const handleRemoveInvitation = async (invitationId: number) => {
                             <button
                               onClick={() => setMemberToRemove(member)}
                               disabled={isSaving}
-                              className="w-9 h-9 flex items-center justify-center rounded-xl bg-white/5 text-slate-400 hover:text-red-400 hover:bg-red-500/10 transition-all active:scale-95 disabled:opacity-50"
+                              className="w-9 h-9 flex items-center justify-center rounded-xl bg-surface-2 text-fg-muted hover:text-red-400 hover:bg-red-500/10 transition-all active:scale-95 disabled:opacity-50"
                               title={t('permissions.removeUser')}
                             >
                               <Icon name="Trash" size={16} />
@@ -478,12 +478,12 @@ const handleRemoveInvitation = async (invitationId: number) => {
                   <div className="w-12 h-12 rounded-2xl bg-amber-500/10 flex items-center justify-center border border-amber-500/20">
                     <Icon name="Mail" size={24} className="text-amber-400" />
                   </div>
-                  <h2 className="text-xl font-bold text-white tracking-tight">
+                  <h2 className="text-xl font-bold text-fg tracking-tight">
                     {t('permissions.pendingInvitations')}
                   </h2>
                 </div>
-              <div className="text-center py-12 bg-white/1! border border-dashed border-white/10 rounded-3xl">
-                <p className="text-slate-500 font-medium">{t('permissions.noPending')}</p>
+              <div className="text-center py-12 bg-surface-2! border border-dashed border-line rounded-3xl">
+                <p className="text-fg-muted font-medium">{t('permissions.noPending')}</p>
               </div>
             </div>
           </div>
@@ -496,7 +496,7 @@ const handleRemoveInvitation = async (invitationId: number) => {
                 <div className="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center border border-purple-500/20">
                   <Icon name="Lock" size={20} className="text-purple-400" />
                 </div>
-                <h2 className="text-xl font-bold text-white tracking-tight">{t('permissions.rolesGuide')}</h2>
+                <h2 className="text-xl font-bold text-fg tracking-tight">{t('permissions.rolesGuide')}</h2>
               </div>
 
               <div className="space-y-4">
@@ -511,17 +511,17 @@ const handleRemoveInvitation = async (invitationId: number) => {
                         {t(`permissions.${role}`)}
                       </p>
                     </div>
-                    <p className="text-xs text-slate-400 font-medium leading-relaxed">
+                    <p className="text-xs text-fg-muted font-medium leading-relaxed">
                       {roleDescriptions[role]}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-8 pt-6 border-t border-white/5 space-y-4">
+              <div className="mt-8 pt-6 border-t border-line space-y-4">
                 <div className="bg-cyan-500/5 border border-cyan-500/10 rounded-2xl p-4 flex gap-3">
                   <Icon name="Lightbulb" size={20} className="text-cyan-400 shrink-0" />
-                  <div className="text-[11px] text-slate-400 font-medium leading-relaxed">
+                  <div className="text-[11px] text-fg-muted font-medium leading-relaxed">
                     <span className="text-cyan-400 font-bold block mb-1">{t('permissions.proTip')}</span>
                     {t('permissions.proTipDesc')}
                   </div>
@@ -530,7 +530,7 @@ const handleRemoveInvitation = async (invitationId: number) => {
                 {canManageFeaturePermissions && (
                   <div className="bg-amber-500/5 border border-amber-500/10 rounded-2xl p-4 flex gap-3">
                     <Icon name="Info" size={20} className="text-amber-400 shrink-0" />
-                    <div className="text-[11px] text-slate-400 font-medium leading-relaxed">
+                    <div className="text-[11px] text-fg-muted font-medium leading-relaxed">
                       <span className="text-amber-400 font-bold block mb-1">{t('permissions.systemRoles')}</span>
                       {t('permissions.systemRolesDesc')}
                     </div>
@@ -551,7 +551,7 @@ const handleRemoveInvitation = async (invitationId: number) => {
       >
         <form onSubmit={handleInviteMember} className="space-y-6">
           <div className="space-y-2">
-            <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 px-1">
+            <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-fg-muted px-1">
               {t('permissions.emailLabel')}
             </label>
             <input
@@ -560,13 +560,13 @@ const handleRemoveInvitation = async (invitationId: number) => {
               onChange={(e) => setInviteEmail(e.target.value)}
               placeholder={t('permissions.emailPlaceholder')}
               disabled={isInviting}
-              className="w-full bg-slate-950/40 border border-white/5 rounded-2xl px-4 py-3.5 text-white placeholder-slate-600 focus:outline-none focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500/50 transition-all font-medium"
+              className="w-full bg-surface-2 border border-line rounded-2xl px-4 py-3.5 text-fg placeholder:text-fg-muted focus:outline-none focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500/50 transition-all font-medium"
               required
             />
           </div>
 
           <div className="space-y-2">
-            <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 px-1">
+            <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-fg-muted px-1">
               {t('permissions.assignRole')}
             </label>
             <div className="grid grid-cols-1 gap-2">
@@ -576,7 +576,7 @@ const handleRemoveInvitation = async (invitationId: number) => {
                   className={`flex items-center gap-3 p-4 rounded-2xl border transition-all cursor-pointer ${
                     inviteRole === role
                       ? "bg-cyan-500/10 border-cyan-500/50"
-                      : "bg-white/1! border-white/5 hover:bg-white/5"
+                      : "bg-surface-2! border-line hover:bg-surface-2"
                   }`}
                 >
                   <input
@@ -587,12 +587,12 @@ const handleRemoveInvitation = async (invitationId: number) => {
                     onChange={(e) => setInviteRole(e.target.value as any)}
                     className="hidden"
                   />
-                  <Icon name={roleIcons[role]} size={24} className={inviteRole === role ? "text-cyan-400" : "text-slate-500"} />
+                  <Icon name={roleIcons[role]} size={24} className={inviteRole === role ? "text-cyan-400" : "text-fg-muted"} />
                   <div className="flex-1">
-                    <p className={`text-xs font-bold uppercase tracking-widest ${inviteRole === role ? "text-cyan-400" : "text-white"}`}>
+                    <p className={`text-xs font-bold uppercase tracking-widest ${inviteRole === role ? "text-cyan-400" : "text-fg"}`}>
                       {t(`permissions.${role}`)}
                     </p>
-                    <p className="text-[10px] text-slate-500 font-medium">
+                    <p className="text-[10px] text-fg-muted font-medium">
                       {roleDescriptions[role]}
                     </p>
                   </div>
@@ -604,7 +604,7 @@ const handleRemoveInvitation = async (invitationId: number) => {
             </div>
           </div>
 
-          <div className="flex gap-4 pt-4 border-t border-white/5">
+          <div className="flex gap-4 pt-4 border-t border-line">
             <button
               type="button"
               onClick={() => setShowInviteModal(false)}
@@ -632,18 +632,18 @@ const handleRemoveInvitation = async (invitationId: number) => {
       >
         {selectedMemberForEdit && (
           <div className="space-y-6">
-            <div className="flex items-center gap-4 p-5 bg-white/1! border border-white/10 rounded-3xl mb-4">
-              <div className="w-12 h-12 bg-linear-to-br from-cyan-500/10 to-blue-500/10 rounded-2xl flex items-center justify-center border border-white/5">
+            <div className="flex items-center gap-4 p-5 bg-surface-2! border border-line rounded-3xl mb-4">
+              <div className="w-12 h-12 bg-linear-to-br from-cyan-500/10 to-blue-500/10 rounded-2xl flex items-center justify-center border border-line">
                 <Icon name="User" size={24} className="text-cyan-400" />
               </div>
               <div>
-                <p className="font-bold text-white tracking-tight leading-tight">{selectedMemberForEdit.name}</p>
-                <p className="text-xs font-medium text-slate-500">{selectedMemberForEdit.email}</p>
+                <p className="font-bold text-fg tracking-tight leading-tight">{selectedMemberForEdit.name}</p>
+                <p className="text-xs font-medium text-fg-muted">{selectedMemberForEdit.email}</p>
               </div>
             </div>
 
             <div className="space-y-2">
-              <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 px-1">
+              <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-fg-muted px-1">
                 {t('permissions.newRole')}
               </label>
               <div className="grid grid-cols-1 gap-2">
@@ -653,7 +653,7 @@ const handleRemoveInvitation = async (invitationId: number) => {
                     className={`flex items-center gap-3 p-4 rounded-2xl border transition-all cursor-pointer ${
                       editingRole === role
                         ? "bg-cyan-500/10 border-cyan-500/50"
-                        : "bg-white/1! border-white/5 hover:bg-white/5"
+                        : "bg-surface-2! border-line hover:bg-surface-2"
                     }`}
                   >
                     <input
@@ -664,12 +664,12 @@ const handleRemoveInvitation = async (invitationId: number) => {
                       onChange={(e) => setEditingRole(e.target.value as any)}
                       className="hidden"
                     />
-                    <Icon name={roleIcons[role]} size={24} className={editingRole === role ? "text-cyan-400" : "text-slate-500"} />
+                    <Icon name={roleIcons[role]} size={24} className={editingRole === role ? "text-cyan-400" : "text-fg-muted"} />
                     <div className="flex-1">
-                      <p className={`text-xs font-bold uppercase tracking-widest ${editingRole === role ? "text-cyan-400" : "text-white"}`}>
+                      <p className={`text-xs font-bold uppercase tracking-widest ${editingRole === role ? "text-cyan-400" : "text-fg"}`}>
                         {t(`permissions.${role}`)}
                       </p>
-                      <p className="text-[10px] text-slate-500 font-medium">
+                      <p className="text-[10px] text-fg-muted font-medium">
                         {roleDescriptions[role]}
                       </p>
                     </div>
@@ -678,7 +678,7 @@ const handleRemoveInvitation = async (invitationId: number) => {
               </div>
             </div>
 
-            <div className="flex flex-col gap-3 pt-6 border-t border-white/5">
+            <div className="flex flex-col gap-3 pt-6 border-t border-line">
               <div className="flex gap-4">
                 <button
                   onClick={() => setSelectedMemberForEdit(null)}
@@ -719,8 +719,8 @@ const handleRemoveInvitation = async (invitationId: number) => {
           <div className="space-y-6">
             <div className="text-center p-8 bg-red-500/5 border border-red-500/10 rounded-3xl">
               <Icon name="AlertTriangle" size={48} className="text-red-500 mx-auto mb-6 block" />
-              <p className="text-lg font-bold text-white tracking-tight mb-2">{t('permissions.removeMemberQ')}</p>
-              <p className="text-slate-400 text-sm leading-relaxed">
+              <p className="text-lg font-bold text-fg tracking-tight mb-2">{t('permissions.removeMemberQ')}</p>
+              <p className="text-fg-muted text-sm leading-relaxed">
                 {t('permissions.removeMemberDesc', { name: memberToRemove.name })}
               </p>
             </div>

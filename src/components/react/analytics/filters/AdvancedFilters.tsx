@@ -116,11 +116,11 @@ export default function AdvancedFilters({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-white font-semibold">Advanced Filters</h3>
+        <h3 className="text-fg font-semibold">Advanced Filters</h3>
         {activeFilterCount > 0 && (
            <button
              onClick={handleReset}
-             className="flex items-center gap-2 px-3 py-1 bg-slate-700 hover:bg-slate-600 text-slate-300 rounded text-sm font-medium transition-colors"
+             className="flex items-center gap-2 px-3 py-1 bg-surface-2 hover:bg-surface-2 text-fg-secondary rounded text-sm font-medium transition-colors"
            >
              <Icon name="X" size={16} />
              Reset Filters ({activeFilterCount})
@@ -131,57 +131,57 @@ export default function AdvancedFilters({
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
         {/* Date From */}
         <div>
-          <label className="block text-sm text-slate-400 mb-2">From Date</label>
+          <label className="block text-sm text-fg-muted mb-2">From Date</label>
           <input
             type="date"
             value={filters.dateRange.startDate}
             onChange={handleDateFromChange}
-            className="w-full bg-slate-700 text-white rounded px-3 py-2 border border-slate-600 focus:outline-none focus:border-blue-500"
+            className="w-full bg-surface-2 text-fg rounded px-3 py-2 border border-line focus:outline-none focus:border-blue-500"
           />
         </div>
 
         {/* Date To */}
         <div>
-          <label className="block text-sm text-slate-400 mb-2">To Date</label>
+          <label className="block text-sm text-fg-muted mb-2">To Date</label>
           <input
             type="date"
             value={filters.dateRange.endDate}
             onChange={handleDateToChange}
-            className="w-full bg-slate-700 text-white rounded px-3 py-2 border border-slate-600 focus:outline-none focus:border-blue-500"
+            className="w-full bg-surface-2 text-fg rounded px-3 py-2 border border-line focus:outline-none focus:border-blue-500"
           />
         </div>
 
         {/* Space ID */}
         <div>
-          <label className="block text-sm text-slate-400 mb-2">Space ID</label>
+          <label className="block text-sm text-fg-muted mb-2">Space ID</label>
           <input
             type="text"
             placeholder="Filter by space..."
             value={filters.spaceId || ""}
             onChange={handleSpaceIdChange}
-            className="w-full bg-slate-700 text-white rounded px-3 py-2 border border-slate-600 placeholder-slate-500 focus:outline-none focus:border-blue-500"
+            className="w-full bg-surface-2 text-fg rounded px-3 py-2 border border-line placeholder:text-fg-muted focus:outline-none focus:border-blue-500"
           />
         </div>
 
         {/* User ID */}
         <div>
-          <label className="block text-sm text-slate-400 mb-2">User ID</label>
+          <label className="block text-sm text-fg-muted mb-2">User ID</label>
           <input
             type="text"
             placeholder="Filter by user..."
             value={filters.userId || ""}
             onChange={handleUserIdChange}
-            className="w-full bg-slate-700 text-white rounded px-3 py-2 border border-slate-600 placeholder-slate-500 focus:outline-none focus:border-blue-500"
+            className="w-full bg-surface-2 text-fg rounded px-3 py-2 border border-line placeholder:text-fg-muted focus:outline-none focus:border-blue-500"
           />
         </div>
 
         {/* Action Type */}
         <div>
-          <label className="block text-sm text-slate-400 mb-2">Action Type</label>
+          <label className="block text-sm text-fg-muted mb-2">Action Type</label>
           <select
             value={filters.actionType || ""}
             onChange={handleActionTypeChange}
-            className="w-full bg-slate-700 text-white rounded px-3 py-2 border border-slate-600 focus:outline-none focus:border-blue-500"
+            className="w-full bg-surface-2 text-fg rounded px-3 py-2 border border-line focus:outline-none focus:border-blue-500"
           >
             <option value="">All Actions</option>
             {AUDIT_ACTIONS.map((action) => (
@@ -194,11 +194,11 @@ export default function AdvancedFilters({
 
         {/* Severity */}
         <div>
-          <label className="block text-sm text-slate-400 mb-2">Severity</label>
+          <label className="block text-sm text-fg-muted mb-2">Severity</label>
           <select
             value={filters.severity || ""}
             onChange={handleSeverityChange}
-            className="w-full bg-slate-700 text-white rounded px-3 py-2 border border-slate-600 focus:outline-none focus:border-blue-500"
+            className="w-full bg-surface-2 text-fg rounded px-3 py-2 border border-line focus:outline-none focus:border-blue-500"
           >
             <option value="">All Levels</option>
             <option value="info">Info</option>
@@ -209,11 +209,11 @@ export default function AdvancedFilters({
 
         {/* Status */}
         <div>
-          <label className="block text-sm text-slate-400 mb-2">Status</label>
+          <label className="block text-sm text-fg-muted mb-2">Status</label>
           <select
             value={filters.status || ""}
             onChange={handleStatusChange}
-            className="w-full bg-slate-700 text-white rounded px-3 py-2 border border-slate-600 focus:outline-none focus:border-blue-500"
+            className="w-full bg-surface-2 text-fg rounded px-3 py-2 border border-line focus:outline-none focus:border-blue-500"
           >
             <option value="">All Statuses</option>
             <option value="success">Success</option>

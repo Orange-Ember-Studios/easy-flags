@@ -251,16 +251,16 @@ function CustomerDataModal({
   const modalContent = (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
       <div
-        className="absolute inset-0 bg-[#06080f]/80 backdrop-blur-xl animate-in fade-in duration-300"
+        className="absolute inset-0 bg-bg-base/80 backdrop-blur-xl animate-in fade-in duration-300"
         onClick={onClose}
       />
-      <div className="relative bg-[#0b0e14]/95 border border-white/10 rounded-xl shadow-2xl max-w-md w-full flex flex-col animate-in zoom-in-95 duration-300">
+      <div className="relative bg-surface-1/95 border border-line rounded-xl shadow-2xl max-w-md w-full flex flex-col animate-in zoom-in-95 duration-300">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[2px] bg-linear-to-r from-transparent via-cyan-500/50 to-transparent"></div>
 
         <div className="shrink-0 p-8 flex justify-between items-start">
           <div>
             <div className="flex items-center gap-3 mb-1">
-              <h2 className="text-2xl font-bold text-white tracking-tight">
+              <h2 className="text-2xl font-bold text-fg tracking-tight">
                 {step === 1
                   ? t("billing.customerDataTitle")
                   : step === 2
@@ -268,7 +268,7 @@ function CustomerDataModal({
                   : t("billing.paymentMethodTitle")}
               </h2>
               {step === 3 && (
-                <div className="px-2 py-1 bg-white/10 rounded-lg border border-white/10 flex items-center">
+                <div className="px-2 py-1 bg-surface-2 rounded-lg border border-line flex items-center">
                   <img
                     src="https://wompi.com/assets/downloadble/logos_wompi/Wompi_ContraccionPrincipal.svg"
                     alt="Wompi"
@@ -277,7 +277,7 @@ function CustomerDataModal({
                 </div>
               )}
             </div>
-            <p className="text-slate-400 text-sm">
+            <p className="text-fg-muted text-sm">
               {step === 1
                 ? t("billing.customerDataSubtitle")
                 : step === 2
@@ -287,7 +287,7 @@ function CustomerDataModal({
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded-full bg-white/5 text-slate-500 hover:text-white transition-all"
+            className="w-8 h-8 flex items-center justify-center rounded-full bg-surface-2 text-fg-muted hover:text-fg transition-all"
           >
             <Icon name="X" size={16} strokeWidth={3} />
           </button>
@@ -440,7 +440,7 @@ function CustomerDataModal({
                     setFormData({ ...formData, cardNumber: formatted });
                   }}
                   prefix={
-                    <div className="flex gap-2 opacity-80 h-full items-center pl-2 pr-4 border-r border-white/5 mr-4">
+                    <div className="flex gap-2 opacity-80 h-full items-center pl-2 pr-4 border-r border-line mr-4">
                       <img
                         src="https://cdn.jsdelivr.net/gh/aaronfagan/svg-credit-card-payment-icons@master/flat/visa.svg"
                         alt="Visa"
@@ -524,7 +524,7 @@ function CustomerDataModal({
                       />
                       <label
                         htmlFor="acceptTerms"
-                        className="text-xs text-slate-400 leading-relaxed"
+                        className="text-xs text-fg-muted leading-relaxed"
                       >
                         {t("billing.termsAcceptance").split("{terms}")[0]}
                         <a
@@ -554,7 +554,7 @@ function CustomerDataModal({
                       />
                       <label
                         htmlFor="acceptPrivacy"
-                        className="text-xs text-slate-400 leading-relaxed"
+                        className="text-xs text-fg-muted leading-relaxed"
                       >
                         {t("billing.privacyAcceptance").split("{privacy}")[0]}
                         <a
@@ -581,7 +581,7 @@ function CustomerDataModal({
                 type="button"
                 onClick={() => setStep(step - 1)}
                 disabled={loading}
-                className="flex-1 py-3.5 text-slate-500 font-bold uppercase tracking-widest text-[10px] hover:text-white transition-colors"
+                className="flex-1 py-3.5 text-fg-muted font-bold uppercase tracking-widest text-[10px] hover:text-fg transition-colors"
               >
                 {t("billing.back")}
               </button>
@@ -593,14 +593,14 @@ function CustomerDataModal({
                     type="button"
                     onClick={onClose}
                     disabled={loading}
-                    className="flex-1 py-3.5 text-slate-500 font-bold uppercase tracking-widest text-[10px] hover:text-white transition-colors"
+                    className="flex-1 py-3.5 text-fg-muted font-bold uppercase tracking-widest text-[10px] hover:text-fg transition-colors"
                   >
                     {t("billing.close")}
                   </button>
                 )}
                 <button
                   type="submit"
-                  className="flex-2 bg-linear-to-r from-cyan-500 to-cyan-600 hover:from-cyan-600 hover:to-cyan-700 text-white font-bold uppercase tracking-widest text-[10px] py-3.5 rounded-2xl transition shadow-lg shadow-cyan-500/20"
+                  className="flex-2 bg-linear-to-r from-cyan-500 to-cyan-600 hover:from-cyan-600 hover:to-cyan-700 text-[#04121a] font-bold uppercase tracking-widest text-[10px] py-3.5 rounded-2xl transition shadow-lg shadow-cyan-500/20"
                 >
                   {t("billing.next")}
                 </button>
@@ -610,18 +610,18 @@ function CustomerDataModal({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-linear-to-r from-cyan-500 to-cyan-600 hover:from-cyan-600 hover:to-cyan-700 text-white font-bold uppercase tracking-widest text-[10px] py-3.5 rounded-2xl transition shadow-lg shadow-cyan-500/20 disabled:opacity-50"
+                  className="w-full bg-linear-to-r from-cyan-500 to-cyan-600 hover:from-cyan-600 hover:to-cyan-700 text-[#04121a] font-bold uppercase tracking-widest text-[10px] py-3.5 rounded-2xl transition shadow-lg shadow-cyan-500/20 disabled:opacity-50"
                 >
                   {loading ? (
                     <span className="flex items-center justify-center gap-2">
-                      <div className="w-3 h-3 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
+                      <div className="w-3 h-3 border-2 border-line border-t-white rounded-full animate-spin"></div>
                       {t("billing.processing")}
                     </span>
                   ) : (
                     t("billing.payNow")
                   )}
                 </button>
-                <div className="flex items-center justify-center gap-2 text-[8px] text-slate-500 uppercase tracking-tighter">
+                <div className="flex items-center justify-center gap-2 text-[8px] text-fg-muted uppercase tracking-tighter">
                   <Icon name="Lock" size={8} />
                   <span>{t("billing.securePayment")}</span>
                 </div>
@@ -909,8 +909,8 @@ export default function CheckoutButton({
         disabled={isButtonDisabled}
         className={`w-full font-semibold py-3 px-4 rounded-lg transition ${
           isButtonDisabled
-            ? "bg-slate-700/50 text-slate-400/80 cursor-not-allowed"
-            : "bg-linear-to-r from-cyan-500 to-cyan-600 hover:from-cyan-600 hover:to-cyan-700 text-white"
+            ? "bg-surface-2 text-fg-muted cursor-not-allowed"
+            : "bg-linear-to-r from-cyan-500 to-cyan-600 hover:from-cyan-600 hover:to-cyan-700 text-[#04121a]"
         }`}
       >
         {getButtonText()}

@@ -23,7 +23,7 @@ export function Tabs({ tabs, defaultTab, className = "" }: TabsProps) {
           <TabsPrimitive.Trigger
             key={tab.id}
             value={tab.id}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg bg-slate-700 text-slate-300 hover:bg-slate-600"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg bg-surface-2 text-fg-secondary hover:bg-surface-2"
           >
             {tab.icon && <Icon name={tab.icon} size={18} />}
             {tab.label}

@@ -301,7 +301,7 @@ export default function EnvironmentsView({
           )}
 
           {/* Header Section */}
-          <div className="relative group overflow-hidden bg-white/[0.02] backdrop-blur-md border border-white/5 rounded-xl p-8 md:p-14 transition-all hover:bg-white/[0.04] hover:border-white/10">
+          <div className="relative group overflow-hidden bg-surface-1 backdrop-blur-md border border-line rounded-xl p-8 md:p-14 transition-all hover:bg-surface-2 hover:border-line">
             <div className="absolute top-0 right-0 w-full h-full bg-linear-to-br from-cyan-500/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
 
             <div className="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-end gap-10">
@@ -310,10 +310,10 @@ export default function EnvironmentsView({
                   <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 animate-pulse"></span>
                   Infrastucture
                 </div>
-                <h2 className="text-4xl md:text-6xl font-extrabold text-white mb-6 tracking-tight leading-tight">
+                <h2 className="text-4xl md:text-6xl font-extrabold text-fg mb-6 tracking-tight leading-tight">
                   {t("environments.title")}
                 </h2>
-                <p className="text-slate-400 text-lg leading-relaxed font-medium">
+                <p className="text-fg-muted text-lg leading-relaxed font-medium">
                   {t("environments.description")}
                 </p>
               </div>
@@ -382,8 +382,8 @@ export default function EnvironmentsView({
         {/* Environments Grid */}
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-24 gap-4">
-            <div className="w-12 h-12 border-4 border-white/5 border-t-cyan-500 rounded-full animate-spin"></div>
-            <p className="text-slate-500 text-xs font-bold uppercase tracking-widest">
+            <div className="w-12 h-12 border-4 border-line border-t-cyan-500 rounded-full animate-spin"></div>
+            <p className="text-fg-muted text-xs font-bold uppercase tracking-widest">
               {t("environments.syncing")}
             </p>
           </div>
@@ -394,7 +394,7 @@ export default function EnvironmentsView({
               return (
                 <div
                   key={env.id}
-                  className={`group relative bg-white/[0.02] backdrop-blur-md border border-white/5 rounded-xl p-8 transition-all duration-500 hover:bg-white/[0.04] hover:shadow-[0_20px_50px_rgba(255,255,255,0.02)] hover:-translate-y-2 flex flex-col h-full overflow-hidden`}
+                  className={`group relative bg-surface-1 backdrop-blur-md border border-line rounded-xl p-8 transition-all duration-500 hover:bg-surface-2 hover:shadow-[0_20px_50px_rgba(255,255,255,0.02)] hover:-translate-y-2 flex flex-col h-full overflow-hidden`}
                 >
                   {/* Status Glow */}
                   <div
@@ -405,7 +405,7 @@ export default function EnvironmentsView({
                     <div className="flex-1">
                       <div className="flex items-center gap-4 mb-6">
                         <div
-                          className={`w-12 h-12 rounded-2xl bg-white/5 ${styles.accent} border border-white/5 flex items-center justify-center group-hover:scale-110 transition-transform duration-500 shadow-inner`}
+                          className={`w-12 h-12 rounded-2xl bg-surface-2 ${styles.accent} border border-line flex items-center justify-center group-hover:scale-110 transition-transform duration-500 shadow-inner`}
                         >
                           <Icon name={styles.icon} size={24} />
                         </div>
@@ -416,14 +416,14 @@ export default function EnvironmentsView({
                             {env.type}
                           </div>
                           <h3
-                            className={`text-2xl font-extrabold tracking-tight text-white group-hover:${styles.accent} transition-colors leading-tight`}
+                            className={`text-2xl font-extrabold tracking-tight text-fg group-hover:${styles.accent} transition-colors leading-tight`}
                           >
                             {env.name}
                           </h3>
                         </div>
                       </div>
                       {env.description && (
-                        <p className="text-slate-400 text-sm leading-relaxed mb-8 font-medium line-clamp-2">
+                        <p className="text-fg-muted text-sm leading-relaxed mb-8 font-medium line-clamp-2">
                           {env.description}
                         </p>
                       )}
@@ -432,7 +432,7 @@ export default function EnvironmentsView({
                     <div className="flex gap-2 relative z-20">
                       <button
                         onClick={() => startEditingEnvironment(env)}
-                        className="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 text-slate-500 hover:text-white transition-all hover:bg-white/10 border border-white/5 shadow-inner"
+                        className="w-10 h-10 flex items-center justify-center rounded-xl bg-surface-2 text-fg-muted hover:text-fg transition-all hover:bg-surface-2 border border-line shadow-inner"
                         title={t("environments.editEnv")}
                       >
                         <Icon name="Edit" size={16} />
@@ -440,8 +440,8 @@ export default function EnvironmentsView({
                     </div>
                   </div>
 
-                  <div className="mt-auto flex items-center justify-between pt-6 border-t border-white/5 relative z-10">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest flex items-center gap-2">
+                  <div className="mt-auto flex items-center justify-between pt-6 border-t border-line relative z-10">
+                    <span className="text-[10px] font-bold text-fg-muted uppercase tracking-widest flex items-center gap-2">
                       <Icon name="Calendar" size={12} className="opacity-50" />
                       {t("environments.depDate", {
                         date: new Date(env.created_at).toLocaleDateString(),
@@ -465,13 +465,13 @@ export default function EnvironmentsView({
 
             {environments.length === 0 && (
               <div className="col-span-full py-24 text-center card border-dashed border-2 bg-transparent flex flex-col items-center justify-center gap-6">
-                <div className="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center">
-                  <Icon name="Globe" size={40} className="text-slate-600" />
+                <div className="w-20 h-20 bg-surface-2 rounded-full flex items-center justify-center">
+                  <Icon name="Globe" size={40} className="text-fg-muted" />
                 </div>
-                <h4 className="text-2xl font-bold text-white">
+                <h4 className="text-2xl font-bold text-fg">
                   {t("environments.dimensionGap")}
                 </h4>
-                <p className="text-slate-500 max-w-sm mx-auto">
+                <p className="text-fg-muted max-w-sm mx-auto">
                   {t("environments.vacuumDesc")}
                 </p>
                 <button
@@ -505,7 +505,7 @@ export default function EnvironmentsView({
         >
           <div className="space-y-6">
             <div className="animate-in fade-in slide-in-from-bottom-2 duration-500">
-              <label className="block text-[10px] font-black text-slate-500 uppercase tracking-[0.3em] mb-2 px-1">
+              <label className="block text-[10px] font-black text-fg-muted uppercase tracking-[0.3em] mb-2 px-1">
                 {t("environments.nameLabel")}
               </label>
               <input
@@ -513,25 +513,25 @@ export default function EnvironmentsView({
                 value={newEnvName}
                 onChange={(e) => setNewEnvName(e.target.value)}
                 placeholder={t("environments.namePlaceholder")}
-                className="w-full bg-slate-950/40 border border-white/10 rounded-2xl px-5 py-3.5 text-white placeholder-slate-700 focus:outline-none focus:border-cyan-500/50 transition-all font-bold text-xs shadow-inner"
+                className="w-full bg-surface-2 border border-line rounded-2xl px-5 py-3.5 text-fg placeholder:text-fg-muted focus:outline-none focus:border-cyan-500/50 transition-all font-bold text-xs shadow-inner"
                 required
               />
             </div>
 
             <div className="animate-in fade-in slide-in-from-bottom-3 duration-700">
-              <label className="block text-[10px] font-black text-slate-500 uppercase tracking-[0.3em] mb-2 px-1">
+              <label className="block text-[10px] font-black text-fg-muted uppercase tracking-[0.3em] mb-2 px-1">
                 {t("environments.descLabel")}
               </label>
               <textarea
                 value={newEnvDescription}
                 onChange={(e) => setNewEnvDescription(e.target.value)}
                 placeholder={t("environments.descPlaceholder")}
-                className="w-full bg-slate-950/40 border border-white/10 rounded-2xl px-5 py-3.5 text-white placeholder-slate-700 focus:outline-none focus:border-cyan-500/50 transition-all h-24 resize-none text-xs font-medium leading-relaxed shadow-inner"
+                className="w-full bg-surface-2 border border-line rounded-2xl px-5 py-3.5 text-fg placeholder:text-fg-muted focus:outline-none focus:border-cyan-500/50 transition-all h-24 resize-none text-xs font-medium leading-relaxed shadow-inner"
               />
             </div>
 
             <div className="animate-in fade-in slide-in-from-bottom-4 duration-1000">
-              <label className="block text-[10px] font-black text-slate-500 uppercase tracking-[0.3em] mb-4 px-1">
+              <label className="block text-[10px] font-black text-fg-muted uppercase tracking-[0.3em] mb-4 px-1">
                 {t("environments.typeLabel")}
               </label>
               <div className="grid grid-cols-4 gap-2">
@@ -545,18 +545,18 @@ export default function EnvironmentsView({
                       onClick={() => setNewEnvType(type)}
                       className={`group/type flex flex-col items-center justify-center gap-2 py-3 rounded-2xl font-black transition-all border ${
                         isActive
-                          ? `${colors.accent} ${colors.border} bg-white/[0.03] shadow-xl shadow-white/5 ring-1 ring-white/5`
-                          : "bg-slate-950/40 border-transparent text-slate-600 hover:text-slate-400 hover:bg-white/[0.01]"
+                          ? `${colors.accent} ${colors.border} bg-surface-1 shadow-xl shadow-white/5 ring-1 ring-white/5`
+                          : "bg-surface-2 border-transparent text-fg-muted hover:text-fg-muted hover:bg-surface-1"
                       }`}
                       title={type}
                     >
                       <div className={`w-8 h-8 rounded-xl flex items-center justify-center transition-all ${
-                        isActive ? "bg-white/5 shadow-inner" : "bg-white/[0.02]"
+                        isActive ? "bg-surface-2 shadow-inner" : "bg-surface-1"
                       }`}>
                         <Icon
                           name={colors.icon}
                           size={16}
-                          className={isActive ? colors.accent : "text-slate-700 group-hover/type:text-slate-500"}
+                          className={isActive ? colors.accent : "text-fg-muted group-hover/type:text-fg-muted"}
                         />
                       </div>
                       <span className="text-[8px] uppercase tracking-[0.1em] font-black">
@@ -569,11 +569,11 @@ export default function EnvironmentsView({
             </div>
           </div>
 
-          <div className="flex gap-4 pt-6 mt-2 border-t border-white/5">
+          <div className="flex gap-4 pt-6 mt-2 border-t border-line">
             <button
               type="button"
               onClick={resetForms}
-              className="flex-1 py-4.5 text-slate-500 font-black uppercase tracking-[0.3em] text-[10px] hover:text-white transition-colors border border-transparent hover:bg-white/5 rounded-2xl"
+              className="flex-1 py-4.5 text-fg-muted font-black uppercase tracking-[0.3em] text-[10px] hover:text-fg transition-colors border border-transparent hover:bg-surface-2 rounded-2xl"
             >
               {t("common.cancel")}
             </button>
@@ -584,7 +584,7 @@ export default function EnvironmentsView({
             >
               {isSubmitting ? (
                 <span className="flex items-center justify-center gap-3">
-                   <div className="w-3.5 h-3.5 border-2 border-slate-950/20 border-t-slate-950 rounded-full animate-spin"></div>
+                   <div className="w-3.5 h-3.5 border-2 border-line border-t-slate-950 rounded-full animate-spin"></div>
                    {t("environments.processing")}
                 </span>
               ) : editingEnv ? (
@@ -610,10 +610,10 @@ export default function EnvironmentsView({
               <Icon name="Trash" size={24} strokeWidth={2.5} />
             </div>
             <div>
-              <p className="text-white font-bold text-xl mb-2">
+              <p className="text-fg font-bold text-xl mb-2">
                 {t("environments.deleteStageQ")}
               </p>
-              <p className="text-slate-400 text-sm leading-relaxed font-medium">
+              <p className="text-fg-muted text-sm leading-relaxed font-medium">
                 {t("environments.deleteConfirmDesc", {
                   name: envToDelete?.name || "",
                 })}
@@ -625,14 +625,14 @@ export default function EnvironmentsView({
             <button
               onClick={resetForms}
               disabled={isSubmitting}
-              className="flex-1 py-4 text-slate-500 font-bold uppercase tracking-widest text-xs hover:text-white transition-colors"
+              className="flex-1 py-4 text-fg-muted font-bold uppercase tracking-widest text-xs hover:text-fg transition-colors"
             >
               {t("environments.backOut")}
             </button>
             <button
               onClick={handleDeleteEnvironment}
               disabled={isSubmitting}
-              className="flex-1 btn-primary py-4! shadow-xl shadow-rose-500/20 bg-linear-to-r! from-rose-600! to-red-700! text-white!"
+              className="flex-1 btn-primary py-4! shadow-xl shadow-rose-500/20 bg-linear-to-r! from-rose-600! to-red-700! text-[#04121a]!"
             >
               {isSubmitting
                 ? t("environments.processing")
@@ -660,19 +660,19 @@ function TypePill({
 }) {
   const t = useTranslate(initialLocale);
   return (
-    <div className="flex items-center gap-5 bg-white/[0.02] backdrop-blur-md border border-white/5 px-6 py-5 rounded-3xl hover:bg-white/[0.05] hover:border-white/10 transition-all group overflow-hidden relative">
+    <div className="flex items-center gap-5 bg-surface-1 backdrop-blur-md border border-line px-6 py-5 rounded-3xl hover:bg-surface-2 hover:border-line transition-all group overflow-hidden relative">
       <div
-        className={`${color} bg-white/5 w-10 h-10 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-500 shadow-inner relative z-10`}
+        className={`${color} bg-surface-2 w-10 h-10 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-500 shadow-inner relative z-10`}
       >
         <Icon name={iconName} size={20} />
       </div>
       <div className="relative z-10">
-        <p className="text-[9px] font-black text-slate-500 uppercase tracking-[0.25em] leading-none mb-1.5">
+        <p className="text-[9px] font-black text-fg-muted uppercase tracking-[0.25em] leading-none mb-1.5">
           {t("environments.tier", { type })}
         </p>
-        <p className="text-xs font-bold text-white tracking-tight">{label}</p>
+        <p className="text-xs font-bold text-fg tracking-tight">{label}</p>
       </div>
-      <div className="absolute -bottom-4 -right-4 w-12 h-12 bg-white/[0.02] rounded-full blur-xl group-hover:bg-white/[0.05] transition-all"></div>
+      <div className="absolute -bottom-4 -right-4 w-12 h-12 bg-surface-1 rounded-full blur-xl group-hover:bg-surface-2 transition-all"></div>
     </div>
   );
 }

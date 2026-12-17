@@ -54,7 +54,7 @@ export default function ContactForm({ initialLocale }: ContactFormProps) {
       <div>
         <label
           htmlFor="name"
-          className="block text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-2 px-1"
+          className="block text-[10px] font-bold text-fg-muted uppercase tracking-[0.2em] mb-2 px-1"
         >
           {t('contact.name')}
         </label>
@@ -65,7 +65,7 @@ export default function ContactForm({ initialLocale }: ContactFormProps) {
           value={formData.name}
           onChange={handleChange}
           required
-          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-700 focus:outline-none focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500/50 transition-all font-medium"
+          className="w-full bg-surface-2 border border-line rounded-xl px-4 py-3 text-fg placeholder:text-fg-muted focus:outline-none focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500/50 transition-all font-medium"
           placeholder={t('contact.namePlaceholder')}
         />
       </div>
@@ -73,7 +73,7 @@ export default function ContactForm({ initialLocale }: ContactFormProps) {
       <div>
         <label
           htmlFor="email"
-          className="block text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-2 px-1"
+          className="block text-[10px] font-bold text-fg-muted uppercase tracking-[0.2em] mb-2 px-1"
         >
           {t('contact.emailLabel')}
         </label>
@@ -84,7 +84,7 @@ export default function ContactForm({ initialLocale }: ContactFormProps) {
           value={formData.email}
           onChange={handleChange}
           required
-          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-700 focus:outline-none focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500/50 transition-all font-medium"
+          className="w-full bg-surface-2 border border-line rounded-xl px-4 py-3 text-fg placeholder:text-fg-muted focus:outline-none focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500/50 transition-all font-medium"
           placeholder={t('contact.emailPlaceholder')}
         />
       </div>
@@ -92,7 +92,7 @@ export default function ContactForm({ initialLocale }: ContactFormProps) {
       <div>
         <label
           htmlFor="subject"
-          className="block text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-2 px-1"
+          className="block text-[10px] font-bold text-fg-muted uppercase tracking-[0.2em] mb-2 px-1"
         >
           {t('contact.subject')}
         </label>
@@ -103,7 +103,7 @@ export default function ContactForm({ initialLocale }: ContactFormProps) {
           value={formData.subject}
           onChange={handleChange}
           required
-          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-700 focus:outline-none focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500/50 transition-all font-medium"
+          className="w-full bg-surface-2 border border-line rounded-xl px-4 py-3 text-fg placeholder:text-fg-muted focus:outline-none focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500/50 transition-all font-medium"
           placeholder={t('contact.subjectPlaceholder')}
         />
       </div>
@@ -111,7 +111,7 @@ export default function ContactForm({ initialLocale }: ContactFormProps) {
       <div>
         <label
           htmlFor="message"
-          className="block text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-2 px-1"
+          className="block text-[10px] font-bold text-fg-muted uppercase tracking-[0.2em] mb-2 px-1"
         >
           {t('contact.message')}
         </label>
@@ -121,7 +121,7 @@ export default function ContactForm({ initialLocale }: ContactFormProps) {
           value={formData.message}
           onChange={handleChange}
           required
-          className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-white placeholder-slate-700 focus:outline-none focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500/50 transition-all h-32 resize-none text-sm font-medium"
+          className="w-full bg-surface-2 border border-line rounded-2xl px-4 py-3 text-fg placeholder:text-fg-muted focus:outline-none focus:ring-4 focus:ring-cyan-500/10 focus:border-cyan-500/50 transition-all h-32 resize-none text-sm font-medium"
           placeholder={t('contact.messagePlaceholder')}
         />
       </div>

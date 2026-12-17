@@ -39,10 +39,10 @@ export const ApiKeySection: React.FC<ApiKeySectionProps> = ({
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-bold text-white mb-2 tracking-tight">
+          <h2 className="text-3xl font-bold text-fg mb-2 tracking-tight">
             {t("settings.apiKeysTitle")}
           </h2>
-          <p className="text-slate-400 text-sm max-w-xl">
+          <p className="text-fg-muted text-sm max-w-xl">
             {t("settings.apiKeysDesc")}
           </p>
         </div>
@@ -76,7 +76,7 @@ export const ApiKeySection: React.FC<ApiKeySectionProps> = ({
             </button>
             <button
               onClick={() => setShowNewApiKeyForm(false)}
-              className="px-8 py-3 bg-white/[0.05] hover:bg-white/[0.1] text-white rounded-xl transition-all font-bold border border-white/[0.1] active:scale-[0.98]"
+              className="px-8 py-3 bg-surface-2 hover:bg-surface-2 text-fg rounded-xl transition-all font-bold border border-line active:scale-[0.98]"
             >
               {t("common.cancel")}
             </button>
@@ -85,12 +85,12 @@ export const ApiKeySection: React.FC<ApiKeySectionProps> = ({
       )}
 
       {apiKeys.length === 0 ? (
-        <div className="bg-white/[0.02] border border-white/[0.05] rounded-3xl p-16 text-center flex flex-col items-center">
-          <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center text-slate-400 mb-6">
+        <div className="bg-surface-1 border border-line rounded-3xl p-16 text-center flex flex-col items-center">
+          <div className="w-16 h-16 rounded-2xl bg-surface-2 flex items-center justify-center text-fg-muted mb-6">
             <Icon name="Key" size={32} />
           </div>
-          <h3 className="text-xl font-bold text-white mb-2">{t("settings.noApiKeys")}</h3>
-          <p className="text-slate-400 max-w-sm mx-auto">
+          <h3 className="text-xl font-bold text-fg mb-2">{t("settings.noApiKeys")}</h3>
+          <p className="text-fg-muted max-w-sm mx-auto">
             {t("settings.noApiKeysDesc")}
           </p>
         </div>
@@ -99,12 +99,12 @@ export const ApiKeySection: React.FC<ApiKeySectionProps> = ({
           {apiKeys.map((key) => (
             <div
               key={key.id}
-              className="bg-white/[0.02] hover:bg-white/[0.04] border border-white/[0.05] rounded-2xl p-5 transition-all group relative overflow-hidden"
+              className="bg-surface-1 hover:bg-surface-2 border border-line rounded-2xl p-5 transition-all group relative overflow-hidden"
             >
               <div className="flex items-center justify-between gap-4 relative z-10">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-3 mb-3">
-                    <span className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-slate-400">
+                    <span className="w-8 h-8 rounded-lg bg-surface-2 flex items-center justify-center text-fg-muted">
                       <Icon name="Key" size={16} />
                     </span>
                     <code className="text-sm font-mono text-cyan-400 bg-cyan-500/5 px-3 py-1 rounded-md border border-cyan-500/10 truncate block max-w-full">
@@ -112,19 +112,19 @@ export const ApiKeySection: React.FC<ApiKeySectionProps> = ({
                     </code>
                     <button
                       onClick={() => copyToClipboard(key.key, key.id)}
-                      className="text-slate-500 hover:text-cyan-400 transition-colors p-1"
+                      className="text-fg-muted hover:text-cyan-400 transition-colors p-1"
                       title="Copy to clipboard"
                     >
                       <Icon name={copiedKeyId === key.id ? "Check" : "Copy"} size={16} />
                     </button>
                   </div>
                   <div className="flex flex-wrap gap-x-6 gap-y-2">
-                    <div className="flex items-center gap-1.5 text-xs text-slate-500">
+                    <div className="flex items-center gap-1.5 text-xs text-fg-muted">
                       <Icon name="Calendar" size={14} />
                       {t("settings.createdLabel")}: {new Date(key.created_at).toLocaleDateString()}
                     </div>
                     {key.last_used && (
-                      <div className="flex items-center gap-1.5 text-xs text-slate-500">
+                      <div className="flex items-center gap-1.5 text-xs text-fg-muted">
                         <Icon name="Activity" size={14} className="text-green-500" />
                         {t("settings.lastUsedLabel")}: {new Date(key.last_used).toLocaleDateString()}
                       </div>

@@ -51,32 +51,32 @@ const locale = getLocale(Astro.request);
                 <Icon name="Rocket" size={24} />
               </div>
               <h2
-                class="text-3xl md:text-4xl font-bold text-white tracking-tight"
+                class="text-3xl md:text-4xl font-bold text-fg tracking-tight"
               >
                 {t('docs.gettingStartedTitle')}
               </h2>
             </div>
 
-            <p class="text-slate-300 text-lg mb-8 leading-relaxed">
+            <p class="text-fg-secondary text-lg mb-8 leading-relaxed">
               {t('docs.gettingStartedDesc')}
             </p>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
               <div class="card p-5 group">
                 <div class="text-cyan-400 mb-3 font-bold">{t('docs.step1Title')}</div>
-                <p class="text-xs text-slate-500 leading-relaxed">
+                <p class="text-xs text-fg-muted leading-relaxed">
                   {t('docs.step1Desc')}
                 </p>
               </div>
               <div class="card p-5 group">
                 <div class="text-cyan-400 mb-3 font-bold">{t('docs.step2Title')}</div>
-                <p class="text-xs text-slate-500 leading-relaxed">
+                <p class="text-xs text-fg-muted leading-relaxed">
                   {t('docs.step2Desc')}
                 </p>
               </div>
               <div class="card p-5 group">
                 <div class="text-cyan-400 mb-3 font-bold">{t('docs.step3Title')}</div>
-                <p class="text-xs text-slate-500 leading-relaxed">
+                <p class="text-xs text-fg-muted leading-relaxed">
                   {t('docs.step3Desc')}
                 </p>
               </div>
@@ -85,7 +85,7 @@ const locale = getLocale(Astro.request);
             <!-- Hierarchy Explanation -->
             <div id="understanding-hierarchy" class="scroll-mt-28 mb-12">
               <h3
-                class="text-xl font-bold text-white mb-6 flex items-center gap-2"
+                class="text-xl font-bold text-fg mb-6 flex items-center gap-2"
               >
                 <span class="w-6 h-px bg-cyan-500"></span>
                 {t('docs.hierarchyTitle')}
@@ -93,17 +93,17 @@ const locale = getLocale(Astro.request);
 
               <div class="space-y-4">
                 <div
-                  class="group bg-white/5 border border-white/5 rounded-2xl p-6 hover:border-cyan-500/30 transition-all"
+                  class="group bg-surface-2 border border-line rounded-2xl p-6 hover:border-cyan-500/30 transition-all"
                 >
                   <div class="flex items-start gap-4">
                     <div
-                      class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-xl"
+                      class="w-10 h-10 rounded-xl bg-surface-2 flex items-center justify-center text-xl"
                     >
                       <Icon name="Box" size={20} />
                     </div>
                     <div>
-                      <h4 class="text-white font-bold mb-1">{t('docs.spacesTitle')}</h4>
-                      <p class="text-slate-400 text-sm leading-relaxed">
+                      <h4 class="text-fg font-bold mb-1">{t('docs.spacesTitle')}</h4>
+                      <p class="text-fg-muted text-sm leading-relaxed">
                         {t('docs.spacesDesc')}
                       </p>
                     </div>
@@ -111,17 +111,17 @@ const locale = getLocale(Astro.request);
                 </div>
 
                 <div
-                  class="group bg-white/5 border border-white/5 rounded-2xl p-6 hover:border-primary/30 transition-all"
+                  class="group bg-surface-2 border border-line rounded-2xl p-6 hover:border-primary/30 transition-all"
                 >
                   <div class="flex items-start gap-4">
                     <div
-                      class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-xl"
+                      class="w-10 h-10 rounded-xl bg-surface-2 flex items-center justify-center text-xl"
                     >
                       <Icon name="Globe" size={20} />
                     </div>
                     <div>
-                      <h4 class="text-white font-bold mb-1">{t('docs.envsTitle')}</h4>
-                      <p class="text-slate-400 text-sm leading-relaxed">
+                      <h4 class="text-fg font-bold mb-1">{t('docs.envsTitle')}</h4>
+                      <p class="text-fg-muted text-sm leading-relaxed">
                         {t('docs.envsDesc')}
                       </p>
                     </div>
@@ -129,17 +129,17 @@ const locale = getLocale(Astro.request);
                 </div>
 
                 <div
-                  class="group bg-white/5 border border-white/5 rounded-2xl p-6 hover:border-primary/30 transition-all"
+                  class="group bg-surface-2 border border-line rounded-2xl p-6 hover:border-primary/30 transition-all"
                 >
                   <div class="flex items-start gap-4">
                     <div
-                      class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-xl"
+                      class="w-10 h-10 rounded-xl bg-surface-2 flex items-center justify-center text-xl"
                     >
                       <Icon name="Settings" size={20} />
                     </div>
                     <div>
-                      <h4 class="text-white font-bold mb-1">{t('docs.featuresTitle')}</h4>
-                      <p class="text-slate-400 text-sm leading-relaxed">
+                      <h4 class="text-fg font-bold mb-1">{t('docs.featuresTitle')}</h4>
+                      <p class="text-fg-muted text-sm leading-relaxed">
                         {t('docs.featuresDesc')}
                       </p>
                     </div>
@@ -149,10 +149,10 @@ const locale = getLocale(Astro.request);
             </div>
 
             <div
-              class="bg-[#0d1117] border border-white/10 rounded-lg p-6 group relative overflow-x-auto"
+              class="bg-surface-2 border border-line rounded-lg p-6 group relative overflow-x-auto"
             >
               <div
-                class="flex items-center justify-between mb-4 pb-4 border-b border-white/5"
+                class="flex items-center justify-between mb-4 pb-4 border-b border-line"
               >
                 <div class="flex gap-1.5">
                   <div class="w-3 h-3 rounded-full bg-rose-500/50"></div>
@@ -160,19 +160,19 @@ const locale = getLocale(Astro.request);
                   <div class="w-3 h-3 rounded-full bg-emerald-500/50"></div>
                 </div>
                 <span
-                  class="text-xs font-bold text-slate-400 uppercase tracking-widest"
+                  class="text-xs font-bold text-fg-muted uppercase tracking-widest"
                   >{t('docs.exampleTitle')}</span
                 >
               </div>
               <pre
                 class="text-cyan-300 font-mono text-sm leading-relaxed">
 <Icon name="Box" size={14} className="inline mr-1" /> Space: "Acme Corp"
-<span class="text-slate-500">├─ <Icon name="Globe" size={14} className="inline mr-1" /> Environment: Production</span>
-<span class="text-slate-500">│ ├─ <Icon name="Settings" size={14} className="inline mr-1" /> Feature: new_dashboard (100%)</span>
-<span class="text-slate-500">│ └─ <Icon name="Settings" size={14} className="inline mr-1" /> Feature: dark_mode (50%)</span>
-<span class="text-slate-500">├─ <Icon name="Globe" size={14} className="inline mr-1" /> Environment: Staging</span>
-<span class="text-slate-500">│ ├─ <Icon name="Settings" size={14} className="inline mr-1" /> Feature: new_dashboard (100%)</span>
-<span class="text-slate-500">│ └─ <Icon name="Settings" size={14} className="inline mr-1" /> Feature: dark_mode (100%)</span></pre>
+<span class="text-fg-muted">├─ <Icon name="Globe" size={14} className="inline mr-1" /> Environment: Production</span>
+<span class="text-fg-muted">│ ├─ <Icon name="Settings" size={14} className="inline mr-1" /> Feature: new_dashboard (100%)</span>
+<span class="text-fg-muted">│ └─ <Icon name="Settings" size={14} className="inline mr-1" /> Feature: dark_mode (50%)</span>
+<span class="text-fg-muted">├─ <Icon name="Globe" size={14} className="inline mr-1" /> Environment: Staging</span>
+<span class="text-fg-muted">│ ├─ <Icon name="Settings" size={14} className="inline mr-1" /> Feature: new_dashboard (100%)</span>
+<span class="text-fg-muted">│ └─ <Icon name="Settings" size={14} className="inline mr-1" /> Feature: dark_mode (100%)</span></pre>
             </div>
           </div>
 
@@ -185,13 +185,13 @@ const locale = getLocale(Astro.request);
                 <Icon name="Box" size={24} />
               </div>
               <h2
-                class="text-3xl md:text-4xl font-bold text-white tracking-tight"
+                class="text-3xl md:text-4xl font-bold text-fg tracking-tight"
               >
                 {t('docs.managingSpacesTitle')}
               </h2>
             </div>
 
-            <p class="text-slate-400 text-lg mb-10">
+            <p class="text-fg-muted text-lg mb-10">
               {t('docs.managingSpacesDesc')}
             </p>
 
@@ -202,7 +202,7 @@ const locale = getLocale(Astro.request);
                 >
                   <Icon name="Box" size={24} />
                 </div>
-                <h4 class="text-white font-bold mb-4 flex items-center gap-2">
+                <h4 class="text-fg font-bold mb-4 flex items-center gap-2">
                   <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
                   {t('docs.workspaceSetupTitle')}
                 </h4>
@@ -212,7 +212,7 @@ const locale = getLocale(Astro.request);
                       class="shrink-0 w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xs font-bold"
                       >1</span
                     >
-                    <p class="text-slate-400 text-sm">
+                    <p class="text-fg-muted text-sm">
                       {t('docs.step1Setup')}
                     </p>
                   </li>
@@ -221,7 +221,7 @@ const locale = getLocale(Astro.request);
                       class="shrink-0 w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xs font-bold"
                       >2</span
                     >
-                    <p class="text-slate-400 text-sm">
+                    <p class="text-fg-muted text-sm">
                       {t('docs.step2Setup')}
                     </p>
                   </li>
@@ -230,7 +230,7 @@ const locale = getLocale(Astro.request);
                       class="shrink-0 w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xs font-bold"
                       >3</span
                     >
-                    <p class="text-slate-400 text-sm">
+                    <p class="text-fg-muted text-sm">
                       {t('docs.step3Setup')}
                     </p>
                   </li>
@@ -246,7 +246,7 @@ const locale = getLocale(Astro.request);
                   <Icon name="Zap" size={16} />
                   {t('docs.proTip')}
                 </h5>
-                <p class="text-slate-400 text-sm">
+                <p class="text-fg-muted text-sm">
                   {t('docs.proTipDesc')}
                 </p>
               </div>
@@ -262,39 +262,39 @@ const locale = getLocale(Astro.request);
                 <Icon name="Settings" size={24} />
               </div>
               <h2
-                class="text-3xl md:text-4xl font-bold text-white tracking-tight"
+                class="text-3xl md:text-4xl font-bold text-fg tracking-tight"
               >
                 {t('docs.managingFeaturesTitle')}
               </h2>
             </div>
 
-            <p class="text-slate-400 text-lg mb-10">
+            <p class="text-fg-muted text-lg mb-10">
               {t('docs.managingFeaturesDesc')}
             </p>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
               <div class="card group hover:border-amber-500/30">
-                <h4 class="text-white font-bold mb-3 flex items-center gap-2">
+                <h4 class="text-fg font-bold mb-3 flex items-center gap-2">
                   <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
                   {t('docs.featureTypes')}
                 </h4>
                 <ul class="space-y-3">
                   <li class="flex items-center justify-between text-sm">
-                    <span class="text-slate-400">Boolean</span>
+                    <span class="text-fg-muted">Boolean</span>
                     <span
                       class="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-500 text-[10px] font-bold uppercase"
                       >On / Off</span
                     >
                   </li>
                   <li class="flex items-center justify-between text-sm">
-                    <span class="text-slate-400">String</span>
+                    <span class="text-fg-muted">String</span>
                     <span
                       class="px-2 py-0.5 rounded-md bg-cyan-500/10 text-cyan-500 text-[10px] font-bold uppercase"
                       >Config Text</span
                     >
                   </li>
                   <li class="flex items-center justify-between text-sm">
-                    <span class="text-slate-400">JSON</span>
+                    <span class="text-fg-muted">JSON</span>
                     <span
                       class="px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-500 text-[10px] font-bold uppercase"
                       >Complex Context</span
@@ -304,11 +304,11 @@ const locale = getLocale(Astro.request);
               </div>
 
               <div class="card group hover:border-emerald-500/30">
-                <h4 class="text-white font-bold mb-3 flex items-center gap-2">
+                <h4 class="text-fg font-bold mb-3 flex items-center gap-2">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                   {t('docs.bestPractices')}
                 </h4>
-                <ul class="space-y-2 text-xs text-slate-500">
+                <ul class="space-y-2 text-xs text-fg-muted">
                   <li class="flex items-start gap-2">
                     <span class="text-emerald-500">✓</span>
                     {t('docs.kebabCase')}
@@ -335,40 +335,40 @@ const locale = getLocale(Astro.request);
                 <Icon name="Globe" size={24} />
               </div>
               <h2
-                class="text-3xl md:text-4xl font-bold text-white tracking-tight"
+                class="text-3xl md:text-4xl font-bold text-fg tracking-tight"
               >
                 {t('docs.envsTitle')}
               </h2>
             </div>
-            <p class="text-slate-400 text-lg mb-10">
+            <p class="text-fg-muted text-lg mb-10">
               {t('docs.isolateDesc')}
             </p>
 
             <div class="space-y-4 mb-12">
-              <div class="card p-6 border-white/5 bg-white/2">
-                <h4 class="text-white font-bold mb-2 flex items-center gap-2">
+              <div class="card p-6 border-line bg-surface-2">
+                <h4 class="text-fg font-bold mb-2 flex items-center gap-2">
                   <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                   {t('navigation.environments')} - Production
                 </h4>
-                <p class="text-sm text-slate-400">
+                <p class="text-sm text-fg-muted">
                   {t('docs.prodDesc')}
                 </p>
               </div>
-              <div class="card p-6 border-white/5 bg-white/2">
-                <h4 class="text-white font-bold mb-2 flex items-center gap-2">
+              <div class="card p-6 border-line bg-surface-2">
+                <h4 class="text-fg font-bold mb-2 flex items-center gap-2">
                   <span class="w-2 h-2 rounded-full bg-amber-500"></span>
                   Staging
                 </h4>
-                <p class="text-sm text-slate-400">
+                <p class="text-sm text-fg-muted">
                   {t('docs.stagingDesc')}
                 </p>
               </div>
-              <div class="card p-6 border-white/5 bg-white/2">
-                <h4 class="text-white font-bold mb-2 flex items-center gap-2">
+              <div class="card p-6 border-line bg-surface-2">
+                <h4 class="text-fg font-bold mb-2 flex items-center gap-2">
                   <span class="w-2 h-2 rounded-full bg-blue-500"></span>
                   Development
                 </h4>
-                <p class="text-sm text-slate-400">
+                <p class="text-sm text-fg-muted">
                   {t('docs.devDesc')}
                 </p>
               </div>
@@ -384,25 +384,25 @@ const locale = getLocale(Astro.request);
                 <Icon name="Target" size={24} />
               </div>
               <h2
-                class="text-3xl md:text-4xl font-bold text-white tracking-tight"
+                class="text-3xl md:text-4xl font-bold text-fg tracking-tight"
               >
                 {t('docs.targetingTitle')}
               </h2>
             </div>
-            <p class="text-slate-400 text-lg mb-10">
+            <p class="text-fg-muted text-lg mb-10">
               {t('docs.targetingDesc')}
             </p>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
               <div class="card bg-rose-500/5 border-rose-500/10">
-                <h4 class="text-white font-bold mb-2">{t('docs.percentageTitle')}</h4>
-                <p class="text-xs text-slate-400 leading-relaxed">
+                <h4 class="text-fg font-bold mb-2">{t('docs.percentageTitle')}</h4>
+                <p class="text-xs text-fg-muted leading-relaxed">
                   {t('docs.percentageDesc')}
                 </p>
               </div>
               <div class="card bg-blue-500/5 border-blue-500/10">
-                <h4 class="text-white font-bold mb-2">{t('docs.attributesTitle')}</h4>
-                <p class="text-xs text-slate-400 leading-relaxed">
+                <h4 class="text-fg font-bold mb-2">{t('docs.attributesTitle')}</h4>
+                <p class="text-xs text-fg-muted leading-relaxed">
                   {t('docs.attributesDesc')}
                 </p>
               </div>
@@ -418,13 +418,13 @@ const locale = getLocale(Astro.request);
                 <Icon name="Zap" size={24} />
               </div>
               <h2
-                class="text-3xl md:text-4xl font-bold text-white tracking-tight"
+                class="text-3xl md:text-4xl font-bold text-fg tracking-tight"
               >
                 {t('docs.apiTitle')}
               </h2>
             </div>
 
-            <p class="text-slate-400 text-lg mb-6">
+            <p class="text-fg-muted text-lg mb-6">
               {t('docs.apiDesc')}
             </p>
 
@@ -439,22 +439,22 @@ const locale = getLocale(Astro.request);
             </div>
 
             <div
-              class="bg-[#0d1117] border border-white/10 rounded-lg group mb-12 overflow-hidden"
+              class="bg-surface-2 border border-line rounded-lg group mb-12 overflow-hidden"
             >
               <div
-                class="flex items-center justify-between px-6 py-4 border-b border-white/5"
+                class="flex items-center justify-between px-6 py-4 border-b border-line"
               >
                 <div class="flex items-center gap-2">
                   <span
                     class="px-2 py-1 rounded bg-emerald-500/10 text-emerald-500 text-[10px] font-bold uppercase tracking-widest"
                     >GET</span
                   >
-                  <span class="text-xs font-mono text-slate-400"
+                  <span class="text-xs font-mono text-fg-muted"
                     >/api/features/:key/evaluate</span
                   >
                 </div>
                 <button
-                  class="text-slate-500 hover:text-white transition-colors cursor-pointer"
+                  class="text-fg-muted hover:text-fg transition-colors cursor-pointer"
                   onclick="navigator.clipboard.writeText('GET /api/features/:key/evaluate')"
                 >
                   <Icon name="Copy" size={14} />
@@ -483,78 +483,78 @@ const locale = getLocale(Astro.request);
                 <Icon name="Shield" size={24} />
               </div>
               <h2
-                class="text-3xl md:text-4xl font-bold text-white tracking-tight"
+                class="text-3xl md:text-4xl font-bold text-fg tracking-tight"
               >
                 {t('docs.corsTitle')}
               </h2>
             </div>
 
-            <p class="text-slate-400 text-lg mb-8 leading-relaxed">
+            <p class="text-fg-muted text-lg mb-8 leading-relaxed">
               {t('docs.corsDesc')}
             </p>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
               <div class="card p-5 bg-cyan-500/5 border-cyan-500/10">
-                <h4 class="text-white font-bold mb-2 flex items-center gap-2">
+                <h4 class="text-fg font-bold mb-2 flex items-center gap-2">
                   <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
                   {t('docs.corsWhereTitle')}
                 </h4>
-                <p class="text-xs text-slate-400 leading-relaxed">
+                <p class="text-xs text-fg-muted leading-relaxed">
                   {t('docs.corsWhereDesc')}
                 </p>
               </div>
               <div class="card p-5 bg-emerald-500/5 border-emerald-500/10">
-                <h4 class="text-white font-bold mb-2 flex items-center gap-2">
+                <h4 class="text-fg font-bold mb-2 flex items-center gap-2">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                   {t('docs.corsEnforcementTitle')}
                 </h4>
-                <p class="text-xs text-slate-400 leading-relaxed">
+                <p class="text-xs text-fg-muted leading-relaxed">
                   {t('docs.corsEnforcementDesc')}
                 </p>
               </div>
               <div class="card p-5">
-                <h4 class="text-white font-bold mb-2">{t('docs.corsEmptyTitle')}</h4>
-                <p class="text-xs text-slate-400 leading-relaxed">
+                <h4 class="text-fg font-bold mb-2">{t('docs.corsEmptyTitle')}</h4>
+                <p class="text-xs text-fg-muted leading-relaxed">
                   {t('docs.corsEmptyDesc')}
                 </p>
               </div>
               <div class="card p-5">
-                <h4 class="text-white font-bold mb-2">{t('docs.corsServerTitle')}</h4>
-                <p class="text-xs text-slate-400 leading-relaxed">
+                <h4 class="text-fg font-bold mb-2">{t('docs.corsServerTitle')}</h4>
+                <p class="text-xs text-fg-muted leading-relaxed">
                   {t('docs.corsServerDesc')}
                 </p>
               </div>
               <div class="card p-5 bg-amber-500/5 border-amber-500/10">
-                <h4 class="text-white font-bold mb-2">{t('docs.corsBlockedTitle')}</h4>
-                <p class="text-xs text-slate-400 leading-relaxed">
+                <h4 class="text-fg font-bold mb-2">{t('docs.corsBlockedTitle')}</h4>
+                <p class="text-xs text-fg-muted leading-relaxed">
                   {t('docs.corsBlockedDesc')}
                 </p>
               </div>
               <div class="card p-5 bg-rose-500/5 border-rose-500/10">
-                <h4 class="text-white font-bold mb-2">{t('docs.corsWildcardTitle')}</h4>
-                <p class="text-xs text-slate-400 leading-relaxed">
+                <h4 class="text-fg font-bold mb-2">{t('docs.corsWildcardTitle')}</h4>
+                <p class="text-xs text-fg-muted leading-relaxed">
                   {t('docs.corsWildcardDesc')}
                 </p>
               </div>
             </div>
 
             <div
-              class="bg-[#0d1117] border border-white/10 rounded-lg group overflow-hidden"
+              class="bg-surface-2 border border-line rounded-lg group overflow-hidden"
             >
               <div
-                class="flex items-center justify-between px-6 py-4 border-b border-white/5"
+                class="flex items-center justify-between px-6 py-4 border-b border-line"
               >
                 <div class="flex items-center gap-2">
                   <span
                     class="px-2 py-1 rounded bg-cyan-500/10 text-cyan-400 text-[10px] font-bold uppercase tracking-widest"
                     >PUT</span
                   >
-                  <span class="text-xs font-mono text-slate-400"
+                  <span class="text-xs font-mono text-fg-muted"
                     >/api/spaces/:spaceId/settings</span
                   >
                 </div>
                 <button
-                  class="text-slate-500 hover:text-white transition-colors cursor-pointer"
+                  class="text-fg-muted hover:text-fg transition-colors cursor-pointer"
                   onclick="navigator.clipboard.writeText('PUT /api/spaces/:spaceId/settings')"
                 >
                   <Icon name="Copy" size={14} />
@@ -584,32 +584,32 @@ const locale = getLocale(Astro.request);
                 <Icon name="Mail" size={24} />
               </div>
               <h2
-                class="text-3xl md:text-4xl font-bold text-white tracking-tight"
+                class="text-3xl md:text-4xl font-bold text-fg tracking-tight"
               >
                 {t('docs.emailTitle')}
               </h2>
             </div>
 
-            <p class="text-slate-400 text-lg mb-8 leading-relaxed">
+            <p class="text-fg-muted text-lg mb-8 leading-relaxed">
               {t('docs.emailDesc')}
             </p>
 
             <div class="space-y-4 mb-8">
               <div class="card p-6">
-                <h4 class="text-white font-bold mb-2 flex items-center gap-2">
+                <h4 class="text-fg font-bold mb-2 flex items-center gap-2">
                   <span class="w-2 h-2 rounded-full bg-purple-400"></span>
                   {t('docs.emailFromTitle')}
                 </h4>
-                <p class="text-sm text-slate-400">
+                <p class="text-sm text-fg-muted">
                   {t('docs.emailFromDesc')}
                 </p>
-                <code class="inline-block mt-3 text-xs text-purple-300 bg-white/5 border border-white/10 rounded-md px-2 py-1"
+                <code class="inline-block mt-3 text-xs text-purple-300 bg-surface-2 border border-line rounded-md px-2 py-1"
                   >noreply@easy-flags.orangeember.com</code
                 >
               </div>
 
               <div class="card p-6">
-                <h4 class="text-white font-bold mb-4 flex items-center gap-2">
+                <h4 class="text-fg font-bold mb-4 flex items-center gap-2">
                   <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
                   {t('docs.emailFlowTitle')}
                 </h4>
@@ -619,28 +619,28 @@ const locale = getLocale(Astro.request);
                       class="shrink-0 w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xs font-bold"
                       >1</span
                     >
-                    <p class="text-slate-400 text-sm">{t('docs.emailFlow1')}</p>
+                    <p class="text-fg-muted text-sm">{t('docs.emailFlow1')}</p>
                   </li>
                   <li class="flex gap-4">
                     <span
                       class="shrink-0 w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xs font-bold"
                       >2</span
                     >
-                    <p class="text-slate-400 text-sm">{t('docs.emailFlow2')}</p>
+                    <p class="text-fg-muted text-sm">{t('docs.emailFlow2')}</p>
                   </li>
                   <li class="flex gap-4">
                     <span
                       class="shrink-0 w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xs font-bold"
                       >3</span
                     >
-                    <p class="text-slate-400 text-sm">{t('docs.emailFlow3')}</p>
+                    <p class="text-fg-muted text-sm">{t('docs.emailFlow3')}</p>
                   </li>
                   <li class="flex gap-4">
                     <span
                       class="shrink-0 w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xs font-bold"
                       >4</span
                     >
-                    <p class="text-slate-400 text-sm">{t('docs.emailFlow4')}</p>
+                    <p class="text-fg-muted text-sm">{t('docs.emailFlow4')}</p>
                   </li>
                 </ol>
               </div>
@@ -651,7 +651,7 @@ const locale = getLocale(Astro.request);
                 <Icon name="Lock" size={16} />
                 {t('docs.emailSecurityTitle')}
               </h5>
-              <p class="text-slate-400 text-sm">
+              <p class="text-fg-muted text-sm">
                 {t('docs.emailSecurityDesc')}
               </p>
             </div>
@@ -666,12 +666,12 @@ const locale = getLocale(Astro.request);
                 <Icon name="Users" size={24} />
               </div>
               <h2
-                class="text-3xl md:text-4xl font-bold text-white tracking-tight"
+                class="text-3xl md:text-4xl font-bold text-fg tracking-tight"
               >
                 {t('docs.teamTitle')}
               </h2>
             </div>
-            <p class="text-slate-400 text-lg mb-10">
+            <p class="text-fg-muted text-lg mb-10">
               {t('docs.teamDesc')}
             </p>
 
@@ -684,21 +684,21 @@ const locale = getLocale(Astro.request);
                     <th class="py-4 px-2">{t('docs.permissions')}</th>
                   </tr>
                 </thead>
-                <tbody class="text-slate-300">
-                  <tr class="border-b border-white/5">
-                    <td class="py-4 px-2 font-bold text-white">{t('docs.owner')}</td>
+                <tbody class="text-fg-secondary">
+                  <tr class="border-b border-line">
+                    <td class="py-4 px-2 font-bold text-fg">{t('docs.owner')}</td>
                     <td class="py-4 px-2"
                       >{t('docs.ownerDesc')}</td
                     >
                   </tr>
-                  <tr class="border-b border-white/5">
-                    <td class="py-4 px-2 font-bold text-white">{t('docs.adminRole')}</td>
+                  <tr class="border-b border-line">
+                    <td class="py-4 px-2 font-bold text-fg">{t('docs.adminRole')}</td>
                     <td class="py-4 px-2"
                       >{t('docs.adminDesc')}</td
                     >
                   </tr>
                   <tr>
-                    <td class="py-4 px-2 font-bold text-white">{t('docs.viewer')}</td>
+                    <td class="py-4 px-2 font-bold text-fg">{t('docs.viewer')}</td>
                     <td class="py-4 px-2"
                       >{t('docs.viewerDesc')}</td
                     >
@@ -718,7 +718,7 @@ const locale = getLocale(Astro.request);
                 <Icon name="HelpCircle" size={24} />
               </div>
               <h2
-                class="text-3xl md:text-4xl font-bold text-white tracking-tight"
+                class="text-3xl md:text-4xl font-bold text-fg tracking-tight"
               >
                 {t('docs.faqTitle')}
               </h2>
@@ -726,16 +726,16 @@ const locale = getLocale(Astro.request);
 
             <div class="space-y-6">
               <details
-                class="group bg-white/5 border border-white/5 rounded-2xl overflow-hidden transition-all duration-300 open:border-primary/30"
+                class="group bg-surface-2 border border-line rounded-2xl overflow-hidden transition-all duration-300 open:border-primary/30"
               >
                 <summary
                   class="flex items-center justify-between p-6 cursor-pointer list-none"
                 >
-                  <span class="text-white font-bold"
+                  <span class="text-fg font-bold"
                     >{t('docs.faq1Q')}</span
                   >
                   <span
-                    class="text-slate-500 group-open:rotate-180 transition-transform"
+                    class="text-fg-muted group-open:rotate-180 transition-transform"
                   >
                     <Icon
                       name="ChevronDown"
@@ -743,22 +743,22 @@ const locale = getLocale(Astro.request);
                     />
                   </span>
                 </summary>
-                <div class="px-6 pb-6 text-slate-400 text-sm leading-relaxed">
+                <div class="px-6 pb-6 text-fg-muted text-sm leading-relaxed">
                   {t('docs.faq1A')}
                 </div>
               </details>
 
               <details
-                class="group bg-white/5 border border-white/5 rounded-2xl overflow-hidden transition-all duration-300 open:border-primary/30"
+                class="group bg-surface-2 border border-line rounded-2xl overflow-hidden transition-all duration-300 open:border-primary/30"
               >
                 <summary
                   class="flex items-center justify-between p-6 cursor-pointer list-none"
                 >
-                  <span class="text-white font-bold"
+                  <span class="text-fg font-bold"
                     >{t('docs.faq2Q')}</span
                   >
                   <span
-                    class="text-slate-500 group-open:rotate-180 transition-transform"
+                    class="text-fg-muted group-open:rotate-180 transition-transform"
                   >
                     <Icon
                       name="ChevronDown"
@@ -766,7 +766,7 @@ const locale = getLocale(Astro.request);
                     />
                   </span>
                 </summary>
-                <div class="px-6 pb-6 text-slate-400 text-sm leading-relaxed">
+                <div class="px-6 pb-6 text-fg-muted text-sm leading-relaxed">
                   {t('docs.faq2A')}
                 </div>
               </details>
@@ -813,9 +813,9 @@ const locale = getLocale(Astro.request);
           </div>
         </div>
 
-        <footer class="mt-20 py-10 border-t border-white/5 text-center">
+        <footer class="mt-20 py-10 border-t border-line text-center">
           <p
-            class="text-slate-600 text-xs font-medium uppercase tracking-[0.2em]"
+            class="text-fg-muted text-xs font-medium uppercase tracking-[0.2em]"
           >
             {t('docs.copyright')}
           </p>

@@ -75,7 +75,7 @@ const config =
 <BaseLayout title={config.title}>
   <div class="min-h-[80vh] flex items-center justify-center p-4">
     <div
-      class="max-w-md w-full bg-[#0b0e14]/80 backdrop-blur-xl border border-white/10 rounded-xl p-10 text-center shadow-2xl relative overflow-hidden animate-in fade-in zoom-in duration-500"
+      class="max-w-md w-full bg-surface-1/80 backdrop-blur-xl border border-line rounded-xl p-10 text-center shadow-2xl relative overflow-hidden animate-in fade-in zoom-in duration-500"
     >
       <div
         class="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[2px] bg-linear-to-r from-transparent via-cyan-500/50 to-transparent"
@@ -91,18 +91,18 @@ const config =
         </div>
       </div>
 
-      <h1 class="text-3xl font-bold text-white mb-4 tracking-tight">
+      <h1 class="text-3xl font-bold text-fg mb-4 tracking-tight">
         {config.title}
       </h1>
 
-      <p class="text-slate-400 mb-8 leading-relaxed">
+      <p class="text-fg-muted mb-8 leading-relaxed">
         {config.message}
       </p>
 
       {
         reference && (
-          <div class="bg-slate-950/40 rounded-2xl p-4 mb-8 border border-white/5">
-            <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">
+          <div class="bg-surface-2 rounded-2xl p-4 mb-8 border border-line">
+            <p class="text-[10px] font-bold text-fg-muted uppercase tracking-widest mb-1">
               {t('billing.paymentResult.referenceLabel')}
             </p>
             <code class="text-cyan-500 font-mono text-sm">{reference}</code>
@@ -113,7 +113,7 @@ const config =
       <div class="space-y-3">
         <a
           href={config.buttonHref}
-          class="block w-full bg-linear-to-r from-cyan-500 to-cyan-600 hover:from-cyan-600 hover:to-cyan-700 text-white font-bold uppercase tracking-widest text-xs py-4 rounded-2xl transition shadow-lg shadow-cyan-500/20"
+          class="block w-full bg-linear-to-r from-cyan-500 to-cyan-600 hover:from-cyan-600 hover:to-cyan-700 text-[#04121a] font-bold uppercase tracking-widest text-xs py-4 rounded-2xl transition shadow-lg shadow-cyan-500/20"
         >
           {config.buttonText}
         </a>
@@ -122,7 +122,7 @@ const config =
           status !== "success" && (
             <a
               href={getLocalizedPath("/contact", lang as any)}
-              class="block w-full py-4 text-slate-500 font-bold uppercase tracking-widest text-[10px] hover:text-white transition-colors"
+              class="block w-full py-4 text-fg-muted font-bold uppercase tracking-widest text-[10px] hover:text-fg transition-colors"
             >
               {t('billing.paymentResult.needHelp')}
             </a>

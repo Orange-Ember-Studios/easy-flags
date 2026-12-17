@@ -124,7 +124,7 @@ export default function AnalyticsDashboard({
   return (
     <div className="max-w-7xl mx-auto space-y-12 animate-in fade-in duration-1000 px-4">
       {/* Header Section */}
-      <div className="relative group overflow-hidden bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-8 md:p-12 transition-all hover:bg-white/[0.04] hover:border-white/10 shadow-2xl">
+      <div className="relative group overflow-hidden bg-surface-1 backdrop-blur-xl border border-line rounded-xl p-8 md:p-12 transition-all hover:bg-surface-2 hover:border-line shadow-2xl">
         <div className="absolute top-0 right-0 w-full h-full bg-linear-to-br from-purple-500/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
 
         <div className="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8">
@@ -133,18 +133,18 @@ export default function AnalyticsDashboard({
               <span className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse"></span>
               {t('analytics.pulseEngine')}
             </div>
-            <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4 tracking-tight leading-tight">
+            <h1 className="text-4xl md:text-5xl font-extrabold text-fg mb-4 tracking-tight leading-tight">
               {t('analytics.enterpriseAnalytics')}
             </h1>
-            <p className="text-slate-400 text-lg font-medium max-w-2xl leading-relaxed">
+            <p className="text-fg-muted text-lg font-medium max-w-2xl leading-relaxed">
               {t('analytics.heroDescription')}
             </p>
           </div>
 
           {/* Date Range Picker */}
-          <div className="flex flex-col sm:flex-row gap-4 p-2 bg-slate-950/40 border border-white/5 rounded-xl shadow-inner">
+          <div className="flex flex-col sm:flex-row gap-4 p-2 bg-surface-2 border border-line rounded-xl shadow-inner">
             <div className="relative group/date">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[9px] font-black text-slate-500 uppercase tracking-widest pointer-events-none group-hover/date:text-purple-400 transition-colors">
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[9px] font-black text-fg-muted uppercase tracking-widest pointer-events-none group-hover/date:text-purple-400 transition-colors">
                 {t('analytics.from')}
               </span>
               <input
@@ -153,12 +153,12 @@ export default function AnalyticsDashboard({
                 onChange={(e) =>
                   setDateRange((prev) => ({ ...prev, from: e.target.value }))
                 }
-                className="pl-14 pr-6 py-3 bg-transparent text-white text-xs font-bold focus:outline-none transition-all cursor-pointer"
+                className="pl-14 pr-6 py-3 bg-transparent text-fg text-xs font-bold focus:outline-none transition-all cursor-pointer"
               />
             </div>
-            <div className="w-px h-8 bg-white/5 self-center hidden sm:block"></div>
+            <div className="w-px h-8 bg-surface-2 self-center hidden sm:block"></div>
             <div className="relative group/date">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[9px] font-black text-slate-500 uppercase tracking-widest pointer-events-none group-hover/date:text-purple-400 transition-colors">
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[9px] font-black text-fg-muted uppercase tracking-widest pointer-events-none group-hover/date:text-purple-400 transition-colors">
                 {t('analytics.to')}
               </span>
               <input
@@ -167,7 +167,7 @@ export default function AnalyticsDashboard({
                 onChange={(e) =>
                   setDateRange((prev) => ({ ...prev, to: e.target.value }))
                 }
-                className="pl-10 pr-6 py-3 bg-transparent text-white text-xs font-bold focus:outline-none transition-all cursor-pointer"
+                className="pl-10 pr-6 py-3 bg-transparent text-fg text-xs font-bold focus:outline-none transition-all cursor-pointer"
               />
             </div>
           </div>
@@ -226,9 +226,9 @@ export default function AnalyticsDashboard({
 
       {/* Loading State */}
       {metricsData.loading && (
-        <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-24 text-center group">
+        <div className="bg-surface-1 backdrop-blur-xl border border-line rounded-xl p-24 text-center group">
           <div className="w-16 h-16 rounded-full border-4 border-purple-500/10 border-t-purple-500 border-l-purple-500 animate-spin mx-auto mb-6"></div>
-          <p className="text-slate-500 font-black text-[10px] uppercase tracking-[0.3em]">
+          <p className="text-fg-muted font-black text-[10px] uppercase tracking-[0.3em]">
             {t('analytics.syncingTelemetry')}
           </p>
         </div>
@@ -236,51 +236,51 @@ export default function AnalyticsDashboard({
 
       {/* Metrics Table */}
       {!metricsData.loading && metricsData.usageMetrics.length > 0 && (
-        <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl overflow-hidden shadow-2xl transition-all hover:bg-white/[0.03] animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-500">
-          <div className="px-10 py-8 border-b border-white/5 bg-slate-950/20 flex justify-between items-center">
-            <h2 className="text-xl font-extrabold text-white tracking-tight">
+        <div className="bg-surface-1 backdrop-blur-xl border border-line rounded-xl overflow-hidden shadow-2xl transition-all hover:bg-surface-1 animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-500">
+          <div className="px-10 py-8 border-b border-line bg-surface-2 flex justify-between items-center">
+            <h2 className="text-xl font-extrabold text-fg tracking-tight">
               {t('analytics.usageTemporalWindow')}
             </h2>
-            <div className="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[9px] font-black text-slate-500 uppercase tracking-widest">
+            <div className="px-4 py-1.5 rounded-full bg-surface-2 border border-line text-[9px] font-black text-fg-muted uppercase tracking-widest">
               {t('analytics.latestEntries', { count: 20 })}
             </div>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="bg-slate-950/20">
-                  <th className="pl-10 pr-6 py-5 text-left text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-white/5">
+                <tr className="bg-surface-2">
+                  <th className="pl-10 pr-6 py-5 text-left text-[10px] font-black text-fg-muted uppercase tracking-widest border-b border-line">
                     {t('analytics.metricWindow')}
                   </th>
-                  <th className="px-6 py-5 text-left text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-white/5">
+                  <th className="px-6 py-5 text-left text-[10px] font-black text-fg-muted uppercase tracking-widest border-b border-line">
                     {t('analytics.totalEvals')}
                   </th>
-                  <th className="px-6 py-5 text-left text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-white/5">
+                  <th className="px-6 py-5 text-left text-[10px] font-black text-fg-muted uppercase tracking-widest border-b border-line">
                     {t('analytics.enabled')}
                   </th>
-                  <th className="px-6 py-5 text-left text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-white/5">
+                  <th className="px-6 py-5 text-left text-[10px] font-black text-fg-muted uppercase tracking-widest border-b border-line">
                     {t('analytics.disabled')}
                   </th>
-                  <th className="px-6 py-5 text-left text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-white/5">
+                  <th className="px-6 py-5 text-left text-[10px] font-black text-fg-muted uppercase tracking-widest border-b border-line">
                     {t('analytics.errors')}
                   </th>
-                  <th className="px-6 py-5 text-left text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-white/5">
+                  <th className="px-6 py-5 text-left text-[10px] font-black text-fg-muted uppercase tracking-widest border-b border-line">
                     {t('analytics.latency')}
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.02]">
+              <tbody className="divide-y divide-line">
                 {metricsData.usageMetrics.slice(0, 20).map((metric, index) => (
                   <tr
                     key={index}
-                    className="group/row hover:bg-white/[0.02] transition-colors"
+                    className="group/row hover:bg-surface-1 transition-colors"
                   >
                     <td className="pl-10 pr-6 py-6 text-sm">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-slate-500 group-hover/row:bg-purple-500/10 group-hover/row:text-purple-400 transition-colors shadow-inner">
+                        <div className="w-8 h-8 rounded-lg bg-surface-2 flex items-center justify-center text-fg-muted group-hover/row:bg-purple-500/10 group-hover/row:text-purple-400 transition-colors shadow-inner">
                           <Icon name="Calendar" size={14} />
                         </div>
-                        <span className="font-bold text-slate-300 group-hover/row:text-white transition-colors capitalize">
+                        <span className="font-bold text-fg-secondary group-hover/row:text-fg transition-colors capitalize">
                           {new Date(metric.metric_date).toLocaleDateString(
                             undefined,
                             { month: "short", day: "numeric", year: "numeric" },
@@ -288,7 +288,7 @@ export default function AnalyticsDashboard({
                         </span>
                       </div>
                     </td>
-                    <td className="px-6 py-6 text-sm font-mono font-bold text-slate-400">
+                    <td className="px-6 py-6 text-sm font-mono font-bold text-fg-muted">
                       {metric.total_evaluations.toLocaleString()}
                     </td>
                     <td className="px-6 py-6 text-sm">
@@ -296,12 +296,12 @@ export default function AnalyticsDashboard({
                         {metric.enabled_count.toLocaleString()}
                       </span>
                     </td>
-                    <td className="px-6 py-6 text-sm font-bold text-slate-600">
+                    <td className="px-6 py-6 text-sm font-bold text-fg-muted">
                       {metric.disabled_count.toLocaleString()}
                     </td>
                     <td className="px-6 py-6 text-sm">
                       <span
-                        className={`font-bold ${metric.error_count > 0 ? "text-red-400" : "text-slate-700"}`}
+                        className={`font-bold ${metric.error_count > 0 ? "text-red-400" : "text-fg-muted"}`}
                       >
                         {metric.error_count}
                       </span>
@@ -311,7 +311,7 @@ export default function AnalyticsDashboard({
                         <span className="font-mono font-bold text-purple-400">
                           {metric.avg_evaluation_time_ms.toFixed(2)}
                         </span>
-                        <span className="text-xs font-black text-slate-400 uppercase tracking-tighter">
+                        <span className="text-xs font-black text-fg-muted uppercase tracking-tighter">
                           ms
                         </span>
                       </div>
@@ -326,14 +326,14 @@ export default function AnalyticsDashboard({
 
       {/* Empty State */}
       {!metricsData.loading && metricsData.usageMetrics.length === 0 && (
-        <div className="bg-white/[0.02] backdrop-blur-xl border border-dashed border-white/10 rounded-xl p-24 text-center group">
-          <div className="w-20 h-20 bg-slate-800/50 rounded-full flex items-center justify-center mx-auto mb-8 shadow-inner group-hover:scale-110 transition-transform duration-500">
-            <Icon name="Activity" size={32} className="text-slate-600" />
+        <div className="bg-surface-1 backdrop-blur-xl border border-dashed border-line rounded-xl p-24 text-center group">
+          <div className="w-20 h-20 bg-surface-2 rounded-full flex items-center justify-center mx-auto mb-8 shadow-inner group-hover:scale-110 transition-transform duration-500">
+            <Icon name="Activity" size={32} className="text-fg-muted" />
           </div>
-          <p className="text-white font-extrabold text-xl mb-3 tracking-tight">
+          <p className="text-fg font-extrabold text-xl mb-3 tracking-tight">
             {t('analytics.noTelemetry')}
           </p>
-          <p className="text-slate-500 text-sm max-w-sm mx-auto leading-relaxed font-medium">
+          <p className="text-fg-muted text-sm max-w-sm mx-auto leading-relaxed font-medium">
             {t('analytics.noTelemetryDesc')}
           </p>
         </div>
@@ -362,13 +362,13 @@ function StatCard({ title, value, subtext, icon, color, t }: StatCardProps) {
   };
 
   return (
-    <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-8 hover:bg-white/[0.06] hover:border-white/20 transition-all duration-500 group shadow-lg">
+    <div className="bg-surface-1 backdrop-blur-xl border border-line rounded-xl p-8 hover:bg-surface-2 hover:border-line transition-all duration-500 group shadow-lg">
       <div className="flex items-start justify-between mb-8">
         <div>
-          <h3 className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] mb-3">
+          <h3 className="text-[10px] font-black text-fg-muted uppercase tracking-[0.2em] mb-3">
             {title}
           </h3>
-          <p className="text-3xl font-black text-white tracking-tighter group-hover:text-cyan-400 transition-colors">
+          <p className="text-3xl font-black text-fg tracking-tighter group-hover:text-cyan-400 transition-colors">
             {value}
           </p>
         </div>
@@ -379,8 +379,8 @@ function StatCard({ title, value, subtext, icon, color, t }: StatCardProps) {
         </div>
       </div>
       <div className="flex items-center gap-2">
-        <div className="w-1.5 h-1.5 rounded-full bg-slate-800"></div>
-        <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">
+        <div className="w-1.5 h-1.5 rounded-full bg-surface-2"></div>
+        <p className="text-xs font-bold text-fg-muted uppercase tracking-widest">
           {subtext}
         </p>
       </div>

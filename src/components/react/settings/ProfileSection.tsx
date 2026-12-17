@@ -43,55 +43,55 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div>
-        <h2 className="text-3xl font-bold text-white mb-2 tracking-tight">
+        <h2 className="text-3xl font-bold text-fg mb-2 tracking-tight">
           {t("settings.profileInfo")}
         </h2>
-        <p className="text-slate-400 text-sm">
+        <p className="text-fg-muted text-sm">
           {t("settings.profileDesc") || "Manage your account details and subscription."}
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Profile Details Cards */}
-        <div className="bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6 hover:bg-white/[0.05] transition-all duration-300 group">
+        <div className="bg-surface-1 backdrop-blur-xl border border-line rounded-2xl p-6 hover:bg-surface-2 transition-all duration-300 group">
           <div className="flex items-center gap-4 mb-4">
             <div className="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
               <Icon name="User" size={20} />
             </div>
             <div>
-              <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <p className="text-xs font-semibold text-fg-muted uppercase tracking-wider">
                 {t("settings.username")}
               </p>
-              <p className="text-white font-medium text-lg">{user?.username}</p>
+              <p className="text-fg font-medium text-lg">{user?.username}</p>
             </div>
           </div>
         </div>
 
-        <div className="bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6 hover:bg-white/[0.05] transition-all duration-300 group">
+        <div className="bg-surface-1 backdrop-blur-xl border border-line rounded-2xl p-6 hover:bg-surface-2 transition-all duration-300 group">
           <div className="flex items-center gap-4 mb-4">
             <div className="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 group-hover:scale-110 transition-transform">
               <Icon name="Mail" size={20} />
             </div>
             <div>
-              <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <p className="text-xs font-semibold text-fg-muted uppercase tracking-wider">
                 {t("settings.emailAddress")}
               </p>
-              <p className="text-white font-medium text-lg">{user?.email}</p>
+              <p className="text-fg font-medium text-lg">{user?.email}</p>
             </div>
           </div>
         </div>
 
-        <div className="bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6 hover:bg-white/[0.05] transition-all duration-300 group">
+        <div className="bg-surface-1 backdrop-blur-xl border border-line rounded-2xl p-6 hover:bg-surface-2 transition-all duration-300 group">
           <div className="flex items-center gap-4 mb-4">
             <div className="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 group-hover:scale-110 transition-transform">
               <Icon name="CreditCard" size={20} />
             </div>
             <div className="flex-1">
-              <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <p className="text-xs font-semibold text-fg-muted uppercase tracking-wider">
                 {t("settings.subscription")}
               </p>
               <div className="flex items-center justify-between">
-                <p className="text-white font-medium text-lg">
+                <p className="text-fg font-medium text-lg">
                   {subscription?.plan?.name || "Free"}
                 </p>
                 <span
@@ -110,16 +110,16 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
           </div>
         </div>
 
-        <div className="bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6 hover:bg-white/[0.05] transition-all duration-300 group">
+        <div className="bg-surface-1 backdrop-blur-xl border border-line rounded-2xl p-6 hover:bg-surface-2 transition-all duration-300 group">
           <div className="flex items-center gap-4 mb-4">
             <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400 group-hover:scale-110 transition-transform">
               <Icon name="Calendar" size={20} />
             </div>
             <div>
-              <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <p className="text-xs font-semibold text-fg-muted uppercase tracking-wider">
                 {t("settings.memberSince")}
               </p>
-              <p className="text-white font-medium text-lg">
+              <p className="text-fg font-medium text-lg">
                 {user?.created_at
                   ? new Date(user.created_at).toLocaleDateString(undefined, {
                       year: "numeric",
@@ -134,10 +134,10 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
       </div>
 
       {/* Update Email Form */}
-      <div className="bg-white/[0.02] border border-white/[0.05] rounded-3xl p-8 relative overflow-hidden group">
+      <div className="bg-surface-1 border border-line rounded-3xl p-8 relative overflow-hidden group">
         <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/5 blur-[100px] -z-10 group-hover:bg-cyan-500/10 transition-colors" />
         
-        <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
+        <h3 className="text-xl font-bold text-fg mb-6 flex items-center gap-2">
           <span className="w-8 h-8 rounded-lg bg-cyan-500/20 flex items-center justify-center text-cyan-400">
             <Icon name="RefreshCw" size={16} />
           </span>
@@ -146,11 +146,11 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
 
         <form onSubmit={handleEmailUpdate} className="max-w-md space-y-4">
           <div className="space-y-1.5">
-            <label htmlFor="email" className="text-sm font-medium text-slate-400 ml-1">
+            <label htmlFor="email" className="text-sm font-medium text-fg-muted ml-1">
               {t("settings.newEmail")}
             </label>
             <div className="relative group/input">
-              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-500 group-focus-within/input:text-cyan-500 transition-colors">
+              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-fg-muted group-focus-within/input:text-cyan-500 transition-colors">
                 <Icon name="Mail" size={18} />
               </div>
               <input
@@ -158,7 +158,7 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
                 type="email"
                 value={emailForm.email}
                 onChange={(e) => setEmailForm({ email: e.target.value })}
-                className="w-full pl-11 pr-4 py-3 bg-white/[0.03] border border-white/[0.1] rounded-xl text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500/50 transition-all"
+                className="w-full pl-11 pr-4 py-3 bg-surface-1 border border-line rounded-xl text-fg placeholder:text-fg-muted focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500/50 transition-all"
                 placeholder="your.email@example.com"
               />
             </div>

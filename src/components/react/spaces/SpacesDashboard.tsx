@@ -215,7 +215,7 @@ export default function SpacesDashboard({ initialLocale }: SpacesDashboardProps)
           </span>
           <span className="flex-1 min-w-0">
             <span className="block text-sm font-medium text-fg">{t('spaces.systemArch')}</span>
-            <span className="block text-xs text-fg-muted truncate">{t('spaces.archDesc')}</span>
+            <span className="block text-xs text-fg-muted">{t('spaces.archDesc')}</span>
           </span>
           <Icon
             name="ChevronDown"

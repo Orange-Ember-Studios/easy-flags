@@ -70,8 +70,8 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
             onClick={() => setActiveTab(item.id)}
             className={`group flex items-start gap-4 p-4 rounded-2xl transition-all duration-300 relative overflow-hidden ${
               isActive
-                ? "bg-white/[0.05] border border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.2)]"
-                : "bg-transparent border border-transparent hover:bg-white/[0.02]"
+                ? "bg-surface-2 border border-line shadow-[0_8px_32px_rgba(0,0,0,0.2)]"
+                : "bg-transparent border border-transparent hover:bg-surface-1"
             }`}
           >
             {/* Active Glow Indicator */}
@@ -82,18 +82,18 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
             <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 ${
               isActive 
                 ? "bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20" 
-                : "bg-white/5 text-slate-500 group-hover:text-slate-300 group-hover:bg-white/10"
+                : "bg-surface-2 text-fg-muted group-hover:text-fg-secondary group-hover:bg-surface-2"
             }`}>
               <Icon name={item.icon} size={20} />
             </div>
 
             <div className="flex-1 text-left">
               <p className={`font-bold text-sm transition-colors ${
-                isActive ? "text-white" : "text-slate-400 group-hover:text-slate-200"
+                isActive ? "text-fg" : "text-fg-muted group-hover:text-fg"
               }`}>
                 {item.label}
               </p>
-              <p className="text-[10px] text-slate-500 mt-0.5 line-clamp-1 group-hover:text-slate-400 transition-colors uppercase tracking-wider font-semibold">
+              <p className="text-[10px] text-fg-muted mt-0.5 line-clamp-1 group-hover:text-fg-muted transition-colors uppercase tracking-wider font-semibold">
                 {item.description}
               </p>
             </div>

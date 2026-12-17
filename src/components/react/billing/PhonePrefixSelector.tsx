@@ -91,18 +91,18 @@ export const PhonePrefixSelector: React.FC<PhonePrefixSelectorProps> = ({
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         onKeyDown={handleKeyDown}
-        className="flex items-center gap-2 px-3 py-1.5 hover:bg-white/5 transition-colors rounded-l-2xl border-r border-white/10"
+        className="flex items-center gap-2 px-3 py-1.5 hover:bg-surface-2 transition-colors rounded-l-2xl border-r border-line"
       >
         <span className="text-lg leading-none">{currentCountry?.flag || "CO"}</span>
-        <span className="text-xs font-bold text-slate-300">{phonePrefix}</span>
-        <Icon name="ChevronDown" size={10} className={`text-slate-500 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+        <span className="text-xs font-bold text-fg-secondary">{phonePrefix}</span>
+        <Icon name="ChevronDown" size={10} className={`text-fg-muted transition-transform ${isOpen ? "rotate-180" : ""}`} />
       </button>
 
       {isOpen && (
-        <div className="absolute z-50 mt-2 left-0 w-64 bg-[#0b0e14] border border-white/10 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 origin-top-left">
-          <div className="p-3 border-b border-white/5 bg-white/2">
+        <div className="absolute z-50 mt-2 left-0 w-64 bg-surface-1 border border-line rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 origin-top-left">
+          <div className="p-3 border-b border-line bg-surface-2">
             <div className="relative">
-              <div className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500">
+              <div className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-muted">
                 <Icon name="Search" size={12} />
               </div>
               <input
@@ -111,7 +111,7 @@ export const PhonePrefixSelector: React.FC<PhonePrefixSelectorProps> = ({
                 placeholder="Buscar país o código..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-8 pr-4 py-1.5 bg-slate-950/60 border border-white/5 rounded-xl text-xs text-white focus:outline-none focus:border-cyan-500/30 transition-all"
+                className="w-full pl-8 pr-4 py-1.5 bg-surface-1 border border-line rounded-xl text-xs text-fg focus:outline-none focus:border-cyan-500/30 transition-all"
               />
             </div>
           </div>
@@ -128,7 +128,7 @@ export const PhonePrefixSelector: React.FC<PhonePrefixSelectorProps> = ({
                   className={`px-4 py-2 text-xs flex items-center gap-3 cursor-pointer transition-colors ${
                     activeIndex === index || selectedCountry === c.code
                       ? "bg-cyan-500/10 text-cyan-400"
-                      : "text-slate-400 hover:text-white"
+                      : "text-fg-muted hover:text-fg"
                   }`}
                 >
                   <span className="text-base">{c.flag}</span>
@@ -137,7 +137,7 @@ export const PhonePrefixSelector: React.FC<PhonePrefixSelectorProps> = ({
                 </li>
               ))
             ) : (
-              <li className="px-4 py-3 text-xs text-slate-400 text-center uppercase font-bold">Sin resultados</li>
+              <li className="px-4 py-3 text-xs text-fg-muted text-center uppercase font-bold">Sin resultados</li>
             )}
           </ul>
         </div>

@@ -117,7 +117,7 @@ export default function AuditLogsView({
   if (loading) {
     return (
       <div className="flex justify-center items-center py-20">
-        <div className="text-slate-400 flex items-center gap-2">
+        <div className="text-fg-muted flex items-center gap-2">
           <div className="animate-spin">⏳</div>
           {t('analytics.loadingLogs')}
         </div>
@@ -128,8 +128,8 @@ export default function AuditLogsView({
   return (
     <div className="space-y-4">
       {/* Summary */}
-      <div className="bg-slate-800 rounded-lg p-4 border border-slate-700">
-        <p className="text-slate-400 text-sm">
+      <div className="bg-surface-2 rounded-lg p-4 border border-line">
+        <p className="text-fg-muted text-sm">
           {t('analytics.totalAuditEntries', { count: totalCount.toLocaleString() })}
         </p>
       </div>
@@ -144,35 +144,35 @@ export default function AuditLogsView({
 
       {/* Logs Table */}
       {logs.length === 0 ? (
-        <div className="bg-slate-800 rounded-lg p-12 border border-slate-700 text-center">
-          <p className="text-slate-400 mb-2">{t('analytics.noAuditLogs')}</p>
-          <p className="text-slate-500 text-sm">
+        <div className="bg-surface-2 rounded-lg p-12 border border-line text-center">
+          <p className="text-fg-muted mb-2">{t('analytics.noAuditLogs')}</p>
+          <p className="text-fg-muted text-sm">
             {t('analytics.adjustFilters')}
           </p>
         </div>
       ) : (
         <>
-          <div className="bg-slate-800 rounded-lg border border-slate-700 overflow-hidden">
+          <div className="bg-surface-2 rounded-lg border border-line overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="bg-slate-800 border-b border-slate-700">
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-300">
+                  <tr className="bg-surface-2 border-b border-line">
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-fg-secondary">
                       {t('analytics.timestamp')}
                     </th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-300">
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-fg-secondary">
                       {t('analytics.action')}
                     </th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-300">
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-fg-secondary">
                       {t('analytics.resource')}
                     </th>
-                    <th className="px-4 py-3 text-center text-xs font-semibold text-slate-300">
+                    <th className="px-4 py-3 text-center text-xs font-semibold text-fg-secondary">
                       {t('analytics.severity')}
                     </th>
-                    <th className="px-4 py-3 text-center text-xs font-semibold text-slate-300">
+                    <th className="px-4 py-3 text-center text-xs font-semibold text-fg-secondary">
                       {t('analytics.statusLabel')}
                     </th>
-                    <th className="px-4 py-3 text-center text-xs font-semibold text-slate-300">
+                    <th className="px-4 py-3 text-center text-xs font-semibold text-fg-secondary">
                       {t('analytics.details')}
                     </th>
                   </tr>
@@ -181,23 +181,23 @@ export default function AuditLogsView({
                   {logs.map((log, idx) => (
                     <React.Fragment key={log.id}>
                       <tr
-                        className={`border-b border-slate-700 hover:bg-slate-700/30 transition-colors ${
-                          idx % 2 === 0 ? "bg-slate-800/50" : "bg-slate-800/70"
+                        className={`border-b border-line hover:bg-surface-2 transition-colors ${
+                          idx % 2 === 0 ? "bg-surface-2" : "bg-surface-2"
                         }`}
                       >
-                        <td className="px-4 py-3 text-sm text-slate-300 whitespace-nowrap">
+                        <td className="px-4 py-3 text-sm text-fg-secondary whitespace-nowrap">
                           <div className="flex items-center gap-2">
                             <span>🕐</span>
                             {new Date(log.createdAt).toLocaleString()}
                           </div>
                         </td>
-                        <td className="px-4 py-3 text-sm text-white font-medium">
+                        <td className="px-4 py-3 text-sm text-fg font-medium">
                           {log.action}
                         </td>
-                        <td className="px-4 py-3 text-sm text-slate-300">
+                        <td className="px-4 py-3 text-sm text-fg-secondary">
                           {log.resourceType}
                           {log.resourceId && (
-                            <span className="text-slate-500">
+                            <span className="text-fg-muted">
                               {" "}
                               ({log.resourceId.substring(0, 8)}...)
                             </span>
@@ -228,16 +228,16 @@ export default function AuditLogsView({
 
                       {/* Expanded Details */}
                       {expandedRowId === log.id && (
-                        <tr className="bg-slate-900 border-b border-slate-700">
+                        <tr className="bg-surface-1 border-b border-line">
                           <td colSpan={6} className="px-4 py-4">
                             <div className="space-y-4">
                               {/* Metadata */}
                               {log.metadata && (
                                 <div>
-                                  <h4 className="text-sm font-semibold text-white mb-2">
+                                  <h4 className="text-sm font-semibold text-fg mb-2">
                                     {t('analytics.metadata')}
                                   </h4>
-                                  <pre className="bg-slate-800 rounded p-3 text-xs text-slate-300 overflow-x-auto">
+                                  <pre className="bg-surface-2 rounded p-3 text-xs text-fg-secondary overflow-x-auto">
                                     {JSON.stringify(log.metadata, null, 2)}
                                   </pre>
                                 </div>
@@ -246,19 +246,19 @@ export default function AuditLogsView({
                               {/* Changes */}
                               {log.changesBefore && log.changesAfter && (
                                 <div>
-                                  <h4 className="text-sm font-semibold text-white mb-2">
+                                  <h4 className="text-sm font-semibold text-fg mb-2">
                                     {t('analytics.changes')}
                                   </h4>
                                   <div className="grid grid-cols-2 gap-4">
                                     <div>
-                                      <p className="text-xs text-slate-400 mb-1">{t('analytics.before')}</p>
-                                      <pre className="bg-slate-800 rounded p-3 text-xs text-slate-300 overflow-x-auto">
+                                      <p className="text-xs text-fg-muted mb-1">{t('analytics.before')}</p>
+                                      <pre className="bg-surface-2 rounded p-3 text-xs text-fg-secondary overflow-x-auto">
                                         {JSON.stringify(log.changesBefore, null, 2)}
                                       </pre>
                                     </div>
                                     <div>
-                                      <p className="text-xs text-slate-400 mb-1">{t('analytics.after')}</p>
-                                      <pre className="bg-slate-800 rounded p-3 text-xs text-slate-300 overflow-x-auto">
+                                      <p className="text-xs text-fg-muted mb-1">{t('analytics.after')}</p>
+                                      <pre className="bg-surface-2 rounded p-3 text-xs text-fg-secondary overflow-x-auto">
                                         {JSON.stringify(log.changesAfter, null, 2)}
                                       </pre>
                                     </div>
@@ -272,19 +272,19 @@ export default function AuditLogsView({
                                   <h4 className="text-sm font-semibold text-red-400 mb-2">
                                     {t('analytics.errorLabel')}
                                   </h4>
-                                  <p className="text-sm text-slate-300 bg-slate-800 rounded p-3">
+                                  <p className="text-sm text-fg-secondary bg-surface-2 rounded p-3">
                                     {log.errorMessage}
                                   </p>
                                 </div>
                               )}
 
                               {/* Connection Details */}
-                              <div className="border-t border-slate-700 pt-4">
-                                <p className="text-xs text-slate-400">
+                              <div className="border-t border-line pt-4">
+                                <p className="text-xs text-fg-muted">
                                   {t('analytics.ip', { ip: log.ipAddress })}
                                 </p>
                                 {log.userAgent && (
-                                  <p className="text-xs text-slate-400 mt-1">
+                                  <p className="text-xs text-fg-muted mt-1">
                                     {t('analytics.userAgent', { ua: log.userAgent })}
                                   </p>
                                 )}
@@ -302,7 +302,7 @@ export default function AuditLogsView({
 
           {/* Pagination */}
           <div className="flex items-center justify-between">
-            <div className="text-sm text-slate-400">
+            <div className="text-sm text-fg-muted">
               {t('analytics.pageInfo', {
                 current: currentPage + 1,
                 total: Math.max(1, totalPages),
@@ -313,7 +313,7 @@ export default function AuditLogsView({
               <button
                 onClick={() => setCurrentPage(Math.max(0, currentPage - 1))}
                 disabled={currentPage === 0}
-                className="px-3 py-1 bg-slate-700 text-slate-300 rounded text-sm font-medium hover:bg-slate-600 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-3 py-1 bg-surface-2 text-fg-secondary rounded text-sm font-medium hover:bg-surface-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {t('analytics.previous')}
               </button>
@@ -322,7 +322,7 @@ export default function AuditLogsView({
                   setCurrentPage(Math.min(totalPages - 1, currentPage + 1))
                 }
                 disabled={currentPage >= totalPages - 1}
-                className="px-3 py-1 bg-slate-700 text-slate-300 rounded text-sm font-medium hover:bg-slate-600 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-3 py-1 bg-surface-2 text-fg-secondary rounded text-sm font-medium hover:bg-surface-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {t('analytics.next')}
               </button>

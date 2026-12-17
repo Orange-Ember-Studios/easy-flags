@@ -59,7 +59,7 @@ export default function HeaderMegaMenu({
               openGroup === index
                 ? "text-cyan-400"
                 : user
-                ? "text-slate-300"
+                ? "text-fg-secondary"
                 : "text-cyan-100"
             }`}
           >
@@ -74,7 +74,7 @@ export default function HeaderMegaMenu({
           </button>
 
           <div
-            className={`absolute top-full left-1/2 -translate-x-1/2 mt-3 w-72 bg-[#0a0f1a]/90 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl shadow-cyan-500/10 overflow-hidden transition-all duration-300 ${
+            className={`absolute top-full left-1/2 -translate-x-1/2 mt-3 w-72 bg-surface-1/95 backdrop-blur-xl border border-line rounded-2xl shadow-2xl shadow-accent/10 overflow-hidden transition-all duration-300 ${
               openGroup === index
                 ? "opacity-100 visible translate-y-0"
                 : "opacity-0 invisible -translate-y-2"
@@ -88,15 +88,15 @@ export default function HeaderMegaMenu({
                   onClick={handleLinkClick}
                   className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group ${
                     isActive(item.href)
-                      ? "bg-cyan-500/10 text-cyan-400"
-                      : "text-slate-400 hover:bg-white/5 hover:text-white"
+                      ? "bg-accent/10 text-accent"
+                      : "text-fg-secondary hover:bg-surface-2 hover:text-fg"
                   }`}
                 >
                   <div
                     className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-200 ${
                       isActive(item.href)
                         ? "bg-cyan-500/20 text-cyan-400"
-                        : "bg-white/5 text-slate-500 group-hover:bg-white/10 group-hover:text-cyan-400"
+                        : "bg-surface-2 text-fg-muted group-hover:bg-surface-2 group-hover:text-cyan-400"
                     }`}
                   >
                     <Icon name={item.icon} size={16} />

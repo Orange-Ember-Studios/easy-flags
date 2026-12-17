@@ -77,20 +77,20 @@ export const BillingSection: React.FC<BillingSectionProps> = ({
   return (
     <section className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       <div className="flex flex-col gap-1">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-3">
+        <h2 className="text-2xl font-bold text-fg flex items-center gap-3">
           <div className="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center">
             <Icon name="CreditCard" size={18} className="text-cyan-500" />
           </div>
           {t("billing.title")}
         </h2>
-        <p className="text-slate-500 text-sm">
+        <p className="text-fg-muted text-sm">
           {t("settings.profileDesc")}
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-6">
         {/* Current Plan Card */}
-        <div className="bg-white/[0.03] border border-white/[0.08] rounded-xl p-8 relative overflow-hidden group">
+        <div className="bg-surface-1 border border-line rounded-xl p-8 relative overflow-hidden group">
           <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/5 blur-[80px] -z-10 group-hover:bg-cyan-500/10 transition-all duration-700" />
           
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8">
@@ -105,14 +105,14 @@ export const BillingSection: React.FC<BillingSectionProps> = ({
                    </span>
                 )}
               </div>
-              <h3 className="text-4xl font-black text-white tracking-tight">
+              <h3 className="text-4xl font-black text-fg tracking-tight">
                 {subscription?.plan?.name || "Lab"}
               </h3>
             </div>
             
             <a 
               href={l("/billing")} 
-              className="px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl text-white text-sm font-bold transition-all active:scale-95 flex items-center gap-2"
+              className="px-6 py-3 bg-surface-2 hover:bg-surface-2 border border-line rounded-2xl text-fg text-sm font-bold transition-all active:scale-95 flex items-center gap-2"
             >
               {t("billing.upgradePlan")}
               <Icon name="ArrowRight" size={16} />
@@ -121,18 +121,18 @@ export const BillingSection: React.FC<BillingSectionProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="space-y-4">
-              <p className="text-slate-400 leading-relaxed font-medium">
+              <p className="text-fg-muted leading-relaxed font-medium">
                 {subscription?.plan?.description || t("billing.plans.lab.description")}
               </p>
               
-              <div className="pt-4 border-t border-white/5">
-                <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-4">
+              <div className="pt-4 border-t border-line">
+                <p className="text-[10px] font-bold text-fg-muted uppercase tracking-widest mb-4">
                    {t("billing.whatsIncluded")}
                 </p>
                 <ul className="space-y-3">
                   {features.map((feature, i) => (
                     feature && (
-                      <li key={i} className="flex items-start gap-3 text-slate-300 text-sm group/item">
+                      <li key={i} className="flex items-start gap-3 text-fg-secondary text-sm group/item">
                         <div className="mt-1 w-4 h-4 rounded-full bg-cyan-500/20 flex items-center justify-center shrink-0 group-hover/item:bg-cyan-500 transition-colors duration-300">
                           <Icon name="Check" size={10} className="text-cyan-400 group-hover/item:text-slate-950 transition-colors" />
                         </div>
@@ -144,12 +144,12 @@ export const BillingSection: React.FC<BillingSectionProps> = ({
               </div>
             </div>
 
-            <div className="bg-slate-950/40 rounded-3xl p-6 border border-white/5 flex flex-col justify-center items-center text-center gap-4">
-                <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center text-slate-400 mb-2">
+            <div className="bg-surface-2 rounded-3xl p-6 border border-line flex flex-col justify-center items-center text-center gap-4">
+                <div className="w-16 h-16 rounded-2xl bg-surface-2 flex items-center justify-center text-fg-muted mb-2">
                     <Icon name="Rocket" size={32} />
                 </div>
-                <h4 className="text-white font-bold">{t("billing.mostPopular")}</h4>
-                <p className="text-slate-500 text-xs px-4">
+                <h4 className="text-fg font-bold">{t("billing.mostPopular")}</h4>
+                <p className="text-fg-muted text-xs px-4">
                     {t("hero.description")}
                 </p>
             </div>

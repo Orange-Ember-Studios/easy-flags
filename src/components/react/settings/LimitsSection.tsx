@@ -177,17 +177,17 @@ export const LimitsSection: React.FC<LimitsSectionProps> = ({ subscription, t })
   return (
     <section className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       <div className="flex flex-col gap-1">
-        <h2 className="text-2xl font-bold text-white flex items-center gap-3">
+        <h2 className="text-2xl font-bold text-fg flex items-center gap-3">
           <div className="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center">
             <Icon name="Activity" size={18} className="text-cyan-500" />
           </div>
           {t("settings.limits") || "Account Limits"}
         </h2>
-        <p className="text-slate-500 text-sm">{t("settings.limitsDesc") || "Limits and quotas for your current plan."}</p>
+        <p className="text-fg-muted text-sm">{t("settings.limitsDesc") || "Limits and quotas for your current plan."}</p>
       </div>
 
       <div className="grid grid-cols-1 gap-6">
-        <div className="bg-white/[0.03] border border-white/[0.08] rounded-xl p-8 relative overflow-hidden">
+        <div className="bg-surface-1 border border-line rounded-xl p-8 relative overflow-hidden">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8">
             <div>
               <div className="flex items-center gap-3 mb-2">
@@ -200,27 +200,27 @@ export const LimitsSection: React.FC<LimitsSectionProps> = ({ subscription, t })
                   </span>
                 )}
               </div>
-              <h3 className="text-4xl font-black text-white tracking-tight">{t(`billing.plans.${planSlug}.title`) || subscription?.plan?.name || "Lab"}</h3>
+              <h3 className="text-4xl font-black text-fg tracking-tight">{t(`billing.plans.${planSlug}.title`) || subscription?.plan?.name || "Lab"}</h3>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-white/5 border border-white/5 text-center">
-              <p className="text-slate-400 text-sm">{t("limits.maxFlags") || "Max Flags"}</p>
-              <p className="text-white text-2xl font-bold mt-2">{limits.max_flags === -1 ? "∞" : limits.max_flags}</p>
-               <p className="text-slate-500 text-xs mt-2">{usage === null ? safeT('limits.loading', '...') : t('limits.usage', { used: usage.used_flags, limit: limits.max_flags === -1 ? "∞" : limits.max_flags })}{usedFallback ? ` (${safeT('limits.fallback', 'fallback')})` : ''}</p>
+            <div className="p-6 rounded-2xl bg-surface-2 border border-line text-center">
+              <p className="text-fg-muted text-sm">{t("limits.maxFlags") || "Max Flags"}</p>
+              <p className="text-fg text-2xl font-bold mt-2">{limits.max_flags === -1 ? "∞" : limits.max_flags}</p>
+               <p className="text-fg-muted text-xs mt-2">{usage === null ? safeT('limits.loading', '...') : t('limits.usage', { used: usage.used_flags, limit: limits.max_flags === -1 ? "∞" : limits.max_flags })}{usedFallback ? ` (${safeT('limits.fallback', 'fallback')})` : ''}</p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white/5 border border-white/5 text-center">
-              <p className="text-slate-400 text-sm">{t("limits.maxEnvironments") || "Max Environments"}</p>
-              <p className="text-white text-2xl font-bold mt-2">{limits.max_environments === -1 ? "∞" : limits.max_environments}</p>
-               <p className="text-slate-500 text-xs mt-2">{usage === null ? safeT('limits.loading', '...') : t('limits.usage', { used: usage.used_environments, limit: limits.max_environments === -1 ? "∞" : limits.max_environments })}{usedFallback ? ` (${safeT('limits.fallback', 'fallback')})` : ''}</p>
+            <div className="p-6 rounded-2xl bg-surface-2 border border-line text-center">
+              <p className="text-fg-muted text-sm">{t("limits.maxEnvironments") || "Max Environments"}</p>
+              <p className="text-fg text-2xl font-bold mt-2">{limits.max_environments === -1 ? "∞" : limits.max_environments}</p>
+               <p className="text-fg-muted text-xs mt-2">{usage === null ? safeT('limits.loading', '...') : t('limits.usage', { used: usage.used_environments, limit: limits.max_environments === -1 ? "∞" : limits.max_environments })}{usedFallback ? ` (${safeT('limits.fallback', 'fallback')})` : ''}</p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white/5 border border-white/5 text-center">
-              <p className="text-slate-400 text-sm">{t("limits.maxMembers") || "Max Team Members"}</p>
-              <p className="text-white text-2xl font-bold mt-2">{limits.max_members === -1 ? "∞" : limits.max_members}</p>
-               <p className="text-slate-500 text-xs mt-2">{usage === null ? safeT('limits.loading', '...') : t('limits.usage', { used: usage.used_members, limit: limits.max_members === -1 ? "∞" : limits.max_members })}{usedFallback ? ` (${safeT('limits.fallback', 'fallback')})` : ''}</p>
+            <div className="p-6 rounded-2xl bg-surface-2 border border-line text-center">
+              <p className="text-fg-muted text-sm">{t("limits.maxMembers") || "Max Team Members"}</p>
+              <p className="text-fg text-2xl font-bold mt-2">{limits.max_members === -1 ? "∞" : limits.max_members}</p>
+               <p className="text-fg-muted text-xs mt-2">{usage === null ? safeT('limits.loading', '...') : t('limits.usage', { used: usage.used_members, limit: limits.max_members === -1 ? "∞" : limits.max_members })}{usedFallback ? ` (${safeT('limits.fallback', 'fallback')})` : ''}</p>
             </div>
           </div>
         </div>

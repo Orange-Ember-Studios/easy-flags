@@ -44,16 +44,16 @@ export default function Callout({ type, title, children }: CalloutProps) {
       ></div>
 
       <div className="flex items-start gap-4 relative z-10">
-        <div className={`p-2 rounded-lg bg-white/5 shrink-0`}>
+        <div className={`p-2 rounded-lg bg-surface-2 shrink-0`}>
           <Icon name={iconMap[type]} size={18} strokeWidth={2.5} />
         </div>
         <div className="flex-1">
           {title && (
-            <h4 className="font-bold text-white mb-2 text-base tracking-tight">
+            <h4 className="font-bold text-fg mb-2 text-base tracking-tight">
               {title}
             </h4>
           )}
-          <div className="text-slate-400 text-sm leading-relaxed">
+          <div className="text-fg-muted text-sm leading-relaxed">
             {children}
           </div>
         </div>

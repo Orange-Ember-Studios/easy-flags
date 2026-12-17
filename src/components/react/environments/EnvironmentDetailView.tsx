@@ -93,8 +93,8 @@ export default function EnvironmentDetailView({
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center py-24 gap-4">
-        <div className="w-12 h-12 border-4 border-white/5 border-t-cyan-500 rounded-full animate-spin"></div>
-        <p className="text-slate-500 text-xs font-bold uppercase tracking-widest">
+        <div className="w-12 h-12 border-4 border-line border-t-cyan-500 rounded-full animate-spin"></div>
+        <p className="text-fg-muted text-xs font-bold uppercase tracking-widest">
           {t('environmentDetail.syncing')}
         </p>
       </div>
@@ -110,7 +110,7 @@ export default function EnvironmentDetailView({
         subPage={{ name: envName, path: `/spaces/${spaceId}/environments` }}
       >
         {/* Header Section */}
-        <div className="mt-16 relative group overflow-hidden bg-white/[0.02] backdrop-blur-md border border-white/5 rounded-xl p-8 md:p-14 animate-in slide-in-from-top-4 duration-1000">
+        <div className="mt-16 relative group overflow-hidden bg-surface-1 backdrop-blur-md border border-line rounded-xl p-8 md:p-14 animate-in slide-in-from-top-4 duration-1000">
           <div className="absolute top-0 right-0 w-full h-full bg-linear-to-br from-cyan-500/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
           
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
@@ -119,10 +119,10 @@ export default function EnvironmentDetailView({
                 <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 animate-pulse"></span>
                 Environment Details
               </div>
-              <h2 className="text-4xl md:text-6xl font-extrabold text-white mb-6 tracking-tight leading-tight drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">
+              <h2 className="text-4xl md:text-6xl font-extrabold text-fg mb-6 tracking-tight leading-tight drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">
                 {t('environmentDetail.stage', { name: envName })}
               </h2>
-              <p className="text-slate-400 text-lg leading-relaxed font-medium">
+              <p className="text-fg-muted text-lg leading-relaxed font-medium">
                 {envDescription || t('environmentDetail.description')}
               </p>
             </div>
@@ -134,7 +134,7 @@ export default function EnvironmentDetailView({
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-10">
             {/* API Configuration */}
-            <div className="group relative bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-8 md:p-12 transition-all duration-500 hover:bg-white/[0.04] hover:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden">
+            <div className="group relative bg-surface-1 backdrop-blur-xl border border-line rounded-xl p-8 md:p-12 transition-all duration-500 hover:bg-surface-2 hover:border-line shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden">
                <div className="absolute -top-24 -right-24 w-48 h-48 bg-cyan-500/5 blur-[80px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
               
               <div className="flex items-center gap-5 mb-12">
@@ -142,10 +142,10 @@ export default function EnvironmentDetailView({
                   <Icon name="Key" size={24} />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-extrabold text-white tracking-tight">
+                  <h3 className="text-2xl font-extrabold text-fg tracking-tight">
                     {t('environmentDetail.apiConfig')}
                   </h3>
-                  <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-1">
+                  <p className="text-[10px] font-black text-fg-muted uppercase tracking-widest mt-1">
                     {t('environmentDetail.authKeys')}
                   </p>
                 </div>
@@ -153,7 +153,7 @@ export default function EnvironmentDetailView({
 
               <div className="space-y-8">
                 <div>
-                  <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-3 px-1">
+                  <label className="block text-[10px] font-bold text-fg-muted uppercase tracking-[0.2em] mb-3 px-1">
                     {t('environmentDetail.envLabel')}
                   </label>
                   <div className="relative">
@@ -161,13 +161,13 @@ export default function EnvironmentDetailView({
                       type="text"
                       value={envName}
                       readOnly
-                      className="w-full bg-slate-950/40 border border-white/5 rounded-2xl px-5 py-4 text-white font-medium cursor-default opacity-80"
+                      className="w-full bg-surface-2 border border-line rounded-2xl px-5 py-4 text-fg font-medium cursor-default opacity-80"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-3 px-1">
+                  <label className="block text-[10px] font-bold text-fg-muted uppercase tracking-[0.2em] mb-3 px-1">
                     {t('environmentDetail.apiSecretKey')}
                   </label>
                   {currentApiKey ? (
@@ -177,16 +177,16 @@ export default function EnvironmentDetailView({
                           type="password"
                           value={currentApiKey}
                           readOnly
-                          className="w-full bg-slate-950/40 border border-white/5 rounded-2xl px-5 py-4 text-white font-mono text-sm group-hover/input:border-white/10 transition-colors"
+                          className="w-full bg-surface-2 border border-line rounded-2xl px-5 py-4 text-fg font-mono text-sm group-hover/input:border-line transition-colors"
                         />
                          <div className="absolute inset-y-0 right-4 flex items-center">
-                            <span className="text-slate-600 font-mono text-xs select-none">••••••••••••••••</span>
+                            <span className="text-fg-muted font-mono text-xs select-none">••••••••••••••••</span>
                          </div>
                       </div>
                       <div className="flex gap-2">
                         <button
                           onClick={() => setShowApiKeyModal(true)}
-                          className="flex items-center gap-2 px-6 py-4 bg-white/5 hover:bg-white/10 text-white rounded-2xl text-xs font-bold uppercase tracking-widest transition-all active:scale-95 border border-white/5"
+                          className="flex items-center gap-2 px-6 py-4 bg-surface-2 hover:bg-surface-2 text-fg rounded-2xl text-xs font-bold uppercase tracking-widest transition-all active:scale-95 border border-line"
                         >
                           <Icon name="Eye" size={16} />
                           {t('environmentDetail.reveal')}
@@ -210,13 +210,13 @@ export default function EnvironmentDetailView({
                       {isRegenerating ? t('environmentDetail.generating') : t('environmentDetail.generateApiKey')}
                     </button>
                   )}
-                  <p className="text-[10px] font-bold bg-slate-50/5 text-slate-500 rounded-lg px-3 py-2 mt-4 inline-block uppercase tracking-wider">
+                  <p className="text-[10px] font-bold bg-slate-50/5 text-fg-muted rounded-lg px-3 py-2 mt-4 inline-block uppercase tracking-wider">
                     ⚠️ {t('environmentDetail.securityWarning')}
                   </p>
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-3 px-1">
+                  <label className="block text-[10px] font-bold text-fg-muted uppercase tracking-[0.2em] mb-3 px-1">
                     {t('environmentDetail.systemAccessPoint')}
                   </label>
                   <div className="relative group/input">
@@ -224,13 +224,13 @@ export default function EnvironmentDetailView({
                       type="text"
                       value="https://easy-flags.orangeember.com"
                       readOnly
-                      className="w-full bg-slate-950/40 border border-white/5 rounded-2xl px-5 py-4 text-cyan-500/80 font-mono text-sm group-hover/input:border-white/10 transition-colors"
+                      className="w-full bg-surface-2 border border-line rounded-2xl px-5 py-4 text-cyan-500/80 font-mono text-sm group-hover/input:border-line transition-colors"
                     />
                     <button 
                       onClick={() => {
                         navigator.clipboard.writeText("https://easy-flags.orangeember.com");
                       }}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 p-2 text-slate-600 hover:text-white transition-colors"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 p-2 text-fg-muted hover:text-fg transition-colors"
                       title="Copy URL"
                     >
                       <Icon name="Copy" size={16} />
@@ -241,7 +241,7 @@ export default function EnvironmentDetailView({
             </div>
 
             {/* Deployed Features */}
-            <div className="group relative bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-8 md:p-12 transition-all duration-500 hover:bg-white/[0.04] hover:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden">
+            <div className="group relative bg-surface-1 backdrop-blur-xl border border-line rounded-xl p-8 md:p-12 transition-all duration-500 hover:bg-surface-2 hover:border-line shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden">
                <div className="absolute -top-24 -right-24 w-48 h-48 bg-purple-500/5 blur-[80px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
                
                <div className="flex items-center gap-5 mb-12">
@@ -249,26 +249,26 @@ export default function EnvironmentDetailView({
                   <Icon name="Rocket" size={24} />
                 </div>
                 <div>
-                  <h2 className="text-2xl font-extrabold text-white tracking-tight">
+                  <h2 className="text-2xl font-extrabold text-fg tracking-tight">
                     {t('environmentDetail.activeDeployments')}
                   </h2>
-                  <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-1">
+                  <p className="text-[10px] font-black text-fg-muted uppercase tracking-widest mt-1">
                     {t('environmentDetail.liveFeatures')}
                   </p>
                 </div>
               </div>
 
-              <div className="text-center py-20 bg-white/[0.01] border border-dashed border-white/10 rounded-xl relative z-10">
-                <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mx-auto mb-6 text-slate-600 group-hover:scale-110 transition-transform duration-500">
+              <div className="text-center py-20 bg-surface-1 border border-dashed border-line rounded-xl relative z-10">
+                <div className="w-16 h-16 rounded-full bg-surface-2 flex items-center justify-center mx-auto mb-6 text-fg-muted group-hover:scale-110 transition-transform duration-500">
                   <Icon name="Box" size={32} />
                 </div>
-                <p className="text-slate-500 text-sm font-bold uppercase tracking-widest italic">
+                <p className="text-fg-muted text-sm font-bold uppercase tracking-widest italic">
                   {t('environmentDetail.noFeatures')}
                 </p>
                 <div className="mt-8">
                   <a 
                     href={`/spaces/${spaceId}/features`} 
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-white/5 hover:bg-cyan-500/10 border border-white/5 hover:border-cyan-500/20 rounded-2xl text-cyan-400 text-xs font-black uppercase tracking-widest transition-all"
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-surface-2 hover:bg-cyan-500/10 border border-line hover:border-cyan-500/20 rounded-2xl text-cyan-400 text-xs font-black uppercase tracking-widest transition-all"
                   >
                     {t('environmentDetail.initializeFeature')}
                     <Icon name="Plus" size={14} />
@@ -281,29 +281,29 @@ export default function EnvironmentDetailView({
           {/* Sidebar */}
           <div className="space-y-8 lg:sticky lg:top-8 animate-in slide-in-from-right-4 duration-700 delay-300">
             {/* Environment Info */}
-            <div className="group relative bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-xl p-8 transition-all duration-500 hover:bg-white/[0.04] hover:border-white/10 shadow-2xl overflow-hidden">
+            <div className="group relative bg-surface-1 backdrop-blur-xl border border-line rounded-xl p-8 transition-all duration-500 hover:bg-surface-2 hover:border-line shadow-2xl overflow-hidden">
               <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-slate-500/5 blur-[80px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
 
               <div className="flex items-center gap-4 mb-8 relative z-10">
-                <div className="w-10 h-10 rounded-xl bg-white/5 text-slate-400 border border-white/5 flex items-center justify-center group-hover:scale-110 transition-transform duration-500 shadow-inner">
+                <div className="w-10 h-10 rounded-xl bg-surface-2 text-fg-muted border border-line flex items-center justify-center group-hover:scale-110 transition-transform duration-500 shadow-inner">
                   <Icon name="Info" size={20} />
                 </div>
-                <h3 className="text-xl font-extrabold text-white tracking-tight">{t('environmentDetail.systemInfo')}</h3>
+                <h3 className="text-xl font-extrabold text-fg tracking-tight">{t('environmentDetail.systemInfo')}</h3>
               </div>
 
               <div className="space-y-6 relative z-10">
-                <div className="p-5 bg-white/[0.02] border border-white/5 rounded-2xl group/sub">
-                  <p className="text-xs font-black text-slate-400 uppercase tracking-[0.25em] mb-2 leading-none group-hover/sub:text-cyan-500/50 transition-colors">
+                <div className="p-5 bg-surface-1 border border-line rounded-2xl group/sub">
+                  <p className="text-xs font-black text-fg-muted uppercase tracking-[0.25em] mb-2 leading-none group-hover/sub:text-cyan-500/50 transition-colors">
                     {t('environmentDetail.digitalFingerprint')}
                   </p>
-                  <p className="text-slate-400 font-mono text-xs break-all leading-relaxed whitespace-pre-wrap">{envId}</p>
+                  <p className="text-fg-muted font-mono text-xs break-all leading-relaxed whitespace-pre-wrap">{envId}</p>
                 </div>
 
-                <div className="p-5 bg-white/[0.02] border border-white/5 rounded-2xl group/sub">
-                  <p className="text-xs font-black text-slate-400 uppercase tracking-[0.25em] mb-2 leading-none group-hover/sub:text-cyan-500/50 transition-colors">
+                <div className="p-5 bg-surface-1 border border-line rounded-2xl group/sub">
+                  <p className="text-xs font-black text-fg-muted uppercase tracking-[0.25em] mb-2 leading-none group-hover/sub:text-cyan-500/50 transition-colors">
                     {t('environmentDetail.originDate')}
                   </p>
-                  <p className="text-slate-200 font-extrabold text-base tracking-tight">
+                  <p className="text-fg font-extrabold text-base tracking-tight">
                     {createdAt
                       ? new Date(createdAt).toLocaleDateString(undefined, {
                           year: "numeric",
@@ -314,12 +314,12 @@ export default function EnvironmentDetailView({
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-white/5">
+                <div className="pt-4 border-t border-line">
                   <div className="flex items-center gap-3 mb-3">
                     <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_15px_rgba(16,185,129,0.5)]"></div>
-                    <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('environmentDetail.stageStatus')}</span>
+                    <span className="text-[10px] font-black text-fg-muted uppercase tracking-widest">{t('environmentDetail.stageStatus')}</span>
                   </div>
-                  <p className="text-[10px] text-slate-500 font-bold leading-relaxed uppercase tracking-wide">
+                  <p className="text-[10px] text-fg-muted font-bold leading-relaxed uppercase tracking-wide">
                     {t('environmentDetail.activeTrafficDesc')}
                   </p>
                 </div>
@@ -328,8 +328,8 @@ export default function EnvironmentDetailView({
 
             {/* Quick Actions / Integration */}
             <div className="relative group overflow-hidden bg-linear-to-br from-cyan-500/10 to-blue-600/10 border border-cyan-500/20 rounded-xl p-8 shadow-2xl">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 blur-3xl rounded-full -mr-16 -mt-16"></div>
-              <h4 className="text-sm font-black text-white mb-4 uppercase tracking-[0.25em] relative z-10">{t('environmentDetail.connectSdk')}</h4>
+              <div className="absolute top-0 right-0 w-32 h-32 bg-surface-2 blur-3xl rounded-full -mr-16 -mt-16"></div>
+              <h4 className="text-sm font-black text-fg mb-4 uppercase tracking-[0.25em] relative z-10">{t('environmentDetail.connectSdk')}</h4>
               <p className="text-xs text-cyan-100/60 leading-relaxed mb-8 font-medium relative z-10">
                 {t('environmentDetail.readyIntegrate')}
               </p>
@@ -349,18 +349,18 @@ export default function EnvironmentDetailView({
         title={t('environmentDetail.accessPointSecret')}
       >
         <div className="space-y-8">
-          <div className="text-center p-6 bg-slate-950/40 border border-white/5 rounded-3xl relative overflow-hidden group">
+          <div className="text-center p-6 bg-surface-2 border border-line rounded-3xl relative overflow-hidden group">
             <div className="absolute top-0 left-0 w-full h-1 bg-linear-to-r from-transparent via-cyan-500/50 to-transparent"></div>
-            <p className="text-xs font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">{t('environmentDetail.yourApiKey')}</p>
+            <p className="text-xs font-bold text-fg-muted uppercase tracking-[0.2em] mb-4">{t('environmentDetail.yourApiKey')}</p>
             
             <div className="relative group/key">
-              <div className="p-5 bg-black border border-white/5 rounded-2xl font-mono text-sm break-all text-cyan-400 pr-14 leading-relaxed">
+              <div className="p-5 bg-black border border-line rounded-2xl font-mono text-sm break-all text-cyan-400 pr-14 leading-relaxed">
                 {currentApiKey}
               </div>
               <button
                 onClick={handleCopyApiKey}
                 className={`absolute top-1/2 -translate-y-1/2 right-3 p-3 rounded-xl transition-all ${
-                  isCopied ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/20' : 'bg-white/5 text-slate-400 hover:text-white hover:bg-white/10'
+                  isCopied ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/20' : 'bg-surface-2 text-fg-muted hover:text-fg hover:bg-surface-2'
                 }`}
                 title="Copy to clipboard"
               >

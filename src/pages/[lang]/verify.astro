@@ -15,42 +15,42 @@ export const prerender = false;
     <div class="fixed bottom-1/4 -left-20 w-[600px] h-[600px] bg-cyan-500/10 blur-[150px] rounded-full animate-pulse delay-1000 pointer-events-none"></div>
 
     <div class="w-full max-w-xl px-4 relative z-10 text-center">
-      <div id="verification-status" class="bg-white/[0.02] backdrop-blur-3xl border border-white/5 rounded-xl p-10 md:p-14 shadow-2xl relative overflow-hidden group">
+      <div id="verification-status" class="bg-surface-1 backdrop-blur-3xl border border-line rounded-xl p-10 md:p-14 shadow-2xl relative overflow-hidden group">
         <div class="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/5 blur-[80px] rounded-full translate-y-1/2 -translate-x-1/2 group-hover:bg-purple-500/10 transition-colors duration-1000"></div>
         
         <div id="loading" class="space-y-6">
           <div class="w-20 h-20 border-4 border-purple-500/20 border-t-purple-500 rounded-full animate-spin mx-auto"></div>
-          <h2 class="text-2xl font-bold text-white uppercase tracking-tighter">Initializing Verification</h2>
-          <p class="text-slate-400">Please wait while we establish a secure uplink to verify your identity...</p>
+          <h2 class="text-2xl font-bold text-fg uppercase tracking-tighter">Initializing Verification</h2>
+          <p class="text-fg-muted">Please wait while we establish a secure uplink to verify your identity...</p>
         </div>
 
         <div id="success" class="hidden space-y-8 animate-in fade-in zoom-in duration-700">
           <div class="w-20 h-20 bg-linear-to-r from-emerald-500 to-teal-500 rounded-full flex items-center justify-center mx-auto shadow-2xl shadow-emerald-500/20">
-             <div class="text-white">
+             <div class="text-fg">
                 <Icon name="Check" size={40} client:load />
              </div>
           </div>
           <div>
-            <h2 class="text-3xl font-black text-white uppercase tracking-tighter mb-4">Identity Verified</h2>
-            <p class="text-slate-400 text-lg">Your account has been cleared for access. Welcome to the Nexus, operator.</p>
+            <h2 class="text-3xl font-black text-fg uppercase tracking-tighter mb-4">Identity Verified</h2>
+            <p class="text-fg-muted text-lg">Your account has been cleared for access. Welcome to the Nexus, operator.</p>
           </div>
-          <a href={`/${lang}/login`} class="inline-flex items-center gap-3 bg-linear-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 px-8 py-4 rounded-2xl font-black text-xs uppercase tracking-widest text-white transition-all hover:scale-105 active:scale-95 shadow-2xl shadow-purple-500/25">
+          <a href={`/${lang}/login`} class="inline-flex items-center gap-3 bg-linear-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 px-8 py-4 rounded-2xl text-white font-black text-xs uppercase tracking-widest text-white transition-all hover:scale-105 active:scale-95 shadow-2xl shadow-purple-500/25">
             Proceed to Login <Icon name="ArrowRight" size={16} client:load />
           </a>
         </div>
 
         <div id="error" class="hidden space-y-8 animate-in fade-in zoom-in duration-700">
           <div class="w-20 h-20 bg-linear-to-r from-red-500 to-orange-500 rounded-full flex items-center justify-center mx-auto shadow-2xl shadow-red-500/20">
-             <div class="text-white">
+             <div class="text-fg">
                 <Icon name="X" size={40} client:load />
              </div>
           </div>
           <div>
-            <h2 class="text-3xl font-black text-white uppercase tracking-tighter mb-4">Verification Failed</h2>
-            <p id="error-message" class="text-slate-400 text-lg">The link is invalid or has expired.</p>
+            <h2 class="text-3xl font-black text-fg uppercase tracking-tighter mb-4">Verification Failed</h2>
+            <p id="error-message" class="text-fg-muted text-lg">The link is invalid or has expired.</p>
           </div>
           <div class="flex flex-col gap-4">
-            <a href={`/${lang}/create-account`} class="inline-flex items-center justify-center gap-3 bg-white/5 hover:bg-white/10 px-8 py-4 rounded-2xl font-black text-xs uppercase tracking-widest text-white transition-all border border-white/5">
+            <a href={`/${lang}/create-account`} class="inline-flex items-center justify-center gap-3 bg-surface-2 hover:bg-surface-2 px-8 py-4 rounded-2xl font-black text-xs uppercase tracking-widest text-fg transition-all border border-line">
               Back to Registration
             </a>
           </div>

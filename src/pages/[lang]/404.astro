@@ -12,21 +12,21 @@ const { t } = getTranslator(Astro.request);
     <div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-cyan-500/5 blur-[120px] rounded-full animate-pulse pointer-events-none -z-10"></div>
     
     <div class="max-w-2xl w-full text-center relative z-10 animate-in fade-in zoom-in duration-1000">
-      <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-white/5 border border-white/10 text-slate-500 mb-10 shadow-2xl">
+      <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-surface-2 border border-line text-fg-muted mb-10 shadow-2xl">
          <Icon client:load name="Search" size={32} />
       </div>
 
       <div class="relative mb-12">
-        <div class="text-[150px] md:text-[220px] font-black text-white/[0.03] leading-none mb-4 select-none">404</div>
+        <div class="text-[150px] md:text-[220px] font-black text-fg leading-none mb-4 select-none">404</div>
         <div class="absolute inset-0 flex flex-col items-center justify-center">
-            <h1 class="text-4xl md:text-6xl font-black text-white tracking-tighter uppercase mb-2">
+            <h1 class="text-4xl md:text-6xl font-black text-fg tracking-tighter uppercase mb-2">
                 {t('errors.404.title').split(' ')[0]} <span class="bg-linear-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">{t('errors.404.title').split(' ').slice(1).join(' ') || 'Node Not Found'}</span>
             </h1>
             <div class="h-1 w-20 bg-linear-to-r from-cyan-500 to-blue-500 rounded-full"></div>
         </div>
       </div>
       
-      <p class="text-slate-400 text-lg md:text-xl font-medium mb-12 max-w-lg mx-auto leading-relaxed">
+      <p class="text-fg-muted text-lg md:text-xl font-medium mb-12 max-w-lg mx-auto leading-relaxed">
         {t('errors.404.description')}
       </p>
 
@@ -35,13 +35,13 @@ const { t } = getTranslator(Astro.request);
           <Icon client:load name="ArrowRight" size={18} />
           <span class="font-black text-xs uppercase tracking-widest">{t('errors.404.goBackSpaces')}</span>
         </a>
-        <a href="/" class="w-full sm:w-auto px-10 py-5 rounded-2xl bg-white/5 border border-white/10 text-slate-400 text-xs font-black uppercase tracking-widest hover:bg-white/10 hover:text-white transition-all">
+        <a href="/" class="w-full sm:w-auto px-10 py-5 rounded-2xl bg-surface-2 border border-line text-fg-muted text-xs font-black uppercase tracking-widest hover:bg-surface-2 hover:text-fg transition-all">
           {t('errors.404.goHome')}
         </a>
       </div>
 
-      <div class="mt-24 pt-8 border-t border-white/5">
-         <p class="text-xs font-black text-slate-400 uppercase tracking-[0.5em]">{t('errors.404.systemResponseFooter')}</p>
+      <div class="mt-24 pt-8 border-t border-line">
+         <p class="text-xs font-black text-fg-muted uppercase tracking-[0.5em]">{t('errors.404.systemResponseFooter')}</p>
       </div>
     </div>
   </div>

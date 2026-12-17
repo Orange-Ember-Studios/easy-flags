@@ -71,12 +71,12 @@ const currentPlanPrice = userSubscription?.plan?.price_usd ?? -1;
       <p class="text-red-400 text-sm mt-2">{t("billing.persistenceNotice")}</p>
     </div>
   ) : plans.length === 0 ? (
-    <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-8 my-12 text-center">
-      <p class="text-slate-300">
+    <div class="bg-surface-2 border border-line rounded-lg p-8 my-12 text-center">
+      <p class="text-fg-secondary">
         <Icon name="FileText" size={16} className="inline mr-1" />
         {t("billing.noPricingPlans")}
       </p>
-      <p class="text-slate-400 text-sm mt-2">{t("billing.contactSupport")}</p>
+      <p class="text-fg-muted text-sm mt-2">{t("billing.contactSupport")}</p>
     </div>
   ) : (
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-7xl mx-auto my-16 md:my-24 px-6 relative z-10">
@@ -120,7 +120,7 @@ const currentPlanPrice = userSubscription?.plan?.price_usd ?? -1;
               </div>
             )}
             {isCurrentPlan && (
-              <div class="absolute -top-3 right-4 px-3 py-1 bg-ok rounded-full text-[10px] font-bold text-white tracking-wide uppercase whitespace-nowrap">
+              <div class="absolute -top-3 right-4 px-3 py-1 bg-ok rounded-full text-[10px] font-bold text-[#04121a] tracking-wide uppercase whitespace-nowrap">
                 {t("billing.currentPlan")}
               </div>
             )}
