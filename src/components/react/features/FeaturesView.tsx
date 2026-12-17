@@ -530,6 +530,11 @@ export default function FeaturesView({
                         </td>
                         <td className="px-6 py-6">
                           <div className="flex items-center gap-2">
+                            {feature.environments.length === 0 && (
+                              <span className="text-slate-600 text-xs font-medium">
+                                No environments
+                              </span>
+                            )}
                             {feature.environments.map((envConfig) => {
                               const env = environments.find(
                                 (e) => e.id === envConfig.environmentId,
@@ -561,7 +566,9 @@ export default function FeaturesView({
                           </div>
                         </td>
                         <td className="px-8 py-6 text-right">
-                          <div className="flex items-center justify-end gap-2 opacity-0 group-hover/row:opacity-100 transition-all transform translate-x-2 group-hover/row:translate-x-0">
+                          {/* Always visible on touch (no hover capability); hover-reveal only on hover-capable
+                              pointers. Pointer events are off while hidden so an invisible button can never be clicked. */}
+                          <div className="flex items-center justify-end gap-2 opacity-100 focus-within:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/row:opacity-100 pointer-events-auto focus-within:pointer-events-auto [@media(hover:hover)]:pointer-events-none [@media(hover:hover)]:group-hover/row:pointer-events-auto transition-all transform translate-x-0 [@media(hover:hover)]:translate-x-2 [@media(hover:hover)]:group-hover/row:translate-x-0">
                             <a
                               href={l(`/spaces/${spaceId}/features/${feature.id}`)}
                               className="w-9 h-9 flex items-center justify-center rounded-xl bg-white/[0.05] text-slate-400 hover:text-cyan-400 hover:bg-cyan-500/10 border border-white/5 hover:border-cyan-500/20 transition-all shadow-inner"
