@@ -17,7 +17,7 @@ export default function LandingFaq({ initialLocale }: LandingFaqProps) {
   ];
 
   return (
-    <section className="section-y max-w-3xl mx-auto px-4" aria-labelledby="faq-heading">
+    <section className="section-y max-w-3xl w-full mx-auto px-4" aria-labelledby="faq-heading">
       <div className="text-center mb-10">
         <h2 id="faq-heading" className="section-title">
           {t("landingFaq.title")}
