@@ -434,6 +434,8 @@ export const en = {
     sessions: 'Sessions',
     sessionsSidebarDesc: 'Active login sessions',
     preferencesDesc: 'Manage your notifications, security, and interface language.',
+    language: 'Language',
+    languageDesc: 'Choose the interface language.',
     profileInfo: 'Profile Information',
     username: 'Username',
     userId: 'User ID',

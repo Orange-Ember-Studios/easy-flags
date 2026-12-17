@@ -482,6 +482,8 @@ export const es = {
     sessionsSidebarDesc: "Sesiones de inicio activas",
     preferencesDesc:
       "Gestiona tus notificaciones, seguridad e idioma de la interfaz.",
+    language: "Idioma",
+    languageDesc: "Elige el idioma de la interfaz.",
     profileInfo: "Información del Perfil",
     username: "Nombre de usuario",
     userId: "ID de Usuario",
