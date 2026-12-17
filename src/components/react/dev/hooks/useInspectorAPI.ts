@@ -20,14 +20,36 @@ export function useInspectorAPI() {
     action: string,
     payload?: Record<string, unknown>,
   ): Promise<APIResponse<T>> => {
-    const response = await authFetch("/api/admin/db-inspector", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action, ...payload }),
-    });
+    let response: Response;
+    try {
+      response = await authFetch("/api/admin/db-inspector", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action, ...payload }),
+      });
+    } catch (err) {
+      const reason = err instanceof Error ? err.message : String(err);
+      throw new Error(`Network Error: could not reach the inspector API (${reason})`);
+    }
 
     if (!response.ok) {
-      throw new Error(`API Error: ${response.statusText}`);
+      let detail = "";
+      try {
+        const body = (await response.json()) as { error?: string };
+        detail = body?.error ? String(body.error) : "";
+      } catch {
+        // Body is not JSON (HTML error page, empty, etc.) — fall back to text
+        try {
+          const text = (await response.text()).trim();
+          detail = text.slice(0, 300);
+        } catch {
+          detail = "";
+        }
+      }
+      const status = `${response.status}${response.statusText ? ` ${response.statusText}` : ""}`;
+      throw new Error(
+        detail ? `API Error: ${status} - ${detail}` : `API Error: ${status}`,
+      );
     }
 
     return response.json();

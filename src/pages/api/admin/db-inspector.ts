@@ -2,6 +2,7 @@ import type { APIRoute } from "astro";
 import { getUserFromContext, isSuperUser } from "@/utils/auth";
 import { unauthorizedResponse } from "@/utils/api";
 import { getDatabase } from "@/lib/db";
+import { toPlainObjects } from "@/lib/serialize";
 import type { InArgs } from "@libsql/client";
 import bcrypt from "bcryptjs";
 
@@ -102,9 +103,12 @@ export const POST: APIRoute = async (context) => {
       // Get table schema
       const result = await db.execute(`PRAGMA table_info(${body.table})`);
 
-      return new Response(JSON.stringify({ schema: result.rows }), {
-        headers: { "Content-Type": "application/json" },
-      });
+      return new Response(
+        JSON.stringify({ schema: toPlainObjects(result.rows) }),
+        {
+          headers: { "Content-Type": "application/json" },
+        },
+      );
     }
 
     if (body.action === "getTableData") {
@@ -121,7 +125,10 @@ export const POST: APIRoute = async (context) => {
       );
 
       return new Response(
-        JSON.stringify({ data: result.rows, total: result.rows.length }),
+        JSON.stringify({
+          data: toPlainObjects(result.rows),
+          total: result.rows.length,
+        }),
         {
           headers: { "Content-Type": "application/json" },
         },
