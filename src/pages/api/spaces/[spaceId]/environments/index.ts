@@ -4,6 +4,7 @@ import { unauthorizedResponse, forbiddenResponse, badRequestResponse } from "@/u
 import { checkSpaceAccessAuth, checkSpaceEditorAuth } from "@/utils/permissions";
 import { EnvironmentService, SpaceService, LimitService } from "@application/services";
 import { validateBody, environmentSchemas, validationErrorResponse } from "@/lib/validation";
+import { toPlainObject, toPlainObjects } from "@/lib/serialize";
 
 const limitService = LimitService.getInstance();
 
@@ -27,7 +28,7 @@ export const GET: APIRoute = async (context) => {
     }
     const environmentService = new EnvironmentService();
     const environments = await environmentService.getSpaceEnvironments(space.id);
-    return new Response(JSON.stringify(environments), { status: 200 });
+    return new Response(JSON.stringify(toPlainObjects(environments)), { status: 200 });
   } catch (error) {
     return new Response(
       JSON.stringify({ error: error instanceof Error ? error.message : "Internal server error" }),
@@ -74,7 +75,7 @@ export const POST: APIRoute = async (context) => {
       description: body.description,
       type: body.type || "other",
     });
-    return new Response(JSON.stringify(environment), { status: 201 });
+    return new Response(JSON.stringify(toPlainObject(environment)), { status: 201 });
   } catch (error) {
     return new Response(
       JSON.stringify({ error: error instanceof Error ? error.message : "Internal server error" }),

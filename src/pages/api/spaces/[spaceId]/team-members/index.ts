@@ -6,6 +6,7 @@ import { unauthorizedResponse } from "@/utils/api";
 import { checkSpaceAdminAuth } from "@/utils/permissions";
 import { TeamMemberService, SpaceService, EmailService } from "@application/services";
 import { getRepositoryRegistry } from "@infrastructure/registry";
+import { toPlainObjects } from "@/lib/serialize";
 
 export const prerender = false;
 
@@ -31,7 +32,7 @@ export const GET: APIRoute = async (context) => {
 
     const teamMemberService = new TeamMemberService();
     const members = await teamMemberService.getTeamMembers(space.id);
-    return new Response(JSON.stringify(members), { status: 200 });
+    return new Response(JSON.stringify(toPlainObjects(members)), { status: 200 });
   } catch (error) {
     return new Response(
       JSON.stringify({

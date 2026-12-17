@@ -4,6 +4,7 @@ import { unauthorizedResponse, forbiddenResponse } from "@/utils/api";
 import { checkSpaceAccessAuth, checkSpaceEditorAuth } from "@/utils/permissions";
 import { SpaceService, FeatureService } from "@application/services";
 import { validateBody, featureSchemas, validationErrorResponse } from "@/lib/validation";
+import { toPlainObject } from "@/lib/serialize";
 
 export const prerender = false;
 
@@ -34,7 +35,7 @@ export const GET: APIRoute = async (context) => {
     if (!access.isAuthorized) {
       return new Response(JSON.stringify(forbiddenResponse()), { status: 403 });
     }
-    return new Response(JSON.stringify(feature), { status: 200 });
+    return new Response(JSON.stringify(toPlainObject(feature)), { status: 200 });
   } catch (error) {
     return new Response(
       JSON.stringify({ error: error instanceof Error ? error.message : "Internal server error" }),
@@ -77,7 +78,7 @@ export const PUT: APIRoute = async (context) => {
       description: body.description,
       default_value: body.default_value,
     });
-    return new Response(JSON.stringify(feature), { status: 200 });
+    return new Response(JSON.stringify(toPlainObject(feature)), { status: 200 });
   } catch (error) {
     return new Response(
       JSON.stringify({ error: error instanceof Error ? error.message : "Internal server error" }),

@@ -4,6 +4,7 @@ import { unauthorizedResponse, forbiddenResponse } from "@/utils/api";
 import { checkSpaceAccessAuth, checkSpaceEditorAuth } from "@/utils/permissions";
 import { EnvironmentService, SpaceService } from "@application/services";
 import { validateBody, environmentSchemas, validationErrorResponse } from "@/lib/validation";
+import { toPlainObject } from "@/lib/serialize";
 
 export const prerender = false;
 
@@ -34,7 +35,7 @@ export const GET: APIRoute = async (context) => {
     if (!access.isAuthorized) {
       return new Response(JSON.stringify(forbiddenResponse()), { status: 403 });
     }
-    return new Response(JSON.stringify(environment), { status: 200 });
+    return new Response(JSON.stringify(toPlainObject(environment)), { status: 200 });
   } catch (error) {
     return new Response(
       JSON.stringify({ error: error instanceof Error ? error.message : "Internal server error" }),
@@ -72,7 +73,7 @@ async function updateHandler(context: Parameters<APIRoute>[0]) {
       name: body.name,
       description: body.description,
     });
-    return new Response(JSON.stringify(updated), { status: 200 });
+    return new Response(JSON.stringify(toPlainObject(updated)), { status: 200 });
   } catch (error) {
     return new Response(
       JSON.stringify({ error: error instanceof Error ? error.message : "Internal server error" }),
