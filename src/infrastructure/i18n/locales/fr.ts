@@ -1120,10 +1120,10 @@ featureFlags: 'Drapeaux de Fonctionnalité',
       "Les jokers comme *.example.com ne sont pas pris en charge en v1. Ajoutez chaque hostname nécessaire, un par ligne.",
     emailTitle: "Emails et réinitialisation du mot de passe",
     emailDesc:
-      "Les emails transactionnels (vérification de compte, réinitialisation du mot de passe, reçus) sont envoyés via Resend depuis noreply@easyflags.orangeember.com.",
+      "Les emails transactionnels (vérification de compte, réinitialisation du mot de passe, reçus) sont envoyés via Resend depuis noreply@easy-flags.orangeember.com.",
     emailFromTitle: "Expéditeur",
     emailFromDesc:
-      "Les emails proviennent de noreply@easyflags.orangeember.com. Le domaine easyflags.orangeember.com est vérifié dans Resend ; si vous ne voyez rien, vérifiez d'abord le dossier spam.",
+      "Les emails proviennent de noreply@easy-flags.orangeember.com. Le domaine easy-flags.orangeember.com est vérifié dans Resend ; si vous ne voyez rien, vérifiez d'abord le dossier spam.",
     emailFlowTitle: "Parcours de réinitialisation",
     emailFlow1:
       "Ouvrez Mot de passe oublié et saisissez l'email de votre compte.",

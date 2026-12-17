@@ -1167,10 +1167,10 @@ export const es = {
       "Los comodines como *.example.com no están soportados en la v1. Añade cada hostname que necesites, uno por línea.",
     emailTitle: "Correos y restablecimiento de contraseña",
     emailDesc:
-      "Los correos transaccionales (verificación de cuenta, restablecimiento de contraseña, recibos) se envían con Resend desde noreply@easyflags.orangeember.com.",
+      "Los correos transaccionales (verificación de cuenta, restablecimiento de contraseña, recibos) se envían con Resend desde noreply@easy-flags.orangeember.com.",
     emailFromTitle: "Remitente",
     emailFromDesc:
-      "Los correos salen de noreply@easyflags.orangeember.com. El dominio easyflags.orangeember.com está verificado en Resend; si no ves un mensaje, revisa primero la carpeta de spam.",
+      "Los correos salen de noreply@easy-flags.orangeember.com. El dominio easy-flags.orangeember.com está verificado en Resend; si no ves un mensaje, revisa primero la carpeta de spam.",
     emailFlowTitle: "Flujo de restablecimiento",
     emailFlow1:
       "Abre ¿Olvidaste tu contraseña? e introduce el correo de tu cuenta.",
