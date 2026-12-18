@@ -70,6 +70,7 @@ export default function AdvancedConfigurationView({
   const [configId, setConfigId] = useState<number | null>(null);
 
   useState(() => {
+    if (typeof window === "undefined") return;
     const fetchFeatures = async () => {
       if (!spaceId) return;
       try {
@@ -95,7 +96,39 @@ export default function AdvancedConfigurationView({
           credentials: "include",
         });
         if (!flagsResponse.ok) return;
-        const flags = (await flagsResponse.json()) as { id: number }[];
+        let flags = (await flagsResponse.json()) as { id: number }[];
+        if (!flags?.[0]?.id && spaceId) {
+          const environmentsResponse = await fetch(`/api/spaces/${spaceId}/environments`, {
+            credentials: "include",
+          });
+          if (environmentsResponse.ok) {
+            const environments = (await environmentsResponse.json()) as { id: number }[];
+            for (const environment of environments) {
+              try {
+                const createResponse = await fetch(`/api/feature-flags`, {
+                  method: "POST",
+                  credentials: "include",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    feature_id: Number(featureId),
+                    environment_id: environment.id,
+                  }),
+                });
+                if (!createResponse.ok) {
+                  console.error("Failed to create feature flag:", createResponse.status);
+                }
+              } catch (error) {
+                console.error("Failed to create feature flag:", error);
+              }
+            }
+            const refreshedResponse = await fetch(`/api/feature-flags?featureId=${featureId}`, {
+              credentials: "include",
+            });
+            if (refreshedResponse.ok) {
+              flags = (await refreshedResponse.json()) as { id: number }[];
+            }
+          }
+        }
         const flagId = flags?.[0]?.id;
         if (!flagId) return;
         setFeatureFlagId(flagId);
