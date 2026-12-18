@@ -29,6 +29,8 @@ import type {
   SpaceMember,
   AdvancedConfiguration,
   TargetingRule,
+  RuleOperator,
+  TargetingRuleType,
   CreateSpaceDTO,
   UpdateSpaceDTO,
   CreateEnvironmentDTO,
@@ -328,6 +330,30 @@ export class FeatureFlagService {
 export class AdvancedConfigService {
   private registry = getRepositoryRegistry();
 
+  private validateTargetingRules(
+    rules: Omit<TargetingRule, "id" | "created_at">[],
+  ): Omit<TargetingRule, "id" | "created_at">[] {
+    const validTypes: TargetingRuleType[] = ["email_domain", "user_id", "user_segment", "percentage"];
+    const validOperators: RuleOperator[] = ["equals", "contains", "greater_than"];
+    return rules.map((rule) => {
+      if (!validTypes.includes(rule.rule_type)) {
+        throw new Error(`Invalid targeting rule type: ${rule.rule_type}`);
+      }
+      if (!validOperators.includes(rule.operator)) {
+        throw new Error(`Invalid targeting rule operator: ${rule.operator}`);
+      }
+      if (typeof rule.rule_value !== "string") {
+        throw new Error("Targeting rule value must be a string");
+      }
+      return {
+        feature_flag_id: rule.feature_flag_id,
+        rule_type: rule.rule_type,
+        rule_value: rule.rule_value,
+        operator: rule.operator,
+      };
+    });
+  }
+
   async createAdvancedConfig(
     dto: CreateAdvancedConfigDTO,
   ): Promise<AdvancedConfiguration> {
@@ -364,7 +390,7 @@ export class AdvancedConfigService {
 
     // Create targeting rules if provided
     if (dto.targeting_rules && dto.targeting_rules.length > 0) {
-      for (const rule of dto.targeting_rules) {
+      for (const rule of this.validateTargetingRules(dto.targeting_rules)) {
         await this.registry
           .getTargetingRuleRepository()
           .create(config.feature_flag_id, rule);
@@ -381,16 +407,37 @@ export class AdvancedConfigService {
   async getAdvancedConfigByFeatureFlag(
     featureFlagId: number,
   ): Promise<AdvancedConfiguration | null> {
-    return this.registry
+    const config = await this.registry
       .getAdvancedConfigRepository()
       .findByFeatureFlagId(featureFlagId);
+    if (!config) return null;
+    const targetingRules = await this.registry
+      .getTargetingRuleRepository()
+      .findByFeatureFlagId(featureFlagId);
+    return { ...config, targeting_rules: targetingRules };
   }
 
   async updateAdvancedConfig(
     id: number,
     updates: Partial<AdvancedConfiguration>,
   ): Promise<AdvancedConfiguration> {
-    return this.registry.getAdvancedConfigRepository().update(id, updates);
+    const { targeting_rules, ...scalarUpdates } = updates;
+    const validatedRules =
+      targeting_rules !== undefined
+        ? this.validateTargetingRules(
+            targeting_rules as Omit<TargetingRule, "id" | "created_at">[],
+          )
+        : undefined;
+    const config = await this.registry
+      .getAdvancedConfigRepository()
+      .update(id, scalarUpdates);
+    if (validatedRules !== undefined) {
+      const replaced = await this.registry
+        .getTargetingRuleRepository()
+        .replaceByFeatureFlagId(config.feature_flag_id, validatedRules);
+      return { ...config, targeting_rules: replaced };
+    }
+    return config;
   }
 
   async deleteAdvancedConfig(id: number): Promise<void> {

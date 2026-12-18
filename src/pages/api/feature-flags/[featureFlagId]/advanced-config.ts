@@ -152,6 +152,25 @@ export const PUT: APIRoute = async (context) => {
     if (config_id === undefined) {
       return new Response(JSON.stringify({ error: "config_id is required" }), { status: 400 });
     }
+    if (updates.targeting_rules !== undefined) {
+      if (!Array.isArray(updates.targeting_rules)) {
+        return new Response(JSON.stringify({ error: "targeting_rules must be an array" }), { status: 400 });
+      }
+      for (const rule of updates.targeting_rules as Array<Record<string, unknown>>) {
+        if (!rule || typeof rule !== "object") {
+          return new Response(JSON.stringify({ error: "Each targeting rule must be an object" }), { status: 400 });
+        }
+        if (!["email_domain", "user_id", "user_segment", "percentage"].includes(rule.rule_type as string)) {
+          return new Response(JSON.stringify({ error: `Invalid targeting rule type: ${String(rule.rule_type)}` }), { status: 400 });
+        }
+        if (!["equals", "contains", "greater_than"].includes(rule.operator as string)) {
+          return new Response(JSON.stringify({ error: `Invalid targeting rule operator: ${String(rule.operator)}` }), { status: 400 });
+        }
+        if (typeof rule.rule_value !== "string") {
+          return new Response(JSON.stringify({ error: "Targeting rule value must be a string" }), { status: 400 });
+        }
+      }
+    }
     const config = await advConfigService.updateAdvancedConfig(
       config_id,
       updates as Partial<AdvancedConfiguration>,

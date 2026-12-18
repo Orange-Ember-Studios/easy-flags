@@ -622,4 +622,24 @@ export class LibSqlTargetingRuleRepository implements TargetingRuleRepository {
       args: [featureFlagId],
     });
   }
+
+  async replaceByFeatureFlagId(
+    featureFlagId: number,
+    rules: Omit<TargetingRule, "id" | "created_at">[],
+  ): Promise<TargetingRule[]> {
+    const db = await this.getDb();
+    const stmts = [
+      {
+        sql: "DELETE FROM targeting_rules WHERE feature_flag_id = ?",
+        args: [featureFlagId],
+      },
+      ...rules.map((rule) => ({
+        sql: `INSERT INTO targeting_rules (feature_flag_id, rule_type, rule_value, operator)
+            VALUES (?, ?, ?, ?)`,
+        args: [featureFlagId, rule.rule_type, rule.rule_value, rule.operator],
+      })),
+    ];
+    await db.batch(stmts as never[]);
+    return this.findByFeatureFlagId(featureFlagId);
+  }
 }

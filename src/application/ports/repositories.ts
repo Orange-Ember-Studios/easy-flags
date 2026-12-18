@@ -235,6 +235,10 @@ export interface TargetingRuleRepository {
   ): Promise<TargetingRule>;
   delete(id: number): Promise<void>;
   deleteByFeatureFlagId(featureFlagId: number): Promise<void>;
+  replaceByFeatureFlagId(
+    featureFlagId: number,
+    rules: Omit<TargetingRule, "id" | "created_at">[],
+  ): Promise<TargetingRule[]>;
 }
 
 // ====================
