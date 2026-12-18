@@ -65,6 +65,9 @@ export default function AdvancedConfigurationView({
   const [isLoading, setIsLoading] = useState(true);
 
   const [showSaveNotification, setShowSaveNotification] = useState(false);
+  const [showSaveError, setShowSaveError] = useState(false);
+  const [featureFlagId, setFeatureFlagId] = useState<number | null>(null);
+  const [configId, setConfigId] = useState<number | null>(null);
 
   useState(() => {
     const fetchFeatures = async () => {
@@ -85,7 +88,71 @@ export default function AdvancedConfigurationView({
         setIsLoading(false);
       }
     };
-    fetchFeatures();
+    const fetchAdvancedConfig = async () => {
+      if (!featureId) return;
+      try {
+        const flagsResponse = await fetch(`/api/feature-flags?featureId=${featureId}`, {
+          credentials: "include",
+        });
+        if (!flagsResponse.ok) return;
+        const flags = (await flagsResponse.json()) as { id: number }[];
+        const flagId = flags?.[0]?.id;
+        if (!flagId) return;
+        setFeatureFlagId(flagId);
+        const configResponse = await fetch(`/api/feature-flags/${flagId}/advanced-config`, {
+          credentials: "include",
+        });
+        if (configResponse.status === 404) return;
+        if (!configResponse.ok) return;
+        const config = (await configResponse.json()) as {
+          id: number;
+          rollout_percentage?: number;
+          rollout_start_date?: string | null;
+          rollout_end_date?: string | null;
+          default_value?: string | null;
+          scheduling_enabled?: boolean;
+          schedule_start_date?: string | null;
+          schedule_start_time?: string | null;
+          schedule_end_date?: string | null;
+          schedule_end_time?: string | null;
+          targeting_rules?: {
+            id: number;
+            rule_type: TargetingRule["type"];
+            operator: TargetingRule["operator"];
+            rule_value: string;
+          }[];
+        };
+        setConfigId(config.id);
+        setRolloutPercentage(config.rollout_percentage ?? 0);
+        setRolloutStartDate(config.rollout_start_date ?? "");
+        setRolloutEndDate(config.rollout_end_date ?? "");
+        if (typeof config.default_value === "string") {
+          setDefaultValue(config.default_value);
+        }
+        setSchedulingEnabled(Boolean(config.scheduling_enabled));
+        setScheduleStartDate(config.schedule_start_date ?? "");
+        setScheduleStartTime(config.schedule_start_time ?? "00:00");
+        setScheduleEndDate(config.schedule_end_date ?? "");
+        setScheduleEndTime(config.schedule_end_time ?? "23:59");
+        if (Array.isArray(config.targeting_rules)) {
+          setTargetingRules(
+            config.targeting_rules.map((rule) => ({
+              id: String(rule.id),
+              type: rule.rule_type,
+              operator: rule.operator,
+              value: rule.rule_value,
+            })),
+          );
+        }
+      } catch (error) {
+        console.error("Failed to fetch advanced configuration:", error);
+      }
+    };
+    const init = async () => {
+      await fetchFeatures();
+      await fetchAdvancedConfig();
+    };
+    init();
   });
 
   const handleAddRule = () => {
@@ -106,25 +173,56 @@ export default function AdvancedConfigurationView({
     setTargetingRules(targetingRules.filter((rule) => rule.id !== id));
   };
 
-  const handleSaveConfiguration = () => {
-    setShowSaveNotification(true);
-    setTimeout(() => setShowSaveNotification(false), 3000);
-    console.log("Advanced Configuration Saved:", {
-      rollout: {
-        percentage: rolloutPercentage,
-        startDate: rolloutStartDate,
-        endDate: rolloutEndDate,
-      },
-      targetingRules,
-      defaultValue,
-      scheduling: {
-        enabled: schedulingEnabled,
-        startDate: scheduleStartDate,
-        startTime: scheduleStartTime,
-        endDate: scheduleEndDate,
-        endTime: scheduleEndTime,
-      },
-    });
+  const handleSaveConfiguration = async () => {
+    const showError = () => {
+      setShowSaveError(true);
+      setTimeout(() => setShowSaveError(false), 3000);
+    };
+    if (!featureFlagId) {
+      console.error("Missing feature flag id");
+      showError();
+      return;
+    }
+    const body: Record<string, unknown> = {
+      rollout_percentage: rolloutPercentage,
+      ...(rolloutStartDate !== "" ? { rollout_start_date: rolloutStartDate } : {}),
+      ...(rolloutEndDate !== "" ? { rollout_end_date: rolloutEndDate } : {}),
+      default_value: defaultValue,
+      scheduling_enabled: schedulingEnabled,
+      ...(scheduleStartDate !== "" ? { schedule_start_date: scheduleStartDate } : {}),
+      ...(scheduleStartTime !== "" ? { schedule_start_time: scheduleStartTime } : {}),
+      ...(scheduleEndDate !== "" ? { schedule_end_date: scheduleEndDate } : {}),
+      ...(scheduleEndTime !== "" ? { schedule_end_time: scheduleEndTime } : {}),
+      targeting_rules: targetingRules.map((rule) => ({
+        rule_type: rule.type,
+        rule_value: rule.value,
+        operator: rule.operator,
+      })),
+    };
+    try {
+      const response = await fetch(`/api/feature-flags/${featureFlagId}/advanced-config`, {
+        method: configId ? "PUT" : "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(configId ? { config_id: configId, ...body } : body),
+      });
+      if (!response.ok) {
+        console.error("Failed to save advanced configuration:", response.status);
+        showError();
+        return;
+      }
+      if (!configId) {
+        const created = (await response.json()) as { id?: number };
+        if (typeof created.id === "number") {
+          setConfigId(created.id);
+        }
+      }
+      setShowSaveNotification(true);
+      setTimeout(() => setShowSaveNotification(false), 3000);
+    } catch (error) {
+      console.error("Failed to save advanced configuration:", error);
+      showError();
+    }
   };
 
   const getRuleTypeLabel = (type: TargetingRule["type"]) => {
@@ -203,6 +301,16 @@ export default function AdvancedConfigurationView({
         </div>
 
         {/* Status Messages */}
+        {showSaveError && (
+          <div className="bg-red-500/10 border border-red-500/20 rounded-2xl p-4 text-red-500 flex items-center gap-3 animate-in slide-in-from-top-4">
+            <div className="w-8 h-8 rounded-full bg-red-500/20 flex items-center justify-center">
+              <Icon name="X" size={16} />
+            </div>
+            <p className="text-sm font-bold uppercase tracking-widest">
+              Failed to sync configuration to edge
+            </p>
+          </div>
+        )}
         {showSaveNotification && (
           <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-4 text-emerald-400 flex items-center gap-3 animate-in slide-in-from-top-4">
             <div className="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center">
