@@ -36,12 +36,11 @@ function parseStatement(stmt: InStatement): { sql: string; args: unknown[] } {
 }
 
 function toLibsqlRow(values: unknown[], columns: string[]): Row {
-  const row = values.slice() as unknown as Row;
+  const row: Record<string, unknown> = {};
   columns.forEach((column, index) => {
-    (row as unknown as Record<string, unknown>)[column] = values[index] ?? null;
+    row[column] = values[index] ?? null;
   });
-  Object.defineProperty(row, "length", { value: columns.length, enumerable: false });
-  return row;
+  return row as unknown as Row;
 }
 
 function toResultSet(
@@ -63,7 +62,7 @@ function toResultSet(
     rowsAffected,
     lastInsertRowid,
     toJSON() {
-      return { columns, rows: resultRows.map((row) => Array.from(row as unknown as unknown[])) };
+      return { columns, rows: resultRows };
     },
   } as unknown as ResultSet;
 }
