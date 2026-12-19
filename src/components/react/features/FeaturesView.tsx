@@ -661,7 +661,7 @@ export default function FeaturesView({
                                   onClick={() =>
                                     toggleEnvironmentFlag(feature.id, env.id)
                                   }
-                                  className={`relative w-8 h-8 rounded-xl flex items-center justify-center transition-all duration-500 group/env overflow-hidden border ${
+                                  className={`relative w-8 h-8 rounded-xl flex items-center justify-center transition-all duration-500 group/env overflow-hidden border cursor-pointer ${
                                     envConfig.enabled
                                       ? "bg-cyan-500/20 border-cyan-500/30 text-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.2)]"
                                       : "bg-surface-2 border-line text-fg-muted hover:bg-surface-2 hover:border-line"
@@ -685,21 +685,21 @@ export default function FeaturesView({
                           <div className="flex items-center justify-end gap-2 opacity-100 focus-within:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/row:opacity-100 pointer-events-auto focus-within:pointer-events-auto [@media(hover:hover)]:pointer-events-none [@media(hover:hover)]:group-hover/row:pointer-events-auto transition-all transform translate-x-0 [@media(hover:hover)]:translate-x-2 [@media(hover:hover)]:group-hover/row:translate-x-0">
                             <a
                               href={l(`/spaces/${spaceId}/features/${feature.id}`)}
-                              className="w-9 h-9 flex items-center justify-center rounded-xl bg-surface-2 text-fg-muted hover:text-accent hover:bg-cyan-500/10 border border-line hover:border-cyan-500/20 transition-all shadow-inner"
+                              className="w-9 h-9 flex items-center justify-center rounded-xl bg-surface-2 text-fg-muted hover:text-accent hover:bg-cyan-500/10 border border-line hover:border-cyan-500/20 transition-all shadow-inner cursor-pointer"
                               title="Advanced Configuration"
                             >
                               <Icon name="Settings" size={16} />
                             </a>
                             <button
                               onClick={() => startEditingFeature(feature)}
-                              className="w-9 h-9 flex items-center justify-center rounded-xl bg-surface-2 text-fg-muted hover:text-fg hover:bg-surface-2 border border-line transition-all shadow-inner"
+                              className="w-9 h-9 flex items-center justify-center rounded-xl bg-surface-2 text-fg-muted hover:text-fg hover:bg-surface-2 border border-line transition-all shadow-inner cursor-pointer"
                               title="Edit Details"
                             >
                               <Icon name="Edit" size={16} />
                             </button>
                             <button
                               onClick={() => confirmDeleteFeature(feature)}
-                              className="w-9 h-9 flex items-center justify-center rounded-xl bg-surface-2 text-fg-muted hover:text-red-400 hover:bg-red-500/10 border border-line transition-all shadow-inner"
+                              className="w-9 h-9 flex items-center justify-center rounded-xl bg-surface-2 text-fg-muted hover:text-red-400 hover:bg-red-500/10 border border-line transition-all shadow-inner cursor-pointer"
                               title="Delete Flag"
                             >
                               <Icon name="Trash" size={16} />
