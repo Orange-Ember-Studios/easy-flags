@@ -9,7 +9,16 @@ interface FeatureEnvironmentConfig {
   environmentId: number;
   environmentName: string;
   enabled: boolean;
+  flagId: number | null;
   rolloutPercentage?: number;
+}
+
+interface FeatureFlagRecord {
+  id: number;
+  feature_id: number;
+  environment_id: number;
+  is_enabled: boolean | number;
+  rollout_percentage?: number;
 }
 
 interface Feature {
@@ -195,14 +204,47 @@ export default function FeaturesView({
       if (response.ok) {
         const rawFeatures = (await response.json()) as Array<Omit<Feature, "environments">>;
         const data = Array.isArray(rawFeatures) ? rawFeatures : [];
-        const transformedFeatures = data.map((feature) => ({
-          ...feature,
-          environments: currentEnvs.map((env) => ({
-            environmentId: env.id,
-            environmentName: env.name,
-            enabled: false,
-          })),
-        }));
+        const flagsByFeature = new Map<number, FeatureFlagRecord[]>();
+        await Promise.all(
+          data.map(async (feature) => {
+            try {
+              const flagsResponse = await fetch(
+                `/api/feature-flags?featureId=${feature.id}`,
+                { credentials: "include" },
+              );
+              if (flagsResponse.ok) {
+                const flagsData = await flagsResponse.json();
+                flagsByFeature.set(
+                  feature.id,
+                  Array.isArray(flagsData) ? flagsData : [],
+                );
+              } else {
+                flagsByFeature.set(feature.id, []);
+              }
+            } catch (error) {
+              console.error("Failed to fetch feature flags:", error);
+              flagsByFeature.set(feature.id, []);
+            }
+          }),
+        );
+        const transformedFeatures = data.map((feature) => {
+          const flags = flagsByFeature.get(feature.id) ?? [];
+          return {
+            ...feature,
+            environments: currentEnvs.map((env) => {
+              const flag = flags.find(
+                (f) => f.environment_id === env.id,
+              );
+              return {
+                environmentId: env.id,
+                environmentName: env.name,
+                enabled: flag ? flag.is_enabled === true || flag.is_enabled === 1 : false,
+                flagId: flag ? flag.id : null,
+                rolloutPercentage: flag?.rollout_percentage,
+              };
+            }),
+          };
+        });
         setFeatures(transformedFeatures);
 
         // Update limit status
@@ -317,21 +359,93 @@ export default function FeaturesView({
     setShowDeleteModal(true);
   };
 
-  const toggleEnvironmentFlag = (featureId: number, environmentId: number) => {
-    setFeatures(
-      features.map((f) =>
+  const toggleEnvironmentFlag = async (
+    featureId: number,
+    environmentId: number,
+  ) => {
+    const feature = features.find((f) => f.id === featureId);
+    const envConfig = feature?.environments.find(
+      (e) => e.environmentId === environmentId,
+    );
+    if (!feature || !envConfig) return;
+
+    const previousEnabled = envConfig.enabled;
+    const previousFlagId = envConfig.flagId;
+    const nextEnabled = !previousEnabled;
+
+    setFeatures((current) =>
+      current.map((f) =>
         f.id === featureId
           ? {
               ...f,
               environments: f.environments.map((env) =>
                 env.environmentId === environmentId
-                  ? { ...env, enabled: !env.enabled }
+                  ? { ...env, enabled: nextEnabled }
                   : env,
               ),
             }
           : f,
       ),
     );
+
+    const revert = () =>
+      setFeatures((current) =>
+        current.map((f) =>
+          f.id === featureId
+            ? {
+                ...f,
+                environments: f.environments.map((env) =>
+                  env.environmentId === environmentId
+                    ? { ...env, enabled: previousEnabled, flagId: previousFlagId }
+                    : env,
+                ),
+              }
+            : f,
+        ),
+      );
+
+    try {
+      let flagId = envConfig.flagId;
+      if (flagId === null) {
+        const createResponse = await fetch(`/api/feature-flags`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({
+            feature_id: featureId,
+            environment_id: environmentId,
+          }),
+        });
+        if (!createResponse.ok) throw new Error("Failed to create feature flag");
+        const created = (await createResponse.json()) as FeatureFlagRecord;
+        flagId = created.id;
+        setFeatures((current) =>
+          current.map((f) =>
+            f.id === featureId
+              ? {
+                  ...f,
+                  environments: f.environments.map((env) =>
+                    env.environmentId === environmentId
+                      ? { ...env, flagId }
+                      : env,
+                  ),
+                }
+              : f,
+          ),
+        );
+      }
+
+      const updateResponse = await fetch(`/api/feature-flags/${flagId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ is_enabled: nextEnabled }),
+      });
+      if (!updateResponse.ok) throw new Error("Failed to update feature flag");
+    } catch (error) {
+      console.error("Failed to toggle feature flag:", error);
+      revert();
+    }
   };
 
   return (
