@@ -1,6 +1,6 @@
 import { createHash } from "crypto";
 import { getRepositoryRegistry } from "@infrastructure/registry";
-import type { Feature, TargetingRule } from "@domain/entities";
+import type { Environment, Feature, TargetingRule } from "@domain/entities";
 
 export interface EvaluationContext {
   spaceId: number;
@@ -30,16 +30,22 @@ export class FlagEvaluationService {
     const startTime = performance.now();
     try {
       const apiKeyRow = await this.registry.getApiKeyRepository().findByKey(context.apiKey);
-      if (!apiKeyRow || apiKeyRow.environment_id !== context.environmentId) {
-        return {
-          value: false,
-          included: false,
-          evaluationTimeMs: performance.now() - startTime,
-          error: "Unauthorized: invalid api key",
-        };
+      let environment: Environment | null = null;
+      if (apiKeyRow && apiKeyRow.environment_id === context.environmentId) {
+        environment = await this.registry.getEnvironmentRepository().findById(context.environmentId);
+      } else {
+        const envByKey = await this.registry.getEnvironmentRepository().findByApiKey(context.apiKey);
+        if (!envByKey || envByKey.id !== context.environmentId) {
+          return {
+            value: false,
+            included: false,
+            evaluationTimeMs: performance.now() - startTime,
+            error: "Unauthorized: invalid api key",
+          };
+        }
+        environment = envByKey;
       }
 
-      const environment = await this.registry.getEnvironmentRepository().findById(context.environmentId);
       if (!environment || environment.space_id !== context.spaceId) {
         return {
           value: false,

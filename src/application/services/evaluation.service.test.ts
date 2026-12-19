@@ -289,7 +289,7 @@ describe("FlagEvaluationService bug fixes", () => {
     mockAdvancedConfigRepo = { findByFeatureFlagId: vi.fn() };
     mockTargetingRuleRepo = { findByFeatureFlagId: vi.fn() };
     mockApiKeyRepo = { findByKey: vi.fn() };
-    mockEnvironmentRepo = { findById: vi.fn() };
+    mockEnvironmentRepo = { findById: vi.fn(), findByApiKey: vi.fn() };
     (getRepositoryRegistry as any).mockReturnValue({
       getFeatureRepository: () => mockFeatureRepo,
       getFeatureFlagRepository: () => mockFlagRepo,
@@ -304,6 +304,7 @@ describe("FlagEvaluationService bug fixes", () => {
     mockEnvironmentRepo.findById.mockResolvedValue(
       opts.environmentRow === undefined ? { id: 2, space_id: 1 } : opts.environmentRow,
     );
+    mockEnvironmentRepo.findByApiKey.mockResolvedValue(opts.envByApiKey ?? null);
     mockFeatureRepo.findByKey.mockResolvedValue(
       opts.feature === undefined
         ? { id: 1, key: opts.featureKey || "rollout-feature", name: "F", type: "boolean", default_value: "false", space_id: 1, created_at: "", updated_at: "" }
@@ -336,6 +337,31 @@ describe("FlagEvaluationService bug fixes", () => {
     setup({ environmentRow: { id: 2, space_id: 777 } });
     const result = await service.evaluateFlag("rollout-feature", { ...CTX, spaceId: 1 });
     expect(result.error).toContain("Unauthorized");
+  });
+
+  it("EVAL-02 authenticates with environment api_key when api_keys has no row", async () => {
+    setup({ apiKeyRow: null, envByApiKey: { id: 2, space_id: 1, api_key: "env_key_ok" } });
+    const result = await service.evaluateFlag("rollout-feature", { ...CTX, apiKey: "env_key_ok" });
+    expect(result.error).toBeUndefined();
+    expect(result.value).toBe(true);
+  });
+
+  it("EVAL-02 environment api_key from another space is rejected as wrong space", async () => {
+    setup({ apiKeyRow: null, envByApiKey: { id: 2, space_id: 777, api_key: "env_key_other" } });
+    const result = await service.evaluateFlag("rollout-feature", { ...CTX, apiKey: "env_key_other" });
+    expect(result.error).toContain("does not belong to this space");
+  });
+
+  it("EVAL-02 environment api_key for another environment is rejected as invalid", async () => {
+    setup({ apiKeyRow: null, envByApiKey: { id: 99, space_id: 1, api_key: "env_key_other_env" } });
+    const result = await service.evaluateFlag("rollout-feature", { ...CTX, apiKey: "env_key_other_env" });
+    expect(result.error).toContain("invalid api key");
+  });
+
+  it("EVAL-02 unknown key with no environment api_key match is invalid", async () => {
+    setup({ apiKeyRow: null, envByApiKey: null });
+    const result = await service.evaluateFlag("rollout-feature", { ...CTX, apiKey: "nope" });
+    expect(result.error).toContain("invalid api key");
   });
 
   it("EVAL-03 excluded user does not get default_value payload", async () => {

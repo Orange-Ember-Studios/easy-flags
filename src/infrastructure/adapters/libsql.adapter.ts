@@ -732,6 +732,15 @@ export class LibSqlEnvironmentRepository implements EnvironmentRepository {
     return (result.rows[0] as never as Environment) || null;
   }
 
+  async findByApiKey(apiKey: string): Promise<Environment | null> {
+    const db = await this.getDb();
+    const result = await db.execute({
+      sql: "SELECT * FROM environments WHERE api_key = ?",
+      args: [apiKey],
+    });
+    return (result.rows[0] as never as Environment) || null;
+  }
+
   async findBySlug(spaceId: number, slug: string): Promise<Environment | null> {
     const db = await this.getDb();
     const result = await db.execute({

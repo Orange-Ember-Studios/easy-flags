@@ -132,6 +132,7 @@ export interface PendingInvitationRepository {
 
 export interface EnvironmentRepository {
   findById(id: number): Promise<Environment | null>;
+  findByApiKey(apiKey: string): Promise<Environment | null>;
   findBySlug(spaceId: number, slug: string): Promise<Environment | null>;
   findBySpaceId(spaceId: number): Promise<Environment[]>;
   create(spaceId: number, dto: CreateEnvironmentDTO): Promise<Environment>;
